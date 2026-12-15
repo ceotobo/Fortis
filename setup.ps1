@@ -1,5 +1,7 @@
 # Fortis Desktop setup script (Windows)
 # Usage:  right-click -> Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File setup.ps1
+#         add -ReinstallEngine to remove and reinstall llama.cpp (e.g. to upgrade a CPU-only engine to CUDA)
+param([switch]$ReinstallEngine)
 $ErrorActionPreference = "Stop"
 
 function Invoke-Native {
@@ -56,7 +58,21 @@ if ($LASTEXITCODE -ne 0) {
 # 4. llama-cpp-python: prebuilt CUDA wheel if GPU, else prebuilt CPU wheel
 #    (never builds from source - that needs MSVC/CMake which we can't assume)
 $marker = Join-Path $PSScriptRoot ".llama-cuda-ok"
-$haveLlama = Invoke-Native { & $venvPy -c "import llama_cpp" 2>$null }
+# Engine version is pinned (deployment log F3). Prebuilt Windows wheels from
+# 0.3.37 onward (cu124 0.3.37, cpu 0.3.38) are compiled with AVX-512 and crash
+# with 0xc000001d (illegal instruction) on CPUs without it - e.g. Intel Core
+# Ultra / 12th-14th gen consumer parts. 0.3.36 is built for AVX2 and was
+# verified to load and run Qwen3.5 4B on an RTX 5080 (99.7 tokens/sec warm).
+$llamaSpec = "llama-cpp-python==0.3.36"
+# Import check goes through engine.cuda_runtime so the pip-installed CUDA 12
+# runtime DLLs are on PATH first (see deployment log F3).
+$llamaImport = "import engine.cuda_runtime as c; c.register(); import llama_cpp"
+$haveLlama = Invoke-Native { & $venvPy -c $llamaImport 2>$null }
+if ($ReinstallEngine) {
+    Write-Host "  [..] -ReinstallEngine: removing the current llama.cpp engine..."
+    if (Test-Path $marker) { Remove-Item $marker -Force }
+    $LASTEXITCODE = 1
+}
 if ($LASTEXITCODE -ne 0) {
     $hasNvidia = $false
     try {
@@ -68,7 +84,7 @@ if ($LASTEXITCODE -ne 0) {
     $ok = $false
 
     function Test-LlamaImport {
-        Invoke-Native { & $venvPy -c "import llama_cpp" 2>$null } | Out-Null
+        Invoke-Native { & $venvPy -c $llamaImport 2>$null } | Out-Null
         return ($LASTEXITCODE -eq 0)
     }
 
@@ -79,7 +95,11 @@ if ($LASTEXITCODE -ne 0) {
 
     if ($hasNvidia) {
         Write-Host "       NVIDIA GPU detected - trying the CUDA wheel first..."
-        & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+        # The cu124 wheel needs the CUDA 12 runtime DLLs. Install them into the
+        # venv so the machine's own CUDA toolkit (none, or e.g. 13.x) is irrelevant.
+        Write-Host "       Installing the CUDA 12 runtime into the venv (~400 MB)..."
+        Invoke-Native { & $venvPy -m pip install --disable-pip-version-check --quiet "nvidia-cuda-runtime-cu12==12.4.*" "nvidia-cublas-cu12==12.4.*" 2>&1 } | Out-Null
+        & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: $llamaSpec --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
         if ((Test-LlamaImport)) { $ok = $true }
         if ($ok) {
             New-Item -ItemType File -Path $marker -Force | Out-Null
@@ -92,7 +112,7 @@ if ($LASTEXITCODE -ne 0) {
     }
     if (-not $ok) {
         Write-Host "       Trying the prebuilt CPU wheel (llama.cpp CPU index)..."
-        & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+        & $venvPy -m pip install --disable-pip-version-check --quiet --only-binary :all: $llamaSpec --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
         if ((Test-LlamaImport)) { $ok = $true }
         if ($ok) {
             Write-Host "  [ok] Engine installed (CPU)"
@@ -114,7 +134,7 @@ if ($LASTEXITCODE -ne 0) {
         } catch {}
         if ($hasMsvc) {
             Write-Host "       No prebuilt wheel - compiling from source with the detected MSVC toolchain (needs CMake+nmake)..."
-            & $venvPy -m pip install --disable-pip-version-check --quiet llama-cpp-python
+            & $venvPy -m pip install --disable-pip-version-check --quiet $llamaSpec
             if ((Test-LlamaImport)) { $ok = $true }
         }
         if ($ok) {
