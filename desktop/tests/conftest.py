@@ -35,5 +35,23 @@ os.environ["HIERARCHICAL_THRESHOLD_TOKENS"] = "200"
 os.environ["MAP_BATCH_TOKENS"] = "80"
 os.environ["RAG_LEVEL"] = "standard"
 os.environ["RERANK_BACKEND"] = "none"
+# Keep model state (active_model.json, GGUFs) inside the temp dir. Without
+# this, test_tiers_roles writes a fake model path into the user's real
+# %APPDATA%\Fortis\models, and other tests silently depend on that leak.
+os.environ["FORTIS_DATA_DIR"] = _tmp
+os.environ["FORTIS_MODELS_DIR"] = os.path.join(_tmp, "models")
+os.environ.pop("FORTIS_MODEL_PATH", None)
+os.environ.pop("FORTIS_LLM_BACKEND", None)
 
 import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _assume_model_loaded(monkeypatch):
+    """Report tests exercise file generation, not the stub safety gate, so by
+    default behave as if a real model is loaded. Tests of the gate itself
+    override this with their own monkeypatch to True."""
+    from core import report_intent
+    import server.orchestration as orch
+    monkeypatch.setattr(report_intent, "is_stub_backend", lambda: False)
+    monkeypatch.setattr(orch, "is_stub_backend", lambda: False)
