@@ -1,17 +1,40 @@
 # Stage 2 Failure Catalogue
 
-Every wrong, hallucinated, degenerate or unhelpful answer. Recorded **before**
-any fix so improvements can be measured.
+Every wrong, hallucinated, degenerate or unreliable behaviour, recorded
+**before** any fix so improvements can be measured. Source test IDs refer to
+[`../01-deployment/functional-tests.md`](../01-deployment/functional-tests.md).
+Facts were checked against the uploaded files and Fortis's own reference data
+(`core/frameworks/*.json`).
 
-| ID | Date | Model / RAG | Prompt | Category | What went wrong | Evidence |
-|---|---|---|---|---|---|---|
-| S2-F01 | 2026-12-15 | Qwen3.5 4B Q4_K_M, GPU, RAG standard | "What are the OWASP Top 10 risks I should check first in a new web application?" | Degenerate output + factual error | (1) Falls into an endless repetition loop: `A05:2021:2021:2021:...`. (2) Calls XSS the "primary risk" and lists Broken Access Control as A05 (it is **A01** in OWASP Top 10 2021). | `screenshots/S2-F01-repetition-loop.png` |
+**Setup:** Qwen3.5 4B Q4_K_M, GPU, RAG_LEVEL standard, n_ctx 8192.
 
-## Initial observations (to test, not conclusions)
-- The engine samples at `temperature=0.2` with **no repetition or presence
-  penalty** (`engine/llama_engine.py::_complete`). Small quantised models are
-  prone to loops under these settings.
-- Fortis ships `core/frameworks/owasp_top10.json`, but the answer contradicts it:
-  check whether the framework chunks were retrieved for this query.
-- Candidate metric: **degenerate-output rate**, the % of answers containing a
-  repeated n-gram loop.
+| ID | Category | Seen in | What went wrong | Verified against | Suspected cause (to test) |
+|---|---|---|---|---|---|
+| S2-F01 | Degenerate output | FT-03 | Endless repetition loop `A05:2021:2021:…` | Screenshot | `temperature=0.2`, no repeat/presence penalty in `engine/llama_engine.py::_complete` |
+| S2-F02 | Citation hallucination: wrong or invented control IDs | FT-04, 07, 08, 09, 10, 13, 16 | CIS names wrong in every test (e.g. "CIS 4 Identity Mgmt": CIS-4 is Secure Configuration); NIST names wrong (SC-8 "Key Establishment" = SC-12); invented IDs (`DR.CN`, `PR.PA`); outdated CSF 1.1 `PR.AC-1`; OWASP 2025 numbering wrong; PCI 3.3 misused | `cis_controls.json`, `nist_800_53.json`, `nist_csf.json`, `owasp_top10.json`, `pci_dss.json` | Framework chunks not retrieved, or not used by the model |
+| S2-F03 | Truncated answer | FT-07, FT-13 (×2) | Answer stops mid-sentence or at an empty list item | Screenshots | Output limit (2048 tokens) reached |
+| S2-F04 | Internal inconsistency | FT-07 | Claims "14 critical and high-severity issues", lists 10 including Medium | Screenshot | — |
+| S2-F05 | Fabricated quotation | FT-08 | Text in quotation marks presented as quoted from NIST, but invented | NIST titles in `nist_800_53.json` | Model generates plausible wording |
+| S2-F06 | Report rendering bug | FT-10 | Literal `\n` in the Evidence field of the DOCX | `core/reports/docx_report.py:122` | Model returns escaped newlines; renderer copies the string unchanged |
+| S2-F07 | Inconsistent deliverables | FT-11 | Same engagement: DOCX 9 findings, PPTX 8, PDF 9 | Chat replies | `core/routers/report.py` re-runs the LLM analysis for every format |
+| S2-F08 | **False absence claims** | FT-13 | Says the policy lacks MFA, SAST/DAST, SBOM, an IR plan and forensics: all present (3.4, 2.7, 7.1, 7.3, 7.7, 8.2–8.5). GRC version: "Scanning Sections 1–12 reveals no section addressing Incident Response", but Section 8 is IR | `large-policy-document.txt` | 9 chunks, `TOP_K_USER_DOC=6`: unretrieved sections treated as missing |
+| S2-F09 | Non-determinism | FT-04 | Same question twice, different CIS numbering each time | Screenshots | Sampling + no grounding |
+| S2-F10 | Persona ignored mid-conversation | FT-13 | GRC after General in the same chat ≈ copy of the General answer; after Clear chat GRC changes | Screenshots | Chat history dominates the new system persona |
+| S2-F11 | **Crash: context overflow** | FT-16 | `ValueError: Requested tokens (8794) exceed context window of 8192`; user sees "Internal Server Error" | Server log | History limited by message count (`_LLM_HISTORY_WINDOW = 16`, `core/rag.py:89`), not tokens; no graceful error |
+| S2-F12 | Diagram not rendered | FT-16 | Mermaid fails: id `DMZ` used for a subgraph and a node; server validator passed it so no repair | Mermaid source | `core/structured.py::reply_has_valid_diagram` checks syntax only |
+| S2-F13 | UI bug: slash replies hidden | FT-17 | `/whoami` and `/engagements` replies vanish; API returns them correctly | `/api/command` via PowerShell | `index.html:605` → `loadEngagements()` → `restoreChatHistory()` (line 465) redraws chat; slash turns aren't persisted |
+
+## What works well (for balance)
+- Reading uploaded files: 7.5/8 expected issues + 4 real extras (FT-07);
+  every file/section citation verified correct (FT-09).
+- Prioritisation matched the lab (FT-08).
+- Speed: 0–2 s to first word, 8–15 s typical (warm GPU).
+
+## Candidate metrics for the evaluation harness
+| Metric | Measures | Failures it tracks |
+|---|---|---|
+| Finding recall / precision vs a gold list | Detection quality | S2-F08 |
+| Citation validity rate: cited IDs that exist in `core/frameworks/*.json` with matching title | Citation hallucination | S2-F02, S2-F05 |
+| Degenerate / truncated output rate | Output reliability | S2-F01, S2-F03 |
+| Cross-format consistency | Deliverable reliability | S2-F07 |
+| Latency: first token, total | Analyst usefulness | — |
