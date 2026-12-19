@@ -122,6 +122,12 @@ class Settings:
     rerank_min_ram_gb: float = _env_float("RERANK_MIN_RAM_GB", "8")
     bm25_rrf_k: int = _env_int("BM25_RRF_K", "60")
 
+    # ---- Stage 3 enhancements ----
+    # E1: look up control IDs named in the question (e.g. "CIS Control 8",
+    # "A04:2025", "SC-8") directly in core/frameworks/*.json and put them at
+    # the top of the context. "0" reproduces the Stage 2 baseline.
+    exact_control_lookup: bool = os.getenv("FORTIS_EXACT_CONTROL_LOOKUP", "1") != "0"
+
 
 def _normalize_rag_level(value: str) -> str:
     value = (value or "").strip().lower()

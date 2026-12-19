@@ -5,9 +5,9 @@ row of the brief's Table 9.
 
 | # | Enhancement | Table 9 requirement | Code location | Record | Status |
 |---|---|---|---|---|---|
-| E1 | Evaluation harness + CI | Engineering | `eval/harness/`, `.github/workflows/` | `E1-eval-harness.md` | Planned |
-| E2 | IOC extraction + CVE/KEV + ATT&CK enrichment | Security | `core/intel/` | `E2-ioc-enrichment.md` | Planned |
-| E3 | Smishing/phishing triage agent | Innovation | `core/agents/` | `E3-smishing-agent.md` | Planned |
-| E4 | Original evaluation dataset | Original dataset | `eval/datasets/` | `E4-dataset.md` | Planned |
-| E5 | Citation hallucination rate + recall@k + latency | Additional metric | `eval/harness/metrics.py` | `E5-metrics.md` | Planned |
-| E6 | GPU acceleration (llama.cpp + embeddings) | Engineering (performance) | `setup.ps1`, `engine/` | `E6-gpu.md` | Planned |
+| — | Evaluation harness (Stage 2) | Engineering | `eval/` | `eval/README.md`, `docs/02-validation/baseline.md` | Done |
+| — | Original dataset (34 items) | Original dataset | `eval/datasets/` | `eval/README.md` | Done |
+| — | Citation validity, false-absence rate, truncation | Additional metric | `eval/harness/metrics.py` | `eval/README.md` | Done |
+| E1 | Exact control-ID grounding | Engineering (RAG improvement) | `core/control_lookup.py`, `core/rag.py` | `E1-exact-control-grounding.md` | Implemented, evaluating |
+| E2 | Whole-document review for broad questions | Engineering (RAG improvement) | TBD | — | Planned |
+| E3 | Smishing triage agent with IOC extraction | Security + Innovation | `core/agents/` | — | Planned |

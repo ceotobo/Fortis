@@ -2,6 +2,7 @@ from typing import List, Dict
 
 from .config import settings
 from . import vectorstore
+from . import control_lookup
 
 SYSTEM_PERSONA = """You are Fortis, a senior cybersecurity consultant AI. You help clients \
 with security work: reviewing documents, configurations, code, and logs; explaining \
@@ -74,14 +75,27 @@ def build_context_block(engagement_id: str, query: str) -> str:
     else:
         parts.append("=== No uploaded documents matched this query ===")
 
+    exact = control_lookup.lookup(query) if settings.exact_control_lookup else []
+    if exact:
+        # E1: controls named in the question, fetched by ID from Fortis's own
+        # framework files, so the model does not have to recall them.
+        parts.append("\n=== Controls named in the question (exact match from Fortis framework data) ===")
+        for e in exact:
+            parts.append(control_lookup.format_entry(e["framework"], e["control_id"], e["title"],
+                                                     e["text"], e["version"]))
+        named = {(e["framework"], e["control_id"]) for e in exact}
+        framework_hits = [h for h in framework_hits
+                          if (h["metadata"].get("framework"), h["metadata"].get("control_id")) not in named]
+
     if framework_hits:
         parts.append("\n=== Relevant framework controls ===")
         for h in framework_hits:
             meta = h["metadata"]
-            tag = f"{meta.get('framework')} {meta.get('control_id')}"
-            version = meta.get("version")
-            suffix = f" ({version})" if version else ""
-            parts.append(f"[{tag}{suffix}] {h['text']}")
+            # E1: include the title. The baseline showed only the ID and the
+            # description, so the model filled in titles from memory.
+            title = (meta.get("title") or meta.get("category") or "") if settings.exact_control_lookup else ""
+            parts.append(control_lookup.format_entry(meta.get("framework"), meta.get("control_id"), title,
+                                                     h["text"], meta.get("version") or ""))
 
     return "\n\n".join(parts)
 
@@ -114,6 +128,8 @@ def build_chat_messages(
                 f"{context}\n\n=== Client question ===\n{user_message}\n\n"
                 "Answer as the consultant, using the framework references above "
                 "and your own cybersecurity knowledge."
+                + (" When a control appears in the framework references above, use its ID and title "
+                   "exactly as written there." if settings.exact_control_lookup else "")
             ),
         }
     )
