@@ -16,9 +16,16 @@ unverified, and how it was checked.
 | 2026-12-15 | F3c versions | Assumed the crashing CPU wheel was 0.3.37 | **Wrong**: it was 0.3.38 (version never printed) | Pinned and printed the version each time |
 | 2026-12-15 | Test file | Wrote `test_cuda_runtime.py` | Test used `C:\existing` as PATH, which breaks on Linux (`:` separator) | Ran the suite, fixed the test, not the code |
 
+| 2026-12-19 | Stage 2 harness | Designed dataset (31 items), metrics, runner, 29 tests | — | Unit tests; end-to-end run against a stub server |
+| 2026-12-19 | Baseline scoring | Metrics v1 scored the baseline | **3 wrong verdicts** (fw-02, fw-07 false passes; pol-10 wrong section accepted) and false citation accusations | I sent the raw results; every answer read by hand; fixed + 8 regression tests |
+| 2026-12-19 | Dataset design | Wrote only narrow policy questions | Harness would have reported the worst failure (S2-F08) as solved | Compared baseline with FT-13; broad questions planned for v1.1 |
+| 2026-12-19 | Metric fix | Changed false-absence rule | My own change broke it (topic word matched as "fact") | Existing unit test caught it; reverted |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
 - AI jumped to the most thorough fix; my question about other versions found a simpler one. Challenge the first recommendation.
 - Always print the version or state being tested: an assumption about what got installed was wrong once.
 - Isolate experiments (throwaway venvs) so the working setup is never at risk.
+- An automated metric is a claim too: read the answers behind the numbers before trusting them.
+- Test what failed in practice: a dataset that only asks easy versions of a question hides the real failure.

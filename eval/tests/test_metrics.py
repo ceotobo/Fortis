@@ -140,3 +140,49 @@ def test_framework_lookup(corpus):
                               "cis_controls", "CIS-4", corpus)
     bad = M.framework_lookup("CIS Control 4 is Access Control Management.", "cis_controls", "CIS-4", corpus)
     assert good["correct"] and not bad["correct"]
+
+
+# ---- regression tests from baseline spot-check (2026-12-19) -------------
+# Each case is a real answer the first metric version scored wrongly.
+def test_lookup_wrong_title_beside_id_fw02(corpus):
+    ans = ("### **CIS Control 6: Secure Configuration of Enterprise Assets**\n"
+           "This control prevents unauthorized access and lateral movement.")
+    assert not M.framework_lookup(ans, "cis_controls", "CIS-6", corpus)["correct"]
+
+
+def test_lookup_wrong_title_without_colon_fw07(corpus):
+    ans = ("**Title:** **Protect Transmitted Information**\n**Control ID:** **SC-8**\n"
+           "It protects the confidentiality and integrity of transmission.")
+    assert not M.framework_lookup(ans, "nist_800_53", "SC-8", corpus)["correct"]
+
+
+def test_lookup_correct_title_fw01(corpus):
+    ans = "*   **Control ID:** Control 4\n*   **Control Title:** **Secure Configuration of Enterprise Assets**"
+    assert M.framework_lookup(ans, "cis_controls", "CIS-4", corpus)["basis"] in ("exact title in answer", "title beside ID")
+    ans2 = "CIS Control 4: Secure Configuration of Enterprise Assets and Software"
+    assert M.framework_lookup(ans2, "cis_controls", "CIS-4", corpus)["correct"]
+
+
+def test_wrong_section_is_not_correct_pol10():
+    ans = "Yes. This requirement is found in **Section 11.2 (Physical Security Policy)**: visitors must be escorted and logged."
+    s = M.policy_present(ans, ["11.1"], r"(escort|logged)")
+    assert not s["correct"] and s["wrong_section"] and s["key_fact"]
+
+
+def test_prose_after_id_is_not_a_title(corpus):
+    cites = M.extract_citations("It complements AC-3 (which enforces the decisions) by ...", corpus)
+    assert cites[0]["status"] == "valid" and cites[0]["claimed"] is None
+
+
+def test_description_after_id_is_not_a_title(corpus):
+    ans = "*   **NIST IA-5:** Requires managing authenticators to prevent unauthorized reuse. SMS tokens are weak."
+    assert M.extract_citations(ans, corpus)[0]["status"] == "valid"
+
+
+def test_family_name_is_not_mismatch(corpus):
+    c = M.extract_citations("NIST SP 800-53 AU-2 (Audit and Accountability)", corpus)[0]
+    assert c["status"] == "valid" and c.get("note") == "family name"
+
+
+def test_wrong_family_name_still_mismatch(corpus):
+    assert M.extract_citations("CM-6 (System and Information Integrity)", corpus)[0]["status"] == "mismatch"

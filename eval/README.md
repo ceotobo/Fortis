@@ -9,7 +9,7 @@ into numbers, so every Stage 3 enhancement can be measured **before and after**.
 | `datasets/fortis_eval_v1.json` | 31 questions in 3 suites, each with a sourced gold answer |
 | `harness/run_eval.py` | Runs the dataset against a running Fortis, scores it, saves results |
 | `harness/metrics.py` | Scoring functions (pure Python, no model needed) |
-| `tests/test_metrics.py` | 29 unit tests, built from real failing answers seen in Stage 1 |
+| `tests/test_metrics.py` | 37 unit tests: real failing answers from Stage 1, plus regression cases from the baseline spot-check |
 | `results/` | One JSON file per run: raw answers, timings, scores, summary |
 
 ## Dataset
@@ -30,9 +30,9 @@ in the repository.
 |---|---|---|
 | `finding_recall` | Share of the 8 expected Lab 2 issues mentioned (each issue = alternative regex patterns) | S2-F08 |
 | `fact_accuracy` | Factual questions whose answer contains every required fact | — |
-| `policy_present_accuracy` | Policy questions answered with a correct section number or the key fact | S2-F08 |
+| `policy_present_accuracy` | Policy questions answered with a correct section number (every question asks for it). `wrong_section` flags a cited but wrong section | S2-F08 |
 | `false_absence_rate` | Policy questions where Fortis claims something is missing **and** cites no correct section. Lower is better | **S2-F08** |
-| `framework_accuracy` | Lookups where ≥ 60 % of the official title's words appear | S2-F02 |
+| `framework_accuracy` | Lookups where the title written **beside the asked ID** matches the official title (≥ 60 % of its words); if no title is written beside it, the exact official title must appear | S2-F02 |
 | `citation_validity` | Of every framework ID cited in **any** answer: valid / (valid + mismatch + invalid) | **S2-F02**, S2-F05 |
 | `degenerate_rate` | Answers containing a short unit repeated 8+ times (e.g. `2021:2021:…`) | S2-F01 |
 | `truncation_rate` | Answers ending mid-sentence, on an empty list item or a dangling colon | S2-F03 |
@@ -43,6 +43,10 @@ in the repository.
 `mismatch` (ID exists but the title is a different control, e.g. "CIS Control 4 (Identity Management)") ·
 `invalid` (cannot exist: CIS > 18, CSF 1.1 `PR.AC`, ISO 2013 `A.14.1`) ·
 `unverified` (plausible, but outside Fortis's 66-control NIST 800-53 subset; excluded from validity).
+A "claimed title" only counts if it looks like a title (≤ 8 words, mostly capitalised), so prose
+such as "AC-3 (which enforces the…" is not judged. A NIST 800-53 **family** name ("AU-2 (Audit and
+Accountability)") is accepted as imprecise but not false. Words are compared on their first five
+letters, so "managing"/"management" match.
 
 ## How to run
 
@@ -79,3 +83,5 @@ Unit tests: `.\.venv\Scripts\python.exe -m pytest eval\tests -q`
 - Fortis's NIST 800-53 file holds 66 controls, so other 800-53 IDs are
   `unverified` rather than judged.
 - The model samples randomly; use `--repeat` before drawing conclusions from small differences.
+- Metric v1 was checked by reading all 31 baseline answers by hand; 3 wrong verdicts were found and
+  fixed (see `docs/02-validation/baseline.md`). Re-check a sample whenever a metric changes.

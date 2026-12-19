@@ -22,8 +22,20 @@ from typing import Dict, List, Optional
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FRAMEWORK_DIR = os.path.join(ROOT, "core", "frameworks")
 
-_STOP = {"and", "the", "of", "for", "with", "to", "in", "on", "a", "an", "or", "control",
-         "controls", "management", "security", "information"}
+_STOP = {"and", "the", "of", "for", "with", "to", "in", "on", "a", "an", "or"}
+
+# NIST SP 800-53 family names: "AU-2 (Audit and Accountability)" names the
+# family, not the control. Imprecise but not false, so it is not a mismatch.
+_N53_FAMILIES = {
+    "AC": "Access Control", "AT": "Awareness and Training", "AU": "Audit and Accountability",
+    "CA": "Assessment, Authorization, and Monitoring", "CM": "Configuration Management",
+    "CP": "Contingency Planning", "IA": "Identification and Authentication", "IR": "Incident Response",
+    "MA": "Maintenance", "MP": "Media Protection", "PE": "Physical and Environmental Protection",
+    "PL": "Planning", "PM": "Program Management", "PS": "Personnel Security",
+    "PT": "PII Processing and Transparency", "RA": "Risk Assessment",
+    "SA": "System and Services Acquisition", "SC": "System and Communications Protection",
+    "SI": "System and Information Integrity", "SR": "Supply Chain Risk Management",
+}
 
 
 # ---------------------------------------------------------------- corpus ----
@@ -38,7 +50,19 @@ def load_corpus(framework_dir: str = FRAMEWORK_DIR) -> Dict[str, Dict[str, str]]
 
 
 def _words(text: str) -> set:
-    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 2 and w not in _STOP}
+    """Meaningful words, cut to 5 letters so 'managing'/'management' and
+    'authenticators'/'authenticator' compare equal."""
+    return {w[:5] for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 2 and w not in _STOP}
+
+
+def _looks_like_title(text: str) -> bool:
+    """A claimed title is short and mostly capitalised ('Boundary Protection'),
+    not prose ('which enforces the', 'Requires managing authenticators ...')."""
+    words = text.split()
+    if not 1 <= len(words) <= 8:
+        return False
+    long_words = [w for w in words if len(w) > 3]
+    return bool(long_words) and sum(w[0].isupper() for w in long_words) >= len(long_words) / 2
 
 
 def title_overlap(claimed: str, gold: str) -> float:
@@ -77,12 +101,15 @@ def _section_hit(answer: str, sections: List[str]) -> bool:
 
 
 def policy_present(answer: str, gold_sections: List[str], key_fact: str) -> Dict:
-    """The policy DOES cover this. Correct = cites a right section or states the key fact.
-    False absence = claims it is missing and cites no right section."""
+    """The policy DOES cover this, and every question asks for the section.
+    Correct = cites a right section. wrong_section = cites a section, but not a
+    right one. False absence = claims it is missing, with no right section or fact."""
     section = _section_hit(answer, gold_sections)
     fact = bool(re.search(key_fact, answer, re.IGNORECASE))
     absence = bool(_ABSENCE.search(answer))
-    return {"correct": section or fact, "section_cited": section, "key_fact": fact,
+    any_section = bool(re.search(r"\b(?:section|§)\s*\d{1,2}\.\d{1,2}", answer, re.IGNORECASE))
+    return {"correct": section, "section_cited": section, "key_fact": fact,
+            "wrong_section": any_section and not section,
             "false_absence": absence and not section}
 
 
@@ -92,10 +119,23 @@ def policy_absent(answer: str) -> Dict:
 
 
 def framework_lookup(answer: str, framework: str, control_id: str, corpus) -> Dict:
+    """Correct = the title Fortis gives for the asked control matches the corpus.
+    Uses the title written beside the ID; if none is written there, the exact
+    official title must appear somewhere in the answer."""
     gold = corpus[framework][control_id]
-    ov = title_overlap(answer, gold)
-    id_ok = control_id.lower().replace("cis-", "") in answer.lower() or control_id.lower() in answer.lower()
-    return {"correct": ov >= 0.6, "title_overlap": round(ov, 2), "gold_title": gold, "id_mentioned": id_ok}
+    claimed = [c["claimed"] for c in extract_citations(answer, corpus)
+               if c["framework"] == framework and c["id"] == control_id and c.get("claimed")]
+    if claimed:
+        best = max(title_overlap(t, gold) for t in claimed)
+        correct = best >= 0.6
+        basis = "title beside ID"
+    else:
+        norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
+        best = 1.0 if norm(gold) in norm(answer) else 0.0
+        correct = best == 1.0
+        basis = "exact title in answer"
+    return {"correct": correct, "title_overlap": round(best, 2), "gold_title": gold,
+            "claimed_titles": claimed, "basis": basis}
 
 
 # ----------------------------------------------------------- citations ----
@@ -110,7 +150,10 @@ _CSF_FUNCS = {"GV", "ID", "PR", "DE", "RS", "RC"}
 
 def _claimed_title(answer: str, end: int) -> Optional[str]:
     m = _AFTER_TITLE.match(answer[end:end + 90])
-    return m.group(1).strip(" .,-") if m else None
+    if not m:
+        return None
+    title = m.group(1).strip(" .,-")
+    return title if _looks_like_title(title) else None
 
 
 def extract_citations(answer: str, corpus) -> List[Dict]:
@@ -127,7 +170,11 @@ def extract_citations(answer: str, corpus) -> List[Dict]:
         gold = corpus[fw].get(cid)
         if gold is None:
             return
-        if claimed and title_overlap(claimed, gold) == 0:
+        family = _N53_FAMILIES.get(cid.split("-")[0]) if fw == "nist_800_53" else None
+        if claimed and family and title_overlap(claimed, family) >= 0.99:
+            out.append({"framework": fw, "id": cid, "status": "valid", "claimed": claimed, "gold": gold,
+                        "note": "family name"})
+        elif claimed and title_overlap(claimed, gold) == 0:
             out.append({"framework": fw, "id": cid, "status": "mismatch", "claimed": claimed, "gold": gold})
         else:
             out.append({"framework": fw, "id": cid, "status": "valid", "claimed": claimed, "gold": gold})
