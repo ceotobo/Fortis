@@ -23,6 +23,8 @@ unverified, and how it was checked.
 
 | 2026-12-19 | Dataset v1.1 | Added broad gap-review questions + metric | First metric: 5 false flags, 5 missed claims, "Version 3.2" read as a section | Sent the raw results; I read all 13 flagged sentences; 3 rounds of fixes, 11 regression tests; final verdicts match manual reading |
 
+| 2026-12-19 | E1 design + build | Found the root cause in code (IDs and titles not indexed, titles dropped from context); wrote lookup + 21 tests | None found in the code; the first 3-run comparison suggested a recall regression | Ran doc-01 10× per mode: recall identical (0.925), so the dip was noise |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -32,3 +34,4 @@ unverified, and how it was checked.
 - An automated metric is a claim too: read the answers behind the numbers before trusting them.
 - Test what failed in practice: a dataset that only asks easy versions of a question hides the real failure.
 - A summary number can be right by coincidence: the corrected mean equalled the first one while the underlying verdicts changed.
+- Three runs are not enough to call a regression: ten runs showed the "drop" was sampling noise.

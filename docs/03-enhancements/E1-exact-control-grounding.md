@@ -2,7 +2,7 @@
 
 **Category (brief Table 8):** RAG Improvements (metadata filtering, context optimisation)
 **Table 9 contribution:** measured with the Stage 2 harness (engineering) and the citation-validity metric
-**Status:** Implemented — evaluation pending
+**Status:** Done — evaluated 2026-12-19 (commit `5cc925c`)
 **Code:** `core/control_lookup.py` (new), `core/rag.py`, `core/config.py` · Tests: `desktop/tests/test_control_lookup.py` (21)
 **Switch:** `FORTIS_EXACT_CONTROL_LOOKUP=0` reproduces the baseline on the same code
 
@@ -30,7 +30,56 @@
 - One instruction added to the question: *"When a control appears in the framework references above, use its ID and title exactly as written there."*
 
 ## Evaluation
-_Pending: harness run with `FORTIS_EXACT_CONTROL_LOOKUP=1` vs `0` on the same commit._
+
+**Method.** Same commit (`5cc925c`), same model and settings; only
+`FORTIS_EXACT_CONTROL_LOOKUP` changed (server restarted between runs).
+Dataset v1.1, `doc` + `framework` suites, each question asked 3 times
+(57 answers per mode). A suspected side effect was then re-tested with
+doc-01 asked 10 times per mode.
+
+**Results: doc + framework suites, 57 answers each**
+(`eval/results/2026-12-19_205909_e1-off.json`, `2026-12-19_210639_e1-on.json`)
+
+| Metric | E1 off | **E1 on** | Change |
+|---|---|---|---|
+| `framework_accuracy` | 0.267 (8/30) | **1.000 (30/30)** | +73 pts |
+| `citation_validity` | 0.824 | **0.903** | +8 pts |
+| Wrong-title citations (mismatch) | 45 | **18** | −60 % |
+| Impossible IDs (invalid) | 23 | **9** | −61 % |
+| `fact_accuracy` | 0.958 | 0.958 | = |
+| `truncation_rate` | 0.07 | 0.00 | |
+| Median answer time | 4.6 s | 3.6 s | |
+
+**Side-effect check: doc-01, 10 answers each**
+(`2026-12-19_211525_doc01-off.json`, `2026-12-19_212151_doc01-on.json`).
+The 3-run comparison showed recall 0.958 → 0.917 (two answers omitted the MFA
+deny statement). Re-tested with 10 runs to separate noise from regression:
+
+| Metric | E1 off | E1 on |
+|---|---|---|
+| `finding_recall` | 0.925 | **0.925**: no regression; the 3-run dip was sampling noise |
+| `citation_validity` | 0.622 | 0.669 (no IDs in the question: gain comes from titles on retrieved controls) |
+| Impossible IDs | 28 | 13 |
+| Truncated | 7/10 | 2/10 (observed; cause not established) |
+
+**Spot-check.** Answers behind the verdicts were read, not only the scores.
+E1 on: every lookup states the correct title up front, e.g. *"CIS Control 6… is
+titled: CIS-6 — Access Control Management"*, *"SC-8 is titled: Transmission
+Confidentiality and Integrity"*. E1 off: CIS 4, 6, 8 and 17 were all called
+"Secure Configuration of Enterprise Assets"; OWASP A04 was called "Insecure
+Design" (it is Cryptographic Failures).
+
+**Not fixed.** fw-11 ("list the core functions of NIST CSF 2.0") still failed
+once per mode: E1 on listed five functions without **Govern** (the CSF 1.1
+list); E1 off omitted Identify. The question names no control ID, so E1 does
+not apply: the model still falls back on outdated memory for framework
+structure.
+
+## Operational value
+A GRC analyst mapping findings to controls, or an auditor checking a client's
+claimed control coverage, now gets the right title for any control they name,
+from data that is version-controlled and reviewable, instead of a confident
+guess. In baseline testing 7/10 such lookups were wrong.
 
 ## Trade-offs and limitations
 - Helps only when the ID is named. Answers that pick their own controls (e.g. broad policy reviews) benefit only from titles on retrieved hits.

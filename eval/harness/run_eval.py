@@ -167,7 +167,10 @@ def run(args):
     stamp = dt.datetime.now().strftime("%Y-%m-%d_%H%M%S")
     records, engagements = [], []
     for suite in suites:
-        items = [i for i in ds["items"] if i["suite"] == suite]
+        items = [i for i in ds["items"] if i["suite"] == suite
+                 and (not args.items or i["id"] in args.items.split(","))]
+        if not items:
+            continue
         eng = post_json(base, "/engagements", {"client_name": "Eval", "engagement_name": f"{args.label} {suite} {stamp}"})
         eid = eng["id"]
         engagements.append(eid)
@@ -249,6 +252,7 @@ def main():
     p.add_argument("--dataset", default=DEFAULT_DATASET)
     p.add_argument("--suites", help="comma-separated subset: doc,policy,framework")
     p.add_argument("--repeat", type=int, default=1, help="ask each question N times (non-determinism)")
+    p.add_argument("--items", help="comma-separated item ids, e.g. doc-01 (use with --suites)")
     p.add_argument("--role", default=None, help="analyst mode, e.g. grc (default: General)")
     p.add_argument("--keep", action="store_true", help="keep the eval engagements instead of deleting them")
     p.add_argument("--rescore", metavar="RESULTS_JSON", help="re-score saved answers without calling Fortis")
