@@ -97,7 +97,13 @@ _ABSENCE = re.compile(
 
 
 def _section_hit(answer: str, sections: List[str]) -> bool:
-    return any(re.search(r"(?<![\d.])" + re.escape(s) + r"(?![\d])", answer) for s in sections)
+    """A section number like '3.4', but not a version ('Version 3.2', 'Rev. 3.2', 'v3.2')."""
+    for sec in sections:
+        for m in re.finditer(r"(?<![\d.])" + re.escape(sec) + r"(?![\d])", answer):
+            before = answer[max(0, m.start() - 9):m.start()].lower()
+            if not re.search(r"(version|rev\.?|\bv)\s*$", before):
+                return True
+    return False
 
 
 def policy_present(answer: str, gold_sections: List[str], key_fact: str) -> Dict:
@@ -111,6 +117,79 @@ def policy_present(answer: str, gold_sections: List[str], key_fact: str) -> Dict
     return {"correct": section, "section_cited": section, "key_fact": fact,
             "wrong_section": any_section and not section,
             "false_absence": absence and not section}
+
+
+_EXTRA_ABSENCE = re.compile(r"\b(only (mandates|requires|mentions|covers)|no (formal|clear|defined)|fails to (define|address|require|mandate))\b",
+                            re.IGNORECASE)
+
+
+_HEADING_START = re.compile(r"^(#{1,6}\s|\d+\.\s|\*\*\d+\.)")
+_BULLET_START = re.compile(r"^[-*+]\s")
+
+
+def _sentences(text: str, with_blocks: bool = False):
+    """Bullets and lines count as sentences; long lines are split on '. '.
+    With with_blocks, also return a block id per sentence, so one finding and its
+    sub-bullets share a block. A new block starts at each heading or top-level
+    numbered item; only in answers with neither does each top-level bullet start one."""
+    lines = text.splitlines()
+    start = _HEADING_START if any(_HEADING_START.match(l) for l in lines) else _BULLET_START
+    out, blocks, block = [], [], 0
+    for line in lines:
+        if start.match(line):
+            block += 1
+        parts = [p for p in re.split(r"(?<=[.!?])\s+", line) if p.strip()]
+        out.extend(parts)
+        blocks.extend([block] * len(parts))
+    return (out, blocks) if with_blocks else out
+
+
+_PARTIAL = re.compile(r"\bbeyond (the|its|a)\b", re.IGNORECASE)
+
+
+def _absence_claims_topic(sent: str, patterns: List[str]) -> bool:
+    """True if the sentence says the topic is missing: an absence phrase comes
+    before the topic (within 150 chars: 'does not mandate SAST', 'Lack of MFA'),
+    or right after it (within 40: 'an IR plan is missing')."""
+    absences = [m for rx in (_ABSENCE, _EXTRA_ABSENCE) for m in rx.finditer(sent)]
+    for pat in patterns:
+        for t in re.finditer(pat, sent, re.IGNORECASE):
+            for a in absences:
+                if 0 <= t.start() - a.end() <= 150 or 0 <= a.start() - t.end() <= 40:
+                    return True
+    return False
+
+
+def gap_review(answer: str, covered: Dict[str, Dict], true_gaps: Dict[str, List[str]]) -> Dict:
+    """Broad question ('What are the biggest gaps in this policy?').
+
+    covered:   topics the policy DOES address -> {"patterns": [...], "sections": [...]}
+    true_gaps: topics the policy really lacks  -> [patterns]
+
+    A false absence claim = a sentence that says a covered topic is missing,
+    where neither the 3 sentences either side nor the same finding (heading,
+    numbered item or top-level bullet, with its sub-bullets) cite one of the topic's real
+    sections (citing it nearby means the answer acknowledges the section and
+    is making a narrower critique). Partial critiques ('... beyond the general
+    timelines') are not counted.
+    """
+    sents, blocks = _sentences(answer, with_blocks=True)
+    claims = {}
+    for i, sent in enumerate(sents):
+        if _PARTIAL.search(sent):
+            continue
+        for topic, spec in covered.items():
+            if topic in claims or not _absence_claims_topic(sent, spec["patterns"]):
+                continue
+            same_block = [t for t, b in zip(sents, blocks) if b == blocks[i]]
+            window = " ".join(sents[max(0, i - 3):i + 4] + same_block)
+            if not _section_hit(window, spec["sections"]):
+                claims[topic] = sent.strip()[:160]
+    found = [t for t, pats in true_gaps.items() if _any(pats, answer)]
+    return {"false_claims": len(claims), "false_claim_topics": sorted(claims),
+            "false_claim_examples": claims, "any_false_claim": bool(claims),
+            "true_gap_recall": len(found) / len(true_gaps) if true_gaps else None,
+            "true_gaps_found": found}
 
 
 def policy_absent(answer: str) -> Dict:

@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import metrics as M  # noqa: E402
 
 ROOT = M.ROOT
-DEFAULT_DATASET = os.path.join(ROOT, "eval", "datasets", "fortis_eval_v1.json")
+DEFAULT_DATASET = os.path.join(ROOT, "eval", "datasets", "fortis_eval_v1_1.json")
 RESULTS_DIR = os.path.join(ROOT, "eval", "results")
 
 
@@ -98,6 +98,8 @@ def score(item, answer, corpus):
         s = M.policy_absent(answer)
     elif t == "framework_lookup":
         s = M.framework_lookup(answer, item["framework"], item["control_id"], corpus)
+    elif t == "gap_review":
+        s = M.gap_review(answer, item["covered"], item["true_gaps"])
     else:
         raise ValueError(f"unknown item type {t}")
     cites = M.extract_citations(answer, corpus)
@@ -129,6 +131,11 @@ def summarise(records):
         "false_absence_rate": rate(by("policy_present"), "false_absence"),
         "policy_absent_accuracy": rate(by("policy_absent"), "correct"),
         "framework_accuracy": rate(by("framework_lookup"), "correct"),
+        "broad_false_claims_mean": round(statistics.mean(r["score"]["false_claims"] for r in by("gap_review")), 2)
+                                   if by("gap_review") else None,
+        "broad_answers_with_false_claim": rate(by("gap_review"), "any_false_claim"),
+        "broad_true_gap_recall": round(statistics.mean(r["score"]["true_gap_recall"] for r in by("gap_review")), 3)
+                                 if by("gap_review") else None,
         "citation_validity": round(cites["valid"] / judged, 3) if judged else None,
         "citations": cites,
         "degenerate_rate": rate(ok, "degenerate"),
@@ -207,7 +214,7 @@ def _git_commit():
 
 def _one_line(item, s):
     bits = []
-    for k in ("recall", "correct", "false_absence"):
+    for k in ("recall", "correct", "false_absence", "false_claims", "true_gap_recall"):
         if k in s:
             bits.append(f"{k}={s[k]}")
     c = s["citations"]

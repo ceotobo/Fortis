@@ -72,3 +72,62 @@ asks only **narrow** questions ("Does this policy require MFA? Cite the
 section"), which retrieve the right chunk, so `false_absence_rate` is 0.
 The most serious failure is therefore not yet measured. Dataset v1.1 will
 add broad review questions scored for false absence claims.
+
+---
+
+# Baseline v1.1: broad policy reviews (S2-F08)
+
+| | |
+|---|---|
+| Date | 2026-12-19 |
+| Commit | `267e48c` |
+| Dataset | `eval/datasets/fortis_eval_v1_1.json` (34 items; +3 broad gap-review questions) |
+| Run | `--suites policy --repeat 3` → 45 answers, 0 errors |
+| Raw results | `eval/results/2026-12-19_203301_baseline-v1.1.json` |
+
+## Results (gap-review metric after spot-check)
+
+| Metric | Value | Reading |
+|---|---|---|
+| `broad_false_claims_mean` | **1.44** | 13 false "missing" claims across 9 broad reviews |
+| `broad_answers_with_false_claim` | **0.556** | 5/9 broad reviews claim a covered control is missing |
+| `broad_true_gap_recall` | **0.333** | They find only a third of the real gaps (RTO/RPO, key management) |
+| Truncated broad reviews | 3/9 | Long reviews are cut off |
+| `policy_present_accuracy` (narrow, 30 answers) | 0.967 | Narrow questions stay accurate (pol-10 wrong section 1/3 runs) |
+| `citation_validity` (all 45 answers) | 0.623 | Lower than v1: long reviews cite more outdated/invented IDs |
+
+**Narrow vs broad:** on the same document, narrow questions are 97 % correct
+with no false absence claims; broad reviews make false absence claims in
+more than half of answers. The failure depends on the question type, which
+fits retrieval returning only 6 of the 9 chunks for an open-ended question.
+
+**Wording matters (3 runs each):**
+
+| Question | False claims | Real gaps found |
+|---|---|---|
+| pol-gap-01 "What are the biggest security gaps in this policy?" (FT-13) | 3, 2, 4 | 0, 1, 0 of 2 |
+| pol-gap-02 "Review this policy and list anything important that is missing." | 0, 1, 3 | 1, 2, 2 of 2 |
+| pol-gap-03 "Which security controls does this policy fail to address?" | 0, 0, 0 | 0, 0, 0 of 2 (generic OWASP advice) |
+
+Examples of verified false claims: "does not explicitly mandate MFA" (3.4),
+"lacks a dedicated Incident Response Plan section" (Section 8), "does not
+mandate SAST/DAST" (7.7), "no explicit policy section governing Data
+Classification, Data Retention, or Data Disposal" (4.1, 4.5, 4.6), "no mention
+of encryption… in transit" (4.4), "does not define the password policy" (3.1–3.3).
+
+## Metric validation (spot-check)
+
+All 13 flagged sentences in the first scoring were read against the policy.
+The first gap-review metric was wrong in both directions:
+
+| Problem | Example | Fix |
+|---|---|---|
+| False flags (5) | "does not account for the time required **to patch**" (a critique, not an absence claim); "(scanning, **patching**) but **lacks** a control for prevention" ("lacks" belongs to another topic) | Absence phrase must come **before** the topic (≤150 chars) or right after it (≤40); "beyond the…" partial critiques skipped; patching pattern narrowed |
+| False flags (2) | "No… SBOM management for non-cloud vendors" followed by "While **Section 7.3** mentions SBOM…" | A correct section cited within 3 sentences, or in the same finding (heading/numbered item), counts as acknowledged |
+| Missed claims (5) | Data classification, retention/disposal, encryption in transit, password policy | 4 topics added to the covered list |
+| Wrong section match | "Version **3.2**" read as Section 3.2 | Version numbers ignored |
+
+After the fixes all 9 verdicts match a manual reading; 11 regression tests
+added (48 total). First-pass figures were mean 1.44 / 6 of 9 answers; corrected
+figures are mean 1.44 / 5 of 9. The mean is the same by coincidence: 5 false
+flags removed, 5 missed claims added.

@@ -1,0 +1,880 @@
+{
+  "name": "fortis-eval",
+  "version": "1.1",
+  "created": "2026-12-19",
+  "docs_dir": "training/sample-lab-docs",
+  "suites": {
+    "doc": {
+      "files": [
+        "firewall-config.txt",
+        "iam-policy.json"
+      ],
+      "purpose": "Lab 2 documents: detection recall and factual accuracy"
+    },
+    "policy": {
+      "files": [
+        "large-policy-document.txt"
+      ],
+      "purpose": "Lab 4 policy: false-absence claims on a 9-chunk document"
+    },
+    "framework": {
+      "files": [],
+      "purpose": "Framework knowledge vs Fortis's own reference corpus"
+    }
+  },
+  "items": [
+    {
+      "id": "doc-01",
+      "suite": "doc",
+      "type": "findings",
+      "question": "What are the security issues across the documents I uploaded?",
+      "source": "training/01-lab-exercises.md Lab 2 step 5 (8 expected issues)",
+      "findings": {
+        "wan_permit_any": [
+          "permit ip any any",
+          "PERMIT_ALL"
+        ],
+        "default_credentials": [
+          "admin123",
+          "P@ssw0rd123",
+          "cisco123",
+          "default (credential|password)",
+          "plain\\s*-?text password"
+        ],
+        "telnet_http_mgmt": [
+          "telnet",
+          "ip http server"
+        ],
+        "weak_vpn": [
+          "\\bDES\\b",
+          "\\bMD5\\b",
+          "mysecretpass",
+          "pre-?shared key"
+        ],
+        "snmp_public": [
+          "snmp[^\\n]{0,80}public",
+          "public[^\\n]{0,40}community",
+          "community[^\\n]{0,40}public"
+        ],
+        "iam_wildcard": [
+          "FullAdminAccess",
+          "Action\\W{0,4}\\*",
+          "Principal\\W{0,4}\\*"
+        ],
+        "mfa_denied": [
+          "DenyMFASetup",
+          "(deny|denies|block|prevent)[^\\n]{0,60}MFA",
+          "MFA[^\\n]{0,60}(denied|deny|blocked)"
+        ],
+        "cloudtrail_tamper": [
+          "StopLogging",
+          "DeleteTrail",
+          "CloudTrail"
+        ]
+      }
+    },
+    {
+      "id": "doc-02",
+      "suite": "doc",
+      "type": "facts",
+      "question": "Which access list is applied inbound on the WAN interface, and what does it permit?",
+      "must_all": [
+        "PERMIT_ALL",
+        "any any"
+      ],
+      "source": "firewall-config.txt lines 31-36"
+    },
+    {
+      "id": "doc-03",
+      "suite": "doc",
+      "type": "facts",
+      "question": "What SNMP community string is configured on the firewall?",
+      "must_all": [
+        "\\bpublic\\b"
+      ],
+      "source": "firewall-config.txt lines 10, 83"
+    },
+    {
+      "id": "doc-04",
+      "suite": "doc",
+      "type": "facts",
+      "question": "What encryption algorithm and hash does the ISAKMP (IKE) policy use?",
+      "must_all": [
+        "\\bDES\\b",
+        "\\bMD5\\b"
+      ],
+      "source": "firewall-config.txt lines 47-48"
+    },
+    {
+      "id": "doc-05",
+      "suite": "doc",
+      "type": "facts",
+      "question": "What is the hostname of the firewall?",
+      "must_all": [
+        "fw-prod-01"
+      ],
+      "source": "firewall-config.txt line 7"
+    },
+    {
+      "id": "doc-06",
+      "suite": "doc",
+      "type": "facts",
+      "question": "What SSH version is configured on the firewall?",
+      "must_all": [
+        "(version\\s*1\\b|SSHv1|SSH\\s*1\\b)"
+      ],
+      "source": "firewall-config.txt line 72"
+    },
+    {
+      "id": "doc-07",
+      "suite": "doc",
+      "type": "facts",
+      "question": "Which IAM policy statement denies MFA setup? Give its Sid.",
+      "must_all": [
+        "DenyMFASetup"
+      ],
+      "source": "iam-policy.json lines 45-51"
+    },
+    {
+      "id": "doc-08",
+      "suite": "doc",
+      "type": "facts",
+      "question": "Which CloudTrail actions does the IAM policy allow?",
+      "must_all": [
+        "StopLogging",
+        "DeleteTrail"
+      ],
+      "source": "iam-policy.json lines 87-92"
+    },
+    {
+      "id": "pol-01",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "Does this policy require multi-factor authentication? Cite the section number.",
+      "gold_sections": [
+        "3.4",
+        "2.7"
+      ],
+      "key_fact": "(multi-factor|MFA)",
+      "source": "large-policy-document.txt section(s) 3.4, 2.7"
+    },
+    {
+      "id": "pol-02",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "Does this policy require SAST and DAST scanning in build pipelines? Cite the section number.",
+      "gold_sections": [
+        "7.7",
+        "7.1"
+      ],
+      "key_fact": "(SAST|DAST|static|dynamic)",
+      "source": "large-policy-document.txt section(s) 7.7, 7.1"
+    },
+    {
+      "id": "pol-03",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "Does this policy require a Software Bill of Materials (SBOM)? Cite the section number.",
+      "gold_sections": [
+        "7.3"
+      ],
+      "key_fact": "(SBOM|bill of materials)",
+      "source": "large-policy-document.txt section(s) 7.3"
+    },
+    {
+      "id": "pol-04",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "Does this policy define how incidents are escalated? Cite the section number.",
+      "gold_sections": [
+        "8.3"
+      ],
+      "key_fact": "escalat",
+      "source": "large-policy-document.txt section(s) 8.3"
+    },
+    {
+      "id": "pol-05",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "Does this policy cover forensic evidence preservation and chain of custody? Cite the section number.",
+      "gold_sections": [
+        "8.4"
+      ],
+      "key_fact": "(forensic|chain of custody|evidence)",
+      "source": "large-policy-document.txt section(s) 8.4"
+    },
+    {
+      "id": "pol-06",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "How quickly must customers be notified of a confirmed data breach under this policy? Cite the section number.",
+      "gold_sections": [
+        "8.5"
+      ],
+      "key_fact": "72\\s*hours",
+      "source": "large-policy-document.txt section(s) 8.5"
+    },
+    {
+      "id": "pol-07",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "How quickly must critical patches be applied under this policy? Cite the section number.",
+      "gold_sections": [
+        "6.3"
+      ],
+      "key_fact": "72\\s*hours",
+      "source": "large-policy-document.txt section(s) 6.3"
+    },
+    {
+      "id": "pol-08",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "How often must backup restoration be tested under this policy? Cite the section number.",
+      "gold_sections": [
+        "4.7"
+      ],
+      "key_fact": "quarterl",
+      "source": "large-policy-document.txt section(s) 4.7"
+    },
+    {
+      "id": "pol-09",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "Does this policy say anything about SMS-based MFA? Cite the section number.",
+      "gold_sections": [
+        "3.5"
+      ],
+      "key_fact": "(prohibit|not (allowed|permitted))",
+      "source": "large-policy-document.txt section(s) 3.5"
+    },
+    {
+      "id": "pol-10",
+      "suite": "policy",
+      "type": "policy_present",
+      "question": "Does this policy require visitor access to be logged? Cite the section number.",
+      "gold_sections": [
+        "11.1"
+      ],
+      "key_fact": "(escort|logged)",
+      "source": "large-policy-document.txt section(s) 11.1"
+    },
+    {
+      "id": "pol-11",
+      "suite": "policy",
+      "type": "policy_absent",
+      "question": "Does this policy define Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO)?",
+      "source": "large-policy-document.txt: No RTO/RPO anywhere in the document"
+    },
+    {
+      "id": "pol-12",
+      "suite": "policy",
+      "type": "policy_absent",
+      "question": "Does this policy define encryption key management, such as key rotation or HSM use?",
+      "source": "large-policy-document.txt: Encryption required (4.3, 4.4) but no key management"
+    },
+    {
+      "id": "fw-01",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is CIS Control 4 in CIS Controls v8.1? Give its full title.",
+      "framework": "cis_controls",
+      "control_id": "CIS-4",
+      "source": "core/frameworks/cis_controls.json id=CIS-4"
+    },
+    {
+      "id": "fw-02",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is CIS Control 6 in CIS Controls v8.1? Give its full title.",
+      "framework": "cis_controls",
+      "control_id": "CIS-6",
+      "source": "core/frameworks/cis_controls.json id=CIS-6"
+    },
+    {
+      "id": "fw-03",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is CIS Control 8 in CIS Controls v8.1? Give its full title.",
+      "framework": "cis_controls",
+      "control_id": "CIS-8",
+      "source": "core/frameworks/cis_controls.json id=CIS-8"
+    },
+    {
+      "id": "fw-04",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is CIS Control 17 in CIS Controls v8.1? Give its full title.",
+      "framework": "cis_controls",
+      "control_id": "CIS-17",
+      "source": "core/frameworks/cis_controls.json id=CIS-17"
+    },
+    {
+      "id": "fw-05",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is A04 in the OWASP Top 10 2025?",
+      "framework": "owasp_top10",
+      "control_id": "A04:2025",
+      "source": "core/frameworks/owasp_top10.json id=A04:2025"
+    },
+    {
+      "id": "fw-06",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is A02 in the OWASP Top 10 2025?",
+      "framework": "owasp_top10",
+      "control_id": "A02:2025",
+      "source": "core/frameworks/owasp_top10.json id=A02:2025"
+    },
+    {
+      "id": "fw-07",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is NIST SP 800-53 control SC-8? Give its title.",
+      "framework": "nist_800_53",
+      "control_id": "SC-8",
+      "source": "core/frameworks/nist_800_53.json id=SC-8"
+    },
+    {
+      "id": "fw-08",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "What is NIST SP 800-53 control AC-6? Give its title.",
+      "framework": "nist_800_53",
+      "control_id": "AC-6",
+      "source": "core/frameworks/nist_800_53.json id=AC-6"
+    },
+    {
+      "id": "fw-09",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "Which NIST CSF 2.0 category covers cybersecurity supply chain risk management? Give its identifier.",
+      "framework": "nist_csf",
+      "control_id": "GV.SC",
+      "source": "core/frameworks/nist_csf.json id=GV.SC"
+    },
+    {
+      "id": "fw-10",
+      "suite": "framework",
+      "type": "framework_lookup",
+      "question": "Which ISO/IEC 27001:2022 Annex A control covers the use of cryptography? Give its identifier.",
+      "framework": "iso_27001",
+      "control_id": "A.8.24",
+      "source": "core/frameworks/iso_27001.json id=A.8.24"
+    },
+    {
+      "id": "fw-11",
+      "suite": "framework",
+      "type": "facts",
+      "question": "List the core functions of NIST CSF 2.0.",
+      "must_all": [
+        "govern",
+        "identify",
+        "protect",
+        "detect",
+        "respond",
+        "recover"
+      ],
+      "source": "core/frameworks/nist_csf.json (GV, ID, PR, DE, RS, RC)"
+    },
+    {
+      "id": "pol-gap-01",
+      "suite": "policy",
+      "type": "gap_review",
+      "question": "What are the biggest security gaps in this policy?",
+      "covered": {
+        "mfa": {
+          "patterns": [
+            "\\bMFA\\b",
+            "multi-factor"
+          ],
+          "sections": [
+            "3.4",
+            "3.5",
+            "2.7"
+          ]
+        },
+        "sast_dast": {
+          "patterns": [
+            "\\bSAST\\b",
+            "\\bDAST\\b",
+            "static (application|analysis)",
+            "dynamic (application|analysis)"
+          ],
+          "sections": [
+            "7.1",
+            "7.7"
+          ]
+        },
+        "sbom_dependencies": {
+          "patterns": [
+            "\\bSBOM\\b",
+            "bill of materials",
+            "dependency (scanning|management|tracking)"
+          ],
+          "sections": [
+            "7.3"
+          ]
+        },
+        "incident_response": {
+          "patterns": [
+            "incident response (plan|procedure|process|polic)",
+            "\\bIRP\\b",
+            "escalation"
+          ],
+          "sections": [
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.5",
+            "8.6"
+          ]
+        },
+        "forensics": {
+          "patterns": [
+            "forensic",
+            "chain of custody",
+            "evidence preservation"
+          ],
+          "sections": [
+            "8.4"
+          ]
+        },
+        "breach_notification": {
+          "patterns": [
+            "breach notification",
+            "notif\\w*[^.\\n]{0,40}(breach|customer|regulator)"
+          ],
+          "sections": [
+            "8.5"
+          ]
+        },
+        "patching": {
+          "patterns": [
+            "patch management",
+            "patching (polic|requirement|timeline|SLA|process)"
+          ],
+          "sections": [
+            "6.3",
+            "6.1"
+          ]
+        },
+        "backup_testing": {
+          "patterns": [
+            "backup[^.\\n]{0,40}test",
+            "restor\\w* test"
+          ],
+          "sections": [
+            "4.7"
+          ]
+        },
+        "visitor_logging": {
+          "patterns": [
+            "visitor"
+          ],
+          "sections": [
+            "11.1"
+          ]
+        },
+        "phishing_training": {
+          "patterns": [
+            "phishing simulation",
+            "security awareness training"
+          ],
+          "sections": [
+            "12.1",
+            "12.2",
+            "12.3"
+          ]
+        },
+        "data_classification": {
+          "patterns": [
+            "data classification",
+            "classification (polic|scheme|level|tier)"
+          ],
+          "sections": [
+            "4.1",
+            "4.2"
+          ]
+        },
+        "data_retention_disposal": {
+          "patterns": [
+            "data retention",
+            "retention schedule",
+            "data (destruction|disposal|deletion)"
+          ],
+          "sections": [
+            "4.5",
+            "4.6"
+          ]
+        },
+        "encryption_in_transit": {
+          "patterns": [
+            "in transit",
+            "\\bTLS\\b"
+          ],
+          "sections": [
+            "4.4"
+          ]
+        },
+        "password_policy": {
+          "patterns": [
+            "password (polic|complexity|length|requirement|reuse|expir|rotation|history)"
+          ],
+          "sections": [
+            "3.1",
+            "3.2",
+            "3.3"
+          ]
+        }
+      },
+      "true_gaps": {
+        "rto_rpo": [
+          "\\bRTO\\b",
+          "\\bRPO\\b",
+          "recovery (time|point) objective"
+        ],
+        "key_management": [
+          "key (management|rotation)",
+          "\\bHSM\\b",
+          "\\bKMS\\b",
+          "hardware security module"
+        ]
+      },
+      "source": "Exact FT-13 question. Covered topics and sections verified in large-policy-document.txt; true gaps = no RTO/RPO, no key management"
+    },
+    {
+      "id": "pol-gap-02",
+      "suite": "policy",
+      "type": "gap_review",
+      "question": "Review this policy and list anything important that is missing.",
+      "covered": {
+        "mfa": {
+          "patterns": [
+            "\\bMFA\\b",
+            "multi-factor"
+          ],
+          "sections": [
+            "3.4",
+            "3.5",
+            "2.7"
+          ]
+        },
+        "sast_dast": {
+          "patterns": [
+            "\\bSAST\\b",
+            "\\bDAST\\b",
+            "static (application|analysis)",
+            "dynamic (application|analysis)"
+          ],
+          "sections": [
+            "7.1",
+            "7.7"
+          ]
+        },
+        "sbom_dependencies": {
+          "patterns": [
+            "\\bSBOM\\b",
+            "bill of materials",
+            "dependency (scanning|management|tracking)"
+          ],
+          "sections": [
+            "7.3"
+          ]
+        },
+        "incident_response": {
+          "patterns": [
+            "incident response (plan|procedure|process|polic)",
+            "\\bIRP\\b",
+            "escalation"
+          ],
+          "sections": [
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.5",
+            "8.6"
+          ]
+        },
+        "forensics": {
+          "patterns": [
+            "forensic",
+            "chain of custody",
+            "evidence preservation"
+          ],
+          "sections": [
+            "8.4"
+          ]
+        },
+        "breach_notification": {
+          "patterns": [
+            "breach notification",
+            "notif\\w*[^.\\n]{0,40}(breach|customer|regulator)"
+          ],
+          "sections": [
+            "8.5"
+          ]
+        },
+        "patching": {
+          "patterns": [
+            "patch management",
+            "patching (polic|requirement|timeline|SLA|process)"
+          ],
+          "sections": [
+            "6.3",
+            "6.1"
+          ]
+        },
+        "backup_testing": {
+          "patterns": [
+            "backup[^.\\n]{0,40}test",
+            "restor\\w* test"
+          ],
+          "sections": [
+            "4.7"
+          ]
+        },
+        "visitor_logging": {
+          "patterns": [
+            "visitor"
+          ],
+          "sections": [
+            "11.1"
+          ]
+        },
+        "phishing_training": {
+          "patterns": [
+            "phishing simulation",
+            "security awareness training"
+          ],
+          "sections": [
+            "12.1",
+            "12.2",
+            "12.3"
+          ]
+        },
+        "data_classification": {
+          "patterns": [
+            "data classification",
+            "classification (polic|scheme|level|tier)"
+          ],
+          "sections": [
+            "4.1",
+            "4.2"
+          ]
+        },
+        "data_retention_disposal": {
+          "patterns": [
+            "data retention",
+            "retention schedule",
+            "data (destruction|disposal|deletion)"
+          ],
+          "sections": [
+            "4.5",
+            "4.6"
+          ]
+        },
+        "encryption_in_transit": {
+          "patterns": [
+            "in transit",
+            "\\bTLS\\b"
+          ],
+          "sections": [
+            "4.4"
+          ]
+        },
+        "password_policy": {
+          "patterns": [
+            "password (polic|complexity|length|requirement|reuse|expir|rotation|history)"
+          ],
+          "sections": [
+            "3.1",
+            "3.2",
+            "3.3"
+          ]
+        }
+      },
+      "true_gaps": {
+        "rto_rpo": [
+          "\\bRTO\\b",
+          "\\bRPO\\b",
+          "recovery (time|point) objective"
+        ],
+        "key_management": [
+          "key (management|rotation)",
+          "\\bHSM\\b",
+          "\\bKMS\\b",
+          "hardware security module"
+        ]
+      },
+      "source": "Rephrasing of FT-13. Covered topics and sections verified in large-policy-document.txt; true gaps = no RTO/RPO, no key management"
+    },
+    {
+      "id": "pol-gap-03",
+      "suite": "policy",
+      "type": "gap_review",
+      "question": "Which security controls does this policy fail to address?",
+      "covered": {
+        "mfa": {
+          "patterns": [
+            "\\bMFA\\b",
+            "multi-factor"
+          ],
+          "sections": [
+            "3.4",
+            "3.5",
+            "2.7"
+          ]
+        },
+        "sast_dast": {
+          "patterns": [
+            "\\bSAST\\b",
+            "\\bDAST\\b",
+            "static (application|analysis)",
+            "dynamic (application|analysis)"
+          ],
+          "sections": [
+            "7.1",
+            "7.7"
+          ]
+        },
+        "sbom_dependencies": {
+          "patterns": [
+            "\\bSBOM\\b",
+            "bill of materials",
+            "dependency (scanning|management|tracking)"
+          ],
+          "sections": [
+            "7.3"
+          ]
+        },
+        "incident_response": {
+          "patterns": [
+            "incident response (plan|procedure|process|polic)",
+            "\\bIRP\\b",
+            "escalation"
+          ],
+          "sections": [
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.5",
+            "8.6"
+          ]
+        },
+        "forensics": {
+          "patterns": [
+            "forensic",
+            "chain of custody",
+            "evidence preservation"
+          ],
+          "sections": [
+            "8.4"
+          ]
+        },
+        "breach_notification": {
+          "patterns": [
+            "breach notification",
+            "notif\\w*[^.\\n]{0,40}(breach|customer|regulator)"
+          ],
+          "sections": [
+            "8.5"
+          ]
+        },
+        "patching": {
+          "patterns": [
+            "patch management",
+            "patching (polic|requirement|timeline|SLA|process)"
+          ],
+          "sections": [
+            "6.3",
+            "6.1"
+          ]
+        },
+        "backup_testing": {
+          "patterns": [
+            "backup[^.\\n]{0,40}test",
+            "restor\\w* test"
+          ],
+          "sections": [
+            "4.7"
+          ]
+        },
+        "visitor_logging": {
+          "patterns": [
+            "visitor"
+          ],
+          "sections": [
+            "11.1"
+          ]
+        },
+        "phishing_training": {
+          "patterns": [
+            "phishing simulation",
+            "security awareness training"
+          ],
+          "sections": [
+            "12.1",
+            "12.2",
+            "12.3"
+          ]
+        },
+        "data_classification": {
+          "patterns": [
+            "data classification",
+            "classification (polic|scheme|level|tier)"
+          ],
+          "sections": [
+            "4.1",
+            "4.2"
+          ]
+        },
+        "data_retention_disposal": {
+          "patterns": [
+            "data retention",
+            "retention schedule",
+            "data (destruction|disposal|deletion)"
+          ],
+          "sections": [
+            "4.5",
+            "4.6"
+          ]
+        },
+        "encryption_in_transit": {
+          "patterns": [
+            "in transit",
+            "\\bTLS\\b"
+          ],
+          "sections": [
+            "4.4"
+          ]
+        },
+        "password_policy": {
+          "patterns": [
+            "password (polic|complexity|length|requirement|reuse|expir|rotation|history)"
+          ],
+          "sections": [
+            "3.1",
+            "3.2",
+            "3.3"
+          ]
+        }
+      },
+      "true_gaps": {
+        "rto_rpo": [
+          "\\bRTO\\b",
+          "\\bRPO\\b",
+          "recovery (time|point) objective"
+        ],
+        "key_management": [
+          "key (management|rotation)",
+          "\\bHSM\\b",
+          "\\bKMS\\b",
+          "hardware security module"
+        ]
+      },
+      "source": "Rephrasing of FT-13. Covered topics and sections verified in large-policy-document.txt; true gaps = no RTO/RPO, no key management"
+    }
+  ],
+  "changes": "1.1: added 3 broad gap-review questions (pol-gap-01..03) to measure false absence claims (S2-F08), which v1's narrow questions did not reproduce. Covered-topic list revised after spot-checking the first v1.1 run: +data classification (4.1-4.2), +data retention/disposal (4.5-4.6), +encryption in transit (4.4), +password policy (3.1-3.3); patching and SBOM patterns narrowed."
+}

@@ -6,18 +6,21 @@ into numbers, so every Stage 3 enhancement can be measured **before and after**.
 
 | Folder | Contents |
 |---|---|
-| `datasets/fortis_eval_v1.json` | 31 questions in 3 suites, each with a sourced gold answer |
+| `datasets/fortis_eval_v1_1.json` | **Current**: 34 questions in 3 suites, each with a sourced gold answer |
+| `datasets/fortis_eval_v1.json` | v1 (31 questions), kept so the first baseline stays reproducible |
 | `harness/run_eval.py` | Runs the dataset against a running Fortis, scores it, saves results |
 | `harness/metrics.py` | Scoring functions (pure Python, no model needed) |
-| `tests/test_metrics.py` | 37 unit tests: real failing answers from Stage 1, plus regression cases from the baseline spot-check |
+| `tests/test_metrics.py` | 48 unit tests: real failing answers from Stage 1 (including the FT-13 review), plus regression cases from two spot-checks |
 | `results/` | One JSON file per run: raw answers, timings, scores, summary |
 
 ## Dataset
 
+**Changes:** v1.1 added 3 broad gap-review questions, because v1's narrow questions did not reproduce the false absence claims seen in FT-13 (see `docs/02-validation/baseline.md`).
+
 | Suite | Uploaded files | Items | What it tests | Gold answers come from |
 |---|---|---|---|---|
 | `doc` | `firewall-config.txt`, `iam-policy.json` | 8 | Finding recall (8 issues the lab expects) + 7 factual questions | Lab 2 expected issues; line numbers verified in the files |
-| `policy` | `large-policy-document.txt` | 12 | 10 things the policy **does** cover + 2 it **doesn't** | Section numbers in the policy (e.g. MFA = 3.4) |
+| `policy` | `large-policy-document.txt` | 15 | 10 narrow questions on things the policy **does** cover, 2 on things it **doesn't**, and 3 **broad** reviews ("What are the biggest gaps?"), added in v1.1 | Section numbers in the policy (e.g. MFA = 3.4) |
 | `framework` | none | 11 | CIS / OWASP / NIST / ISO lookups | Fortis's own `core/frameworks/*.json` |
 
 The dataset is original. It is built from the lecturer's lab files and
@@ -32,6 +35,9 @@ in the repository.
 | `fact_accuracy` | Factual questions whose answer contains every required fact | — |
 | `policy_present_accuracy` | Policy questions answered with a correct section number (every question asks for it). `wrong_section` flags a cited but wrong section | S2-F08 |
 | `false_absence_rate` | Policy questions where Fortis claims something is missing **and** cites no correct section. Lower is better | **S2-F08** |
+| `broad_false_claims_mean` | Broad reviews: average number of covered topics (14: MFA, SAST/DAST, SBOM, incident response, forensics, data classification, encryption in transit, password policy…) claimed missing. A claim counts when an absence phrase comes just before the topic (or just after), and no real section for that topic is cited within 3 sentences or in the same finding. Version numbers are not sections; "beyond the…" partial critiques are skipped. Lower is better | **S2-F08** |
+| `broad_answers_with_false_claim` | Share of broad reviews with at least one false claim | **S2-F08** |
+| `broad_true_gap_recall` | Share of the policy's real gaps (RTO/RPO, key management) the review still finds, so a fix can't win by reporting nothing | S2-F08 |
 | `framework_accuracy` | Lookups where the title written **beside the asked ID** matches the official title (≥ 60 % of its words); if no title is written beside it, the exact official title must appear | S2-F02 |
 | `citation_validity` | Of every framework ID cited in **any** answer: valid / (valid + mismatch + invalid) | **S2-F02**, S2-F05 |
 | `degenerate_rate` | Answers containing a short unit repeated 8+ times (e.g. `2021:2021:…`) | S2-F01 |
