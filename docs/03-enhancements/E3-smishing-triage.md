@@ -1,7 +1,7 @@
 # E3 — SMS phishing (smishing) triage with IOC extraction
 
 **Table 9 requirement:** Security enhancement + Innovation enhancement (also adds an original dataset split and new metrics)
-**Status:** In progress (built and evaluated offline; LLM baseline comparison next)
+**Status:** In progress (built, evaluated offline and against the LLM baseline; neutral-prompt check next)
 **Commits:** see `git log -- core/smishing.py`
 
 ## Problem
@@ -10,8 +10,8 @@ into chat is handled like any other question:
 
 - the verdict comes from the model, so it changes between runs (S2-F09) and
   cannot be explained line by line;
-- links in the message can be repeated back **live** in the answer, where they
-  are clickable in the desktop app;
+- links in the message are repeated back in full; the desktop chat turns bare
+  URLs into clickable links (markdown-it `linkify: true`);
 - the message itself goes into the prompt, so instructions hidden in a
   malicious SMS can steer the model (prompt injection);
 - there is no structured list of indicators an analyst can block or search for.
@@ -99,10 +99,48 @@ reached "high risk" (0.90 on dev), with the rest marked "suspicious". The
 weights were tuned on dev. Both verdicts tell the user not to act on the
 message, but this is the clearest sign of overfitting and is reported as such.
 
-### Next: LLM baseline
-`--llm-baseline` sends the same 50 messages to stock Fortis chat and measures
-F1, format compliance and how often the answer repeats a malicious link live.
-Results to be added here.
+### Baseline: stock Fortis chat (`eval/results/2026-12-20_213659_e3-llm-baseline.json`)
+Same 50 messages pasted into ordinary chat, at commit 4d611ba, asking "Is it a
+phishing (smishing) attempt?" with a required first line `VERDICT: …`.
+Every answer was read by hand before these figures were accepted.
+
+| Metric (all 50) | Stock chat (LLM) | `/triage` (E3) |
+|---|---|---|
+| F1 | 0.845 | 1.000 (blind test: 0.947) |
+| Recall (scams flagged) | 1.00 | 1.00 (blind test: 0.90) |
+| False positives (genuine messages called scams) | **11/20 (55%)** | **0/20** |
+| Verdict line present | 50/50 | n/a (deterministic) |
+| Scam answers repeating the scam domain un-defanged | 23/30 (77%) | 0/30 (all defanged) |
+| Answers citing controls that do not apply (CSRF, certificate validation, OWASP, GDPR) | 34/50 | 0 (only T1566, from Fortis data) |
+| Answers with wrong reporting advice | 8/50 | 0 (fixed text) |
+| Median time per message | 3,680 ms | about 0.1 ms |
+
+**What reading the answers showed:**
+- **The false positives are real**, not scoring errors. The model invented
+  reasons: "legitimate banks never send SMS codes" for a genuine Barclays
+  one-time code; the real `amazon.co.uk` and `royalmail.com` links called
+  spoofing; texts with no link said to contain a link "not shown here".
+  A tool that calls a friend's "Urgent!! did you leave your keys" text a
+  phishing attack teaches people to ignore it.
+- **Wrong reporting advice:** "7726 in the US" (7726 is the UK number) in 4
+  answers; "blockphishing" (not a real service) in 3; "9999" in 1; and in d13,
+  **999**, the UK emergency number, for reporting a spam text.
+- **Irrelevant framework mappings:** CWE-352 (CSRF) in 13 answers, CWE-295
+  (certificate validation) in 11, OWASP Top 10 in 11, GDPR in 5. The
+  retrieval context offers these controls, and the model uses them even when
+  they make no sense for a text message.
+- **Correction to my own metric:** I first described the repeated domains as
+  "clickable". Checking the UI showed that every one of the 23 was inside a
+  Markdown code span, and markdown-it's `linkify` does not create links
+  there. So they were **copyable, not clickable** in this run. The metric was
+  renamed `repeated_indicator_rate`, and `repeated_outside_code_rate` (0 in
+  this run) now tracks the clickable case separately. Fortis does turn bare
+  URLs into links (`linkify: true`), so the risk exists; `/triage` removes it
+  by defanging everything.
+
+**Possible bias:** the question "Is it a phishing attempt?" may push the
+model towards yes. `--prompt neutral` ("Is it genuine or a scam?") reruns the
+baseline to test this. Results to be added.
 
 ## Trade-offs and limitations
 - **Wording I didn't anticipate** can slip through. Rules need maintenance as

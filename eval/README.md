@@ -8,7 +8,7 @@ into numbers, so every Stage 3 enhancement can be measured **before and after**.
 |---|---|
 | `datasets/fortis_eval_v1_1.json` | **Current**: 34 questions in 3 suites, each with a sourced gold answer |
 | `datasets/smishing_v1.json` | E3: 50 SMS messages (dev 30 / frozen test 20) with gold URLs and phone numbers |
-| `harness/run_smishing_eval.py` | E3: offline triage metrics, or `--llm-baseline` against stock Fortis chat |
+| `harness/run_smishing_eval.py` | E3: offline triage metrics, or `--llm-baseline` against stock Fortis chat (`--prompt neutral` to test question bias) |
 | `datasets/fortis_eval_v1.json` | v1 (31 questions), kept so the first baseline stays reproducible |
 | `harness/run_eval.py` | Runs the dataset against a running Fortis, scores it, saves results |
 | `harness/metrics.py` | Scoring functions (pure Python, no model needed) |

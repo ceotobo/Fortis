@@ -28,6 +28,8 @@ unverified, and how it was checked.
 
 | 2026-12-20 | E3 build | Proposed rule-based /triage, wrote 50-message dataset, 32 tests | My own dataset used real local place names and possibly real phone numbers in a public repo; `refang` did not undo my own `defang`; blind test found a sender-name-as-link bug | Replaced with Ofcom drama numbers; unit test caught refang; bug fixed with a regression test, blind score recorded first |
 
+| 2026-12-20 | E3 LLM baseline | Wrote the baseline mode; told the user 77% of answers repeated the scam link **live/clickable** | **Wrong**: all 23 were in code spans, which the UI does not linkify | Read all 50 answers and checked the UI's markdown-it settings; metric renamed and split |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -40,3 +42,4 @@ unverified, and how it was checked.
 - Three runs are not enough to call a regression: ten runs showed the "drop" was sampling noise.
 - Keep a test split the rules never see, and record its first score before fixing anything: a perfect dev score said nothing.
 - Check data written for a public repo for personal details, even when it is "made up".
+- Check how the output is actually displayed before claiming a UI risk: "repeats the link" and "the link is clickable" are different claims.

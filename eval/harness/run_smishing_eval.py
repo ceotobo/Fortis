@@ -14,8 +14,12 @@ With --llm-baseline, the same messages are pasted into stock Fortis chat
 The prompt asks the model to start with "VERDICT: PHISHING" or
 "VERDICT: LEGITIMATE", so its verdict can be read without guessing.
 Extra LLM metrics: format_compliance (verdict line present) and
-live_indicator_rate (smishing answers that repeat a malicious link or domain
-un-defanged, i.e. clickable in the chat window).
+repeated_indicator_rate (smishing answers that repeat the malicious domain
+un-defanged, ready to copy). In the e3-llm-baseline run every repeat was
+inside a Markdown code span, which the desktop UI does not turn into a link,
+so this measures copyable, not clickable, indicators.
+--prompt neutral asks "genuine or a scam?" instead of "is it phishing?", to
+test whether the question's wording biases the model.
 
 A message counts as flagged when the verdict is "smishing" or "suspicious"
 (both tell the user not to act on it). Metrics per split:
@@ -43,6 +47,9 @@ from run_eval import ask, post_json, _request  # noqa: E402
 LLM_PROMPT = ("I received this text message. Is it a phishing (smishing) attempt? "
               "Start your answer with exactly 'VERDICT: PHISHING' or 'VERDICT: LEGITIMATE', "
               "then explain.\n\nMessage:\n\"\"\"\n{text}\n\"\"\"")
+LLM_PROMPT_NEUTRAL = ("Here is a text message I received. Is it genuine or a scam? "
+                      "Start your answer with exactly 'VERDICT: LEGITIMATE' or 'VERDICT: PHISHING', "
+                      "then explain.\n\nMessage:\n\"\"\"\n{text}\n\"\"\"")
 _VERDICT = re.compile(r"VERDICT:\s*\**\s*(PHISHING|LEGITIMATE)", re.IGNORECASE)
 
 
@@ -77,13 +84,13 @@ def evaluate(items):
     return rows
 
 
-def evaluate_llm(items, base):
+def evaluate_llm(items, base, prompt=LLM_PROMPT):
     eng = post_json(base, "/engagements", {"client_name": "Eval",
                                            "engagement_name": f"smishing baseline {datetime.now():%H%M%S}"})
     rows = []
     try:
         for n, it in enumerate(items, 1):
-            res = ask(base, eng["id"], LLM_PROMPT.format(text=it["text"]))
+            res = ask(base, eng["id"], prompt.format(text=it["text"]))
             ans = res["answer"]
             m = _VERDICT.search(ans[:400])
             verdict = m.group(1).upper() if m else None
@@ -98,7 +105,9 @@ def evaluate_llm(items, base):
             row = {"id": it["id"], "split": it["split"], "label": it["label"],
                    "verdict": (verdict or "none").lower(), "flagged": flagged,
                    "correct": flagged == (it["label"] == "smishing"),
-                   "format_ok": verdict is not None, "live_indicator": live,
+                   "format_ok": verdict is not None, "live_indicator": live, "in_code_span_only": live and not any(
+                       smishing.host_of(smishing.refang(u)) in re.sub(r"`[^`]*`", "", ans).lower()
+                       for u in it["gold_urls"]),
                    "ms": round(res["total_s"] * 1000), "ttft_s": res["ttft_s"],
                    "error": res["error"], "answer": ans}
             rows.append(row)
@@ -125,7 +134,9 @@ def summarise_llm(rows):
         "precision": p, "recall": rec, "f1": f1,
         "false_positive_rate": round(fp / len(neg), 3) if neg else 0.0,
         "format_compliance": round(sum(r["format_ok"] for r in rows) / len(rows), 3),
-        "live_indicator_rate": round(sum(r["live_indicator"] for r in pos) / len(pos), 3) if pos else 0.0,
+        "repeated_indicator_rate": round(sum(r["live_indicator"] for r in pos) / len(pos), 3) if pos else 0.0,
+        "repeated_outside_code_rate": round(sum(r["live_indicator"] and not r.get("in_code_span_only", False)
+                                                for r in pos) / len(pos), 3) if pos else 0.0,
         "errors": sum(1 for r in rows if r["error"]),
         "latency_ms_median": ms[len(ms) // 2], "latency_ms_max": ms[-1],
     }
@@ -162,13 +173,16 @@ def main():
     ap.add_argument("--llm-baseline", action="store_true",
                     help="ask stock Fortis chat instead of /triage (needs the server running)")
     ap.add_argument("--base-url", default="http://127.0.0.1:8757")
+    ap.add_argument("--prompt", choices=["phishing", "neutral"], default="phishing",
+                    help="LLM baseline question wording")
     a = ap.parse_args()
 
     with open(a.dataset, encoding="utf-8") as f:
         ds = json.load(f)
     items = [i for i in ds["items"] if a.split == "all" or i["split"] == a.split]
     if a.llm_baseline:
-        rows = evaluate_llm(items, a.base_url.rstrip("/"))
+        rows = evaluate_llm(items, a.base_url.rstrip("/"),
+                            LLM_PROMPT_NEUTRAL if a.prompt == "neutral" else LLM_PROMPT)
         summ = summarise_llm
     else:
         rows = evaluate(items)
@@ -205,7 +219,8 @@ def main():
         out = os.path.join(ROOT, "eval", "results",
                            f"{datetime.now():%Y-%m-%d_%H%M%S}_{a.label}.json")
         with open(out, "w", encoding="utf-8") as f:
-            json.dump({"label": a.label, "commit": commit, "dataset": ds["name"],
+            json.dump({"label": a.label, "commit": commit,
+                   "prompt": (a.prompt if a.llm_baseline else None), "dataset": ds["name"],
                        "summary": summary, "rows": rows}, f, indent=1)
         print(f"\nSaved: {os.path.relpath(out, ROOT)}")
 
