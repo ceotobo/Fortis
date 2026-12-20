@@ -84,7 +84,9 @@ Documents, chat grounding, chat history, and reports are scoped to a
 persistent **engagement** (a client + a piece of work). Create/switch/close
 them with sidebar buttons or slash commands (`/new-engagement Client ::
 Name`, `/engagements`, `/use <id>`, `/whoami`, `/close-engagement`,
-`/report [docx|pptx|pdf]`).
+`/report [docx|pptx|pdf]`). `/triage <text message>` checks a suspicious SMS
+for phishing: it extracts the links and numbers (defanged), explains each risk
+signal and maps the result to MITRE ATT&CK, without opening any link.
 
 Everything survives restarts — including the conversation: chat turns are
 stored per engagement (newest 500) and restored automatically when you

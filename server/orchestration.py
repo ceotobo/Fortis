@@ -11,7 +11,7 @@ import os
 import re
 from typing import Dict, List, Optional
 
-from core import store, vectorstore, rag
+from core import store, vectorstore, rag, smishing
 from core.config import settings
 from core.ingestion import extract_text, chunk_text_enriched
 from core.report_intent import (
@@ -134,6 +134,9 @@ class Orchestrator:
             return self._whoami()
         if low.startswith("/close-engagement"):
             return self._close_active()
+        if low.startswith("/triage"):
+            # E3: rule-based SMS phishing triage. Never reaches the LLM.
+            return smishing.triage_command(t[len("/triage"):])
         if low.startswith("/report"):
             return self._report_cmd(t[len("/report"):])
         return None

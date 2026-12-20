@@ -25,6 +25,9 @@ unverified, and how it was checked.
 
 | 2026-12-19 | E1 design + build | Found the root cause in code (IDs and titles not indexed, titles dropped from context); wrote lookup + 21 tests | None found in the code; the first 3-run comparison suggested a recall regression | Ran doc-01 10× per mode: recall identical (0.925), so the dip was noise |
 
+
+| 2026-12-20 | E3 build | Proposed rule-based /triage, wrote 50-message dataset, 32 tests | My own dataset used real local place names and possibly real phone numbers in a public repo; `refang` did not undo my own `defang`; blind test found a sender-name-as-link bug | Replaced with Ofcom drama numbers; unit test caught refang; bug fixed with a regression test, blind score recorded first |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -35,3 +38,5 @@ unverified, and how it was checked.
 - Test what failed in practice: a dataset that only asks easy versions of a question hides the real failure.
 - A summary number can be right by coincidence: the corrected mean equalled the first one while the underlying verdicts changed.
 - Three runs are not enough to call a regression: ten runs showed the "drop" was sampling noise.
+- Keep a test split the rules never see, and record its first score before fixing anything: a perfect dev score said nothing.
+- Check data written for a public repo for personal details, even when it is "made up".

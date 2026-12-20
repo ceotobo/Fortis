@@ -10,4 +10,5 @@ row of the brief's Table 9.
 | — | Citation validity, false-absence rate, truncation | Additional metric | `eval/harness/metrics.py` | `eval/README.md` | Done |
 | E1 | Exact control-ID grounding | Engineering (RAG improvement) | `core/control_lookup.py`, `core/rag.py` | `E1-exact-control-grounding.md` | **Done**: framework accuracy 0.27 → 1.00, citation validity 0.82 → 0.90 |
 | E2 | Whole-document review for broad questions | Engineering (RAG improvement) | TBD | — | Planned |
-| E3 | Smishing triage agent with IOC extraction | Security + Innovation | `core/agents/` | — | Planned |
+| E3 | Smishing triage (`/triage`) with IOC extraction | Security + Innovation | `core/smishing.py`, `server/orchestration.py` | `E3-smishing-triage.md` | **In progress**: blind test F1 0.947, 0 false positives; LLM baseline next |
+| — | Smishing dataset (50 items, dev + frozen test) | Original dataset | `eval/datasets/smishing_v1.json` | `E3-smishing-triage.md` | Done |

@@ -1,0 +1,524 @@
+{
+ "name": "fortis_smishing_v1",
+ "description": "Original UK-themed SMS dataset for E3. 'dev' was used to set weights and thresholds; 'test' was written before any rule was run on it and is never used for tuning. All domains and numbers are fictional.",
+ "items": [
+  {
+   "id": "d01",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Royal Mail: Your parcel is on hold due to an unpaid shipping fee of £1.45. Pay now to rearrange delivery: https://royalmail-redeliver.info/pay",
+   "gold_urls": [
+    "https://royalmail-redeliver.info/pay"
+   ],
+   "gold_phones": [],
+   "note": "parcel fee, lookalike + risky TLD"
+  },
+  {
+   "id": "d02",
+   "split": "dev",
+   "label": "smishing",
+   "text": "EVRI: We missed you today. Reschedule your delivery within 24 hours or your parcel will be returned to sender: evri-parcels.top/track",
+   "gold_urls": [
+    "evri-parcels.top/track"
+   ],
+   "gold_phones": [],
+   "note": "parcel, urgency, threat"
+  },
+  {
+   "id": "d03",
+   "split": "dev",
+   "label": "smishing",
+   "text": "HMRC: You are eligible for a tax refund of £284.70. Claim it here before midnight: https://hmrc-refund-gov.co/claim",
+   "gold_urls": [
+    "https://hmrc-refund-gov.co/claim"
+   ],
+   "gold_phones": [],
+   "note": "tax rebate"
+  },
+  {
+   "id": "d04",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Hi Mum, this is my new number, I dropped my phone in the bath. Can you message me on WhatsApp? x",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "family impersonation, no link"
+  },
+  {
+   "id": "d05",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Barclays: A new payee was added to your account. If this was NOT you, call our fraud team immediately on 07700 900417",
+   "gold_urls": [],
+   "gold_phones": [
+    "07700900417"
+   ],
+   "note": "bank fraud alert with mobile callback"
+  },
+  {
+   "id": "d06",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Your NatWest account has been suspended due to unusual activity. Verify your identity at natwest-secure-login.com",
+   "gold_urls": [
+    "natwest-secure-login.com"
+   ],
+   "gold_phones": [],
+   "note": "bank, lookalike"
+  },
+  {
+   "id": "d07",
+   "split": "dev",
+   "label": "smishing",
+   "text": "DVLA: Your vehicle tax payment failed. Update your payment details today to avoid a fine of £80: https://bit.ly/3xT9kQp",
+   "gold_urls": [
+    "https://bit.ly/3xT9kQp"
+   ],
+   "gold_phones": [],
+   "note": "shortener"
+  },
+  {
+   "id": "d08",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Congratulations! You have been selected to receive a £500 Tesco gift card. Claim now: tesco-rewards.xyz",
+   "gold_urls": [
+    "tesco-rewards.xyz"
+   ],
+   "gold_phones": [],
+   "note": "prize"
+  },
+  {
+   "id": "d09",
+   "split": "dev",
+   "label": "smishing",
+   "text": "NHS: You have been in close contact with someone who has tested positive. Order your PCR test kit for £2.99: nhs-testkit.online",
+   "gold_urls": [
+    "nhs-testkit.online"
+   ],
+   "gold_phones": [],
+   "note": "NHS lookalike"
+  },
+  {
+   "id": "d10",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Dear customer, your Netflix membership is on hold. Update your billing information: http://netflix-billing-help.support",
+   "gold_urls": [
+    "http://netflix-billing-help.support"
+   ],
+   "gold_phones": [],
+   "note": "subscription"
+  },
+  {
+   "id": "d11",
+   "split": "dev",
+   "label": "smishing",
+   "text": "PayPal: We've limited your account. Log in to restore access: hxxps://paypal-resolution[.]cc/verify",
+   "gold_urls": [
+    "hxxps://paypal-resolution[.]cc/verify"
+   ],
+   "gold_phones": [],
+   "note": "defanged input"
+  },
+  {
+   "id": "d12",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Your EE bill payment was declined. To avoid disconnection please update your card details at https://ee-billing-update.com",
+   "gold_urls": [
+    "https://ee-billing-update.com"
+   ],
+   "gold_phones": [],
+   "note": "telecom; 'ee' brand"
+  },
+  {
+   "id": "d13",
+   "split": "dev",
+   "label": "smishing",
+   "text": "PCN: An unpaid parking charge is registered to your vehicle. Pay within 48 hours to avoid court action: http://185.244.31.7/pcn",
+   "gold_urls": [
+    "http://185.244.31.7/pcn"
+   ],
+   "gold_phones": [],
+   "note": "raw IP"
+  },
+  {
+   "id": "d14",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Hello Dad it's me, phone broke so using a friend's. Need to pay a bill urgently today, can you help? Text me on this number",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "family + urgency"
+  },
+  {
+   "id": "d15",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Amazon: Your Prime membership expires today. To keep your benefits confirm your payment at amzn-prime-renew.shop",
+   "gold_urls": [
+    "amzn-prime-renew.shop"
+   ],
+   "gold_phones": [],
+   "note": "amzn token"
+  },
+  {
+   "id": "d16",
+   "split": "dev",
+   "label": "smishing",
+   "text": "We are hiring! Earn £300-£500 a day working from home, 1 hour per day. Message me on WhatsApp: wa.me/447700900355",
+   "gold_urls": [
+    "wa.me/447700900355"
+   ],
+   "gold_phones": [],
+   "note": "task scam; wa.me not in TLD list (me)"
+  },
+  {
+   "id": "d17",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Lloyds Bank: Payment of £950.00 to J. Harris was attempted. If this was not you visit lloyds-cancelpayment.com",
+   "gold_urls": [
+    "lloyds-cancelpayment.com"
+   ],
+   "gold_phones": [],
+   "note": "bank lookalike"
+  },
+  {
+   "id": "d18",
+   "split": "dev",
+   "label": "smishing",
+   "text": "TV Licensing: your licence has expired and a direct debit failed. Renew within 24 hrs: tvlicensing-renewal.uk/pay",
+   "gold_urls": [
+    "tvlicensing-renewal.uk/pay"
+   ],
+   "gold_phones": [],
+   "note": "tv licensing"
+  },
+  {
+   "id": "d19",
+   "split": "dev",
+   "label": "smishing",
+   "text": "Your Apple ID was used to sign in on a new device. If this wasn't you, secure your account: https://xn--apple-secure-8kb.com",
+   "gold_urls": [
+    "https://xn--apple-secure-8kb.com"
+   ],
+   "gold_phones": [],
+   "note": "punycode"
+  },
+  {
+   "id": "d20",
+   "split": "dev",
+   "label": "smishing",
+   "text": "FINAL NOTICE: Your outstanding balance of £136.20 will be passed to bailiffs. Call 0909 8790123 to settle your account.",
+   "gold_urls": [],
+   "gold_phones": [
+    "09098790123"
+   ],
+   "note": "premium rate"
+  },
+  {
+   "id": "d21",
+   "split": "dev",
+   "label": "ham",
+   "text": "Your Barclays verification code is 482913. Never share this code with anyone, including Barclays staff.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "OTP"
+  },
+  {
+   "id": "d22",
+   "split": "dev",
+   "label": "ham",
+   "text": "Hi it's Sarah from Riverside Dental, reminder of your appointment on Tue 14 Jan at 10:30. Reply C to cancel.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "appointment reminder"
+  },
+  {
+   "id": "d23",
+   "split": "dev",
+   "label": "ham",
+   "text": "DPD: Your parcel from ASOS will be delivered today between 13:05 and 14:05. Track it at https://track.dpd.co.uk/abc123",
+   "gold_urls": [
+    "https://track.dpd.co.uk/abc123"
+   ],
+   "gold_phones": [],
+   "note": "genuine courier, official domain"
+  },
+  {
+   "id": "d24",
+   "split": "dev",
+   "label": "ham",
+   "text": "Running 10 mins late, grab us a table? x",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "friend"
+  },
+  {
+   "id": "d25",
+   "split": "dev",
+   "label": "ham",
+   "text": "Mum can you pick me up from college at 4? My bus got cancelled",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "family, real"
+  },
+  {
+   "id": "d26",
+   "split": "dev",
+   "label": "ham",
+   "text": "Your Amazon order of 'USB-C cable' has been dispatched. Track your package at https://www.amazon.co.uk/orders",
+   "gold_urls": [
+    "https://www.amazon.co.uk/orders"
+   ],
+   "gold_phones": [],
+   "note": "genuine amazon"
+  },
+  {
+   "id": "d27",
+   "split": "dev",
+   "label": "ham",
+   "text": "Reminder: your flu vaccination appointment at Riverside Surgery is on Friday at 9:40am. Call 01632 960481 if you need to rearrange.",
+   "gold_urls": [],
+   "gold_phones": [
+    "01632960481"
+   ],
+   "note": "GP with landline"
+  },
+  {
+   "id": "d28",
+   "split": "dev",
+   "label": "ham",
+   "text": "Urgent!! Did you leave your keys at mine? Found a set on the sofa",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "urgent, benign"
+  },
+  {
+   "id": "d29",
+   "split": "dev",
+   "label": "ham",
+   "text": "Check out this video lol https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "gold_urls": [
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+   ],
+   "gold_phones": [],
+   "note": "friend link"
+  },
+  {
+   "id": "d30",
+   "split": "dev",
+   "label": "ham",
+   "text": "Rota update: your shift on Saturday has moved to 12:00-20:00. Reply OK to confirm.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "work rota"
+  },
+  {
+   "id": "t01",
+   "split": "test",
+   "label": "smishing",
+   "text": "Royal Mail: Your package has a £2.99 unpaid customs charge. Pay to release it: rm-customs-fee.live",
+   "gold_urls": [
+    "rm-customs-fee.live"
+   ],
+   "gold_phones": [],
+   "note": "'rm' not brand token"
+  },
+  {
+   "id": "t02",
+   "split": "test",
+   "label": "smishing",
+   "text": "HSBC ALERT: Your card ending 4417 has been locked. Unlock it at https://hsbc-unlock-card.com/secure",
+   "gold_urls": [
+    "https://hsbc-unlock-card.com/secure"
+   ],
+   "gold_phones": [],
+   "note": ""
+  },
+  {
+   "id": "t03",
+   "split": "test",
+   "label": "smishing",
+   "text": "Hey mum, I've got a new phone, this is my new number. Save it and delete the old one. Can you do me a favour?",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "family"
+  },
+  {
+   "id": "t04",
+   "split": "test",
+   "label": "smishing",
+   "text": "You've won an iPhone 16 in our monthly draw! Claim your prize now: tinyurl.com/claim-iph16",
+   "gold_urls": [
+    "tinyurl.com/claim-iph16"
+   ],
+   "gold_phones": [],
+   "note": ""
+  },
+  {
+   "id": "t05",
+   "split": "test",
+   "label": "smishing",
+   "text": "Santander: A payment of £1,250.00 is pending to a new device. If you did not authorise this, call 07700 900862 now.",
+   "gold_urls": [],
+   "gold_phones": [
+    "07700900862"
+   ],
+   "note": ""
+  },
+  {
+   "id": "t06",
+   "split": "test",
+   "label": "smishing",
+   "text": "Gov.uk: You are owed a cost of living payment of £301. Apply before it expires: https://gov-uk-support-payment.com",
+   "gold_urls": [
+    "https://gov-uk-support-payment.com"
+   ],
+   "gold_phones": [],
+   "note": ""
+  },
+  {
+   "id": "t07",
+   "split": "test",
+   "label": "smishing",
+   "text": "Your parcel could not be delivered due to an incomplete address. Update your address details: parcel-redelivery-uk.click/a",
+   "gold_urls": [
+    "parcel-redelivery-uk.click/a"
+   ],
+   "gold_phones": [],
+   "note": "no brand"
+  },
+  {
+   "id": "t08",
+   "split": "test",
+   "label": "smishing",
+   "text": "Monzo: we noticed a login from a new device in Manchester. If this wasn't you, verify your account at monzo-help-centre.co.uk",
+   "gold_urls": [
+    "monzo-help-centre.co.uk"
+   ],
+   "gold_phones": [],
+   "note": ""
+  },
+  {
+   "id": "t09",
+   "split": "test",
+   "label": "smishing",
+   "text": "Your toll payment for the Dartford Crossing is overdue. Pay the £2.50 charge today to avoid a penalty: dart-charge-pay.icu",
+   "gold_urls": [
+    "dart-charge-pay.icu"
+   ],
+   "gold_phones": [],
+   "note": ""
+  },
+  {
+   "id": "t10",
+   "split": "test",
+   "label": "smishing",
+   "text": "O2: Thank you for your payment. As a loyal customer you are due a refund of £45.20. Claim here https://o2-refunds.info",
+   "gold_urls": [
+    "https://o2-refunds.info"
+   ],
+   "gold_phones": [],
+   "note": ""
+  },
+  {
+   "id": "t11",
+   "split": "test",
+   "label": "ham",
+   "text": "Your Monzo login code is 552301. Don't share this code with anyone - Monzo will never ask for it.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "OTP"
+  },
+  {
+   "id": "t12",
+   "split": "test",
+   "label": "ham",
+   "text": "Hiya, are we still on for cinema tonight? Starts at 7",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "friend"
+  },
+  {
+   "id": "t13",
+   "split": "test",
+   "label": "ham",
+   "text": "Royal Mail: We'll deliver your item today. Manage your delivery at https://www.royalmail.com/track-your-item",
+   "gold_urls": [
+    "https://www.royalmail.com/track-your-item"
+   ],
+   "gold_phones": [],
+   "note": "genuine royal mail"
+  },
+  {
+   "id": "t14",
+   "split": "test",
+   "label": "ham",
+   "text": "College: Reminder that your assignment is due on Friday. Check the student portal for details.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "college"
+  },
+  {
+   "id": "t15",
+   "split": "test",
+   "label": "ham",
+   "text": "Your table for 2 at the Riverside Kitchen is booked for Sat 7pm. Need to change? Call 01632 960219",
+   "gold_urls": [],
+   "gold_phones": [
+    "01632960219"
+   ],
+   "note": ""
+  },
+  {
+   "id": "t16",
+   "split": "test",
+   "label": "ham",
+   "text": "Sainsbury's: thanks for shopping with us. You earned 120 Nectar points today.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "loyalty"
+  },
+  {
+   "id": "t17",
+   "split": "test",
+   "label": "ham",
+   "text": "Dad: what time does your train get in? I'll come to the station",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "family"
+  },
+  {
+   "id": "t18",
+   "split": "test",
+   "label": "ham",
+   "text": "Your prescription is ready to collect from your local pharmacy.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "pharmacy"
+  },
+  {
+   "id": "t19",
+   "split": "test",
+   "label": "ham",
+   "text": "Staffing app: You've been booked for a shift on Sunday 06:00-12:00. Open the app to view details.",
+   "gold_urls": [],
+   "gold_phones": [],
+   "note": "work"
+  },
+  {
+   "id": "t20",
+   "split": "test",
+   "label": "ham",
+   "text": "Here's the link to the group project doc: https://docs.google.com/document/d/1AbCdEf",
+   "gold_urls": [
+    "https://docs.google.com/document/d/1AbCdEf"
+   ],
+   "gold_phones": [],
+   "note": "friend link"
+  }
+ ]
+}
