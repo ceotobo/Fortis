@@ -94,3 +94,17 @@ def test_no_unsafe_model_output_insertion(index_html):
         assert "renderMd(" in after or "esc(" in after, \
             "assistant bubble innerHTML must come from renderMd/esc (sanitized markdown)"
     assert "esc(raw)" in script, "mermaid fallback must escape the raw source"
+
+
+def test_slash_command_reply_not_wiped(index_html):
+    """S2-F13: after a slash command the UI must not rebuild the chat from
+    history unless the active engagement changed, or the command's reply
+    (never saved to history) disappears."""
+    js = _script_body(index_html)
+    assert "async function loadEngagements(restoreHistory = 'always')" in js
+    assert "restoreHistory === 'always' || activeId !== before" in js
+    m = re.search(r"if \(text\.startsWith\('/'\)\) \{(.*?)\n    return;\n  \}", js, re.DOTALL)
+    assert m, "slash-command branch of send() not found"
+    branch = m.group(1)
+    assert "loadEngagements('if-changed')" in branch
+    assert "await loadEngagements();" not in branch

@@ -22,7 +22,21 @@ Facts were checked against the uploaded files and Fortis's own reference data
 | S2-F10 | Persona ignored mid-conversation | FT-13 | GRC after General in the same chat ≈ copy of the General answer; after Clear chat GRC changes | Screenshots | Chat history dominates the new system persona |
 | S2-F11 | **Crash: context overflow** | FT-16 | `ValueError: Requested tokens (8794) exceed context window of 8192`; user sees "Internal Server Error" | Server log | History limited by message count (`_LLM_HISTORY_WINDOW = 16`, `core/rag.py:89`), not tokens; no graceful error |
 | S2-F12 | Diagram not rendered | FT-16 | Mermaid fails: id `DMZ` used for a subgraph and a node; server validator passed it so no repair | Mermaid source | `core/structured.py::reply_has_valid_diagram` checks syntax only |
-| S2-F13 | UI bug: slash replies hidden | FT-17 | `/whoami` and `/engagements` replies vanish; API returns them correctly | `/api/command` via PowerShell | `index.html:605` → `loadEngagements()` → `restoreChatHistory()` (line 465) redraws chat; slash turns aren't persisted |
+| S2-F13 | UI bug: slash replies hidden | FT-17 | `/whoami` and `/engagements` replies vanish; API returns them correctly | `/api/command` via PowerShell | `index.html:605` → `loadEngagements()` → `restoreChatHistory()` (line 465) redraws chat; slash turns aren't persisted. **Fixed (25 Dec):** history is only reloaded when the command changes the active engagement; see below |
+
+### S2-F13 fix (25 Dec)
+- **Rejected fix:** saving command replies to the chat history. The model reads
+  that history, so long `/triage` output would fill the context window and
+  make S2-F11 (context overflow) more likely.
+- **Chosen fix:** `loadEngagements('if-changed')` after a slash command rebuilds
+  the chat only if the active engagement changed (`/use`, `/new-engagement`,
+  `/close-engagement`), and then shows the command and reply again on top of
+  the restored history.
+- **Evidence:** a simulated-browser check (`desktop/tests/js/s2f13_check.js`,
+  jsdom) run on the old and new `index.html`. Old: `/triage` reply wiped,
+  `/use` reply wiped. New: both kept, and the old engagement's chat still
+  clears on switch. A static regression test (`test_slash_command_reply_not_wiped`)
+  guards the contract in pytest.
 
 ## What works well (for balance)
 - Reading uploaded files: 7.5/8 expected issues + 4 real extras (FT-07);

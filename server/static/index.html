@@ -453,7 +453,13 @@ async function enhanceMermaid(container) {
 }
 
 /* ---------- engagements ---------- */
-async function loadEngagements() {
+// restoreHistory: 'always' (startup, deletes) or 'if-changed' (after a slash
+// command). S2-F13: restoring unconditionally wiped command replies, because
+// they are not saved to the chat history (on purpose: the model reads that
+// history, and long /triage output would fill its context window, S2-F11).
+// Returns true if the chat was rebuilt from history.
+async function loadEngagements(restoreHistory = 'always') {
+  const before = activeId;
   try {
     engagements = await api('/engagements');
     try {
@@ -462,8 +468,12 @@ async function loadEngagements() {
     } catch { activeId = null; }
     renderEngagements();
     updateComposerState();
-    await restoreChatHistory();
+    if (restoreHistory === 'always' || activeId !== before) {
+      await restoreChatHistory();
+      return true;
+    }
   } catch (e) { status('Failed to load engagements: ' + e.message, true); }
+  return false;
 }
 
 function renderEngagements() {
@@ -598,14 +608,25 @@ async function send() {
   if (text.startsWith('/')) {
     addMsg('user', text);
     if (looksLikeReportRequest(text)) startReportProgressPoll();
+    let reply;
     try {
       const r = await api('/api/command', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text }),
       });
-      addMsg('assistant', r.text);
-      await loadEngagements(); await refreshFiles();
-    } catch (e) { addMsg('assistant', 'Error: ' + e.message); }
+      reply = r.text;
+    } catch (e) { reply = 'Error: ' + e.message; }
+    addMsg('assistant', reply);
+    try {
+      // Only rebuild the chat if the command switched engagement (/use,
+      // /new-engagement, /close-engagement); then show the command again on
+      // top of the restored history so the reply is not lost (S2-F13).
+      if (await loadEngagements('if-changed')) {
+        addMsg('user', text);
+        addMsg('assistant', reply);
+      }
+      await refreshFiles();
+    } catch (e) { status('Refresh failed: ' + e.message, true); }
     busy = false;
     updateComposerState();
     return;

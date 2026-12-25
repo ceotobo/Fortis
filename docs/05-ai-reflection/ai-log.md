@@ -32,6 +32,8 @@ unverified, and how it was checked.
 
 | 2026-12-25 | E3 bias check | Suspected my own baseline question biased the model, and added a neutral-wording run | Hypothesis **wrong**: neutral wording raised false positives 55% → 75%; the scorer also counted off-topic refusals as correct | Read all 50 answers; two identical runs showed the change was the wording, not chance; refusals reported separately |
 
+| 2026-12-25 | S2-F13 fix | Found the root cause; rejected saving command replies to history (would worsen S2-F11); fixed reload logic; behaviour check in jsdom + regression test | Also wrote a "commands without an engagement" change that could never run (input box is disabled until an engagement exists) | Reading the surrounding code; removed it to keep the fix focused |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
