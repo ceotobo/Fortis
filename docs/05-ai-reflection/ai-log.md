@@ -30,6 +30,8 @@ unverified, and how it was checked.
 
 | 2026-12-20 | E3 LLM baseline | Wrote the baseline mode; told the user 77% of answers repeated the scam link **live/clickable** | **Wrong**: all 23 were in code spans, which the UI does not linkify | Read all 50 answers and checked the UI's markdown-it settings; metric renamed and split |
 
+| 2026-12-25 | E3 bias check | Suspected my own baseline question biased the model, and added a neutral-wording run | Hypothesis **wrong**: neutral wording raised false positives 55% → 75%; the scorer also counted off-topic refusals as correct | Read all 50 answers; two identical runs showed the change was the wording, not chance; refusals reported separately |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -43,3 +45,4 @@ unverified, and how it was checked.
 - Keep a test split the rules never see, and record its first score before fixing anything: a perfect dev score said nothing.
 - Check data written for a public repo for personal details, even when it is "made up".
 - Check how the output is actually displayed before claiming a UI risk: "repeats the link" and "the link is clickable" are different claims.
+- Test your own suspicions too: the bias I expected went the other way, and a refusal scored as a "correct" answer hid how weak the baseline really was.

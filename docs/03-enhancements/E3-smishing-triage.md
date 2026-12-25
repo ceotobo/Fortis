@@ -1,7 +1,7 @@
 # E3 — SMS phishing (smishing) triage with IOC extraction
 
 **Table 9 requirement:** Security enhancement + Innovation enhancement (also adds an original dataset split and new metrics)
-**Status:** In progress (built, evaluated offline and against the LLM baseline; neutral-prompt check next)
+**Status:** Done (built, evaluated offline, against the LLM baseline, and with a question-wording check)
 **Commits:** see `git log -- core/smishing.py`
 
 ## Problem
@@ -138,9 +138,35 @@ Every answer was read by hand before these figures were accepted.
   URLs into links (`linkify: true`), so the risk exists; `/triage` removes it
   by defanging everything.
 
-**Possible bias:** the question "Is it a phishing attempt?" may push the
-model towards yes. `--prompt neutral` ("Is it genuine or a scam?") reruns the
-baseline to test this. Results to be added.
+### Question-wording check (`eval/results/2026-12-25_223406_e3-llm-neutral.json`)
+I suspected "Is it a phishing attempt?" pushed the model towards yes, so the
+baseline was rerun at commit 62029cf with a neutral question: "Is it genuine
+or a scam?" (`--prompt neutral`). The run was done twice
+(`…_222757_…` and `…_223406_…`): **all 50 answers were identical**, so with
+no chat history Fortis is deterministic, and the differences below come from
+the wording, not from chance.
+
+| Metric (all 50) | "Is it phishing?" | "Genuine or a scam?" | `/triage` |
+|---|---|---|---|
+| F1 | 0.845 | 0.784 | 1.000 |
+| False positives | 11/20 (55%) | **15/20 (75%)** | 0/20 |
+| Genuine messages given a clear LEGITIMATE verdict | 9/20 | **1/20** | 20/20 |
+| Answers with no verdict line | 0 | 5 (2 off-topic refusals, 3 "cannot verify") | n/a |
+| Scams missed | 0 | 1 (d04: "cannot verify") | 0 |
+
+**The hypothesis was wrong:** the neutral question made over-flagging worse,
+not better. Examples: "Running 10 mins late, grab us a table? x" and "Mum can
+you pick me up from college at 4?" were both called phishing, and the genuine
+`track.dpd.co.uk` link was called a "subdomain tactic". Two genuine messages
+(t12, t17) were refused as "personal life, not cybersecurity". The scorer
+counted these refusals as correct (not flagged), which flatters the LLM;
+counting only clear verdicts, stock Fortis recognised **1 of 20** genuine
+messages.
+
+**Conclusion:** over-flagging is a property of stock Fortis (a security-consultant
+persona plus framework context that always offers attack techniques), not of
+how the question was worded. A rule-based triage with recorded evidence
+avoids it.
 
 ## Trade-offs and limitations
 - **Wording I didn't anticipate** can slip through. Rules need maintenance as
