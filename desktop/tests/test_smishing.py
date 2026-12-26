@@ -190,3 +190,26 @@ def test_triage_command_via_api_never_calls_the_llm(monkeypatch):
         resp = c.post("/api/command", json={"text": "/triage Hi Mum, new number, text me on WhatsApp"})
     assert resp.status_code == 200
     assert "SMS triage" in resp.json()["text"]
+
+
+# ---- Display names (26 Dec: "royal mail's official site" seen in the app) ----
+
+def test_every_brand_has_a_display_name():
+    assert set(smishing.BRANDS) <= set(smishing._DISPLAY)
+
+
+@pytest.mark.parametrize("brand,shown", [
+    ("royal mail", "Royal Mail"), ("paypal", "PayPal"), ("gov.uk", "GOV.UK"),
+    ("hmrc", "HMRC"), ("ee", "EE"), ("natwest", "NatWest"), ("tv licensing", "TV Licensing"),
+])
+def test_display_names(brand, shown):
+    assert smishing.display_name(brand) == shown
+
+
+def test_output_uses_display_names():
+    md = smishing.triage_command("Royal Mail: pay £1.45 at https://royalmail-redeliver.info/pay")
+    assert "Royal Mail's official site" in md
+    assert "royal mail" not in md  # never lower case in the output
+    assert "**Claims to be from:** Royal Mail" in md
+    md = smishing.triage_command("PayPal: we've limited your account. Log in at paypal-resolution.cc")
+    assert "PayPal" in md and "Paypal" not in md

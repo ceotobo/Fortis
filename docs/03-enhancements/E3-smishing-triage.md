@@ -168,6 +168,12 @@ persona plus framework context that always offers attack techniques), not of
 how the question was worded. A rule-based triage with recorded evidence
 avoids it.
 
+### Changes after evaluation
+- **26 Dec, display names:** the desktop test showed "royal mail's official
+  site". Brand names now come from a fixed list (Royal Mail, PayPal, GOV.UK,
+  HMRC…) instead of Python's `.title()`, which produced "Paypal" and "Gov.Uk".
+  Output only: evaluation scores identical before and after (9 new tests).
+
 ## Trade-offs and limitations
 - **Wording I didn't anticipate** can slip through. Rules need maintenance as
   campaigns change; the dataset should grow with real (anonymised) messages.

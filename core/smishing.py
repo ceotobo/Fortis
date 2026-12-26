@@ -94,6 +94,23 @@ BRANDS: Dict[str, Tuple[str, ...]] = {
     "tv licensing": ("tvlicensing.co.uk",),
 }
 
+# How each brand is written in output. Python's str.title() gets several wrong
+# ("Paypal", "Gov.Uk", "Hmrc"), so names are listed, not guessed.
+_DISPLAY = {
+    "royal mail": "Royal Mail", "evri": "Evri", "hermes": "Hermes", "dpd": "DPD",
+    "dhl": "DHL", "parcelforce": "Parcelforce", "hmrc": "HMRC", "dvla": "DVLA",
+    "gov.uk": "GOV.UK", "nhs": "NHS", "amazon": "Amazon", "paypal": "PayPal",
+    "netflix": "Netflix", "apple": "Apple", "barclays": "Barclays", "hsbc": "HSBC",
+    "lloyds": "Lloyds", "natwest": "NatWest", "santander": "Santander",
+    "halifax": "Halifax", "monzo": "Monzo", "nationwide": "Nationwide", "ee": "EE",
+    "vodafone": "Vodafone", "o2": "O2", "three": "Three", "tv licensing": "TV Licensing",
+}
+
+
+def display_name(brand: str) -> str:
+    return _DISPLAY.get(brand, brand.title())
+
+
 # Brand tokens that, inside a domain, suggest a lookalike.
 _DOMAIN_BRAND_TOKENS = {
     "royalmail": "royal mail", "evri": "evri", "hermes": "hermes", "dpd": "dpd",
@@ -334,12 +351,12 @@ def triage(text: str) -> TriageResult:
             if token in label or token in sub:
                 if reg not in BRANDS.get(brand, ()):
                     add("lookalike_domain", 3, host,
-                        f"Domain uses the name '{brand}' but is not {brand}'s official site.")
+                        f"Domain uses the name '{display_name(brand)}' but is not {display_name(brand)}'s official site.")
                 break
         else:
             if brands:
                 add("brand_link_mismatch", 3, host,
-                    f"Message claims to be from {', '.join(b.title() for b in brands)} "
+                    f"Message claims to be from {', '.join(display_name(b) for b in brands)} "
                     f"but links to an unrelated domain.")
     if iocs["urls"] and not official_link:
         add("contains_link", 1, iocs["urls"][0], "Message asks you to open a link.")
@@ -375,7 +392,7 @@ def triage(text: str) -> TriageResult:
     bank_brands = [b for b in brands if b in _BANKS]
     if mobiles and bank_brands:
         add("bank_mobile_callback", 3, mobiles[0],
-            f"Claims to be {bank_brands[0].title()} but gives a mobile number; banks do not use 07 numbers.")
+            f"Claims to be {display_name(bank_brands[0])} but gives a mobile number; banks do not use 07 numbers.")
     premium = [p for p in iocs["phones"] if p.startswith(("09", "087"))]
     if premium:
         add("premium_rate_number", 2, premium[0], "Premium-rate number (09/087): calling it costs money.")
@@ -424,7 +441,7 @@ def format_markdown(r: TriageResult) -> str:
     lines = [f"## SMS triage: {r.label}", "",
              f"**Risk score:** {r.score} (≥{HIGH_RISK} high risk, {SUSPICIOUS}–{HIGH_RISK - 1} suspicious)"]
     if r.brands:
-        lines.append(f"**Claims to be from:** {', '.join(b.title() if len(b) > 3 else b.upper() for b in r.brands)}")
+        lines.append(f"**Claims to be from:** {', '.join(display_name(b) for b in r.brands)}")
     if r.truncated:
         lines.append(f"_Only the first {MAX_CHARS} characters were analysed._")
     lines += ["", "### Why"]
