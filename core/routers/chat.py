@@ -12,6 +12,7 @@ from ..rag import ROLE_PRESETS
 from ..structured import FORMAT_INSTRUCTIONS, REPAIR_INSTRUCTIONS, detect_structured_output_request, reply_has_valid_diagram, is_valid_gfm_table
 from .report import generate_report_result
 from engine import chat, chat_stream
+from engine.context_budget import ContextTooLong
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -57,6 +58,13 @@ async def run_structured_turn(engagement_id: str, message: str, history, intent:
 
 @router.post("")
 async def chat_endpoint(req: ChatRequest):
+    try:
+        return await _chat_endpoint(req)
+    except ContextTooLong as e:  # S2-F11: 413 with a plain message, not a 500
+        raise HTTPException(413, str(e))
+
+
+async def _chat_endpoint(req: ChatRequest):
     _require_engagement(req.engagement_id)
     req.message = store.clean(req.message)
     if req.history:
@@ -123,9 +131,13 @@ async def chat_stream_endpoint(req: ChatRequest):
 
     async def generator():
         acc = []
-        async for token in chat_stream(messages):
-            acc.append(token)
-            yield token
+        try:
+            async for token in chat_stream(messages):
+                acc.append(token)
+                yield token
+        except ContextTooLong as e:  # S2-F11: explain instead of failing
+            acc.append(f"⚠ {e}")
+            yield acc[-1]
         await _persist_turn(req.engagement_id, req.message, "".join(acc))
 
     return StreamingResponse(generator(), media_type="text/plain")

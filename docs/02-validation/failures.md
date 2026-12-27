@@ -20,7 +20,7 @@ Facts were checked against the uploaded files and Fortis's own reference data
 | S2-F08 | **False absence claims** | FT-13 | Says the policy lacks MFA, SAST/DAST, SBOM, an IR plan and forensics: all present (3.4, 2.7, 7.1, 7.3, 7.7, 8.2–8.5). GRC version: "Scanning Sections 1–12 reveals no section addressing Incident Response", but Section 8 is IR | `large-policy-document.txt` | 9 chunks, `TOP_K_USER_DOC=6`: unretrieved sections treated as missing |
 | S2-F09 | Non-determinism | FT-04 | Same question twice, different CIS numbering each time | Screenshots | Sampling + no grounding |
 | S2-F10 | Persona ignored mid-conversation | FT-13 | GRC after General in the same chat ≈ copy of the General answer; after Clear chat GRC changes | Screenshots | Chat history dominates the new system persona |
-| S2-F11 | **Crash: context overflow** | FT-16 | `ValueError: Requested tokens (8794) exceed context window of 8192`; user sees "Internal Server Error" | Server log | History limited by message count (`_LLM_HISTORY_WINDOW = 16`, `core/rag.py:89`), not tokens; no graceful error |
+| S2-F11 | **Crash: context overflow** | FT-16 | `ValueError: Requested tokens (8794) exceed context window of 8192`; user sees "Internal Server Error" | Server log | History limited by message count (`_LLM_HISTORY_WINDOW = 16`, `core/rag.py:89`), not tokens; no graceful error. **Fixed (27 Dec):** token-budget trimming in the engine; see below |
 | S2-F12 | Diagram not rendered | FT-16 | Mermaid fails: id `DMZ` used for a subgraph and a node; server validator passed it so no repair | Mermaid source | `core/structured.py::reply_has_valid_diagram` checks syntax only |
 | S2-F13 | UI bug: slash replies hidden | FT-17 | `/whoami` and `/engagements` replies vanish; API returns them correctly | `/api/command` via PowerShell | `index.html:605` → `loadEngagements()` → `restoreChatHistory()` (line 465) redraws chat; slash turns aren't persisted. **Fixed (25 Dec):** history is only reloaded when the command changes the active engagement; see below |
 
@@ -37,6 +37,26 @@ Facts were checked against the uploaded files and Fortis's own reference data
   `/use` reply wiped. New: both kept, and the old engagement's chat still
   clears on switch. A static regression test (`test_slash_command_reply_not_wiped`)
   guards the contract in pytest.
+
+### S2-F11 fix (27 Dec)
+- **Where:** `engine/context_budget.py`, called from `engine/llama_engine._complete()`,
+  the single point every model call passes through (chat, streaming, structured
+  turns, query condensing, reports).
+- **How:** counts each message with the model's own tokenizer, reserves 2,048
+  tokens for the answer, and drops the **oldest** history messages until the
+  prompt fits `n_ctx`. The system persona and the current question are always
+  kept, and history never starts with an orphan answer. If the question alone
+  is too long, the answer reserve shrinks (minimum 512); if it still cannot fit,
+  the user gets a plain explanation (stream) or HTTP 413 (`/chat`), never a 500.
+- **Why not just lower the 16-message window:** any fixed count fails for some
+  mix of long and short messages; only a token budget is always safe. The
+  window stays as an upper bound on how much history is sent.
+- **Evidence:** `desktop/tests/test_context_budget.py` (10 tests), including the
+  S2-F11 numbers (16 × 600-token messages + 2,000-token context, about 12,000
+  tokens against 8,192) and a wiring test that checks what the engine actually
+  sends to the model. Three of these tests fail on the old code.
+- **Still to do:** repeat the long chat that crashed in FT-16 in the desktop
+  app (28 Dec).
 
 ## What works well (for balance)
 - Reading uploaded files: 7.5/8 expected issues + 4 real extras (FT-07);

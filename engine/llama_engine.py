@@ -19,6 +19,7 @@ import time
 from typing import List, Dict, Optional
 
 from core.config import settings
+from engine.context_budget import ContextTooLong, fit_messages
 
 logger = logging.getLogger(__name__)
 
@@ -306,7 +307,28 @@ def _extract_json_text(raw: str) -> str:
     return text
 
 
+def _token_counter(llm):
+    """The model's own tokenizer when it has one (real llama.cpp always does);
+    otherwise Fortis's 4-characters-per-token estimate."""
+    if hasattr(llm, "tokenize"):
+        def count(text: str) -> int:
+            return len(llm.tokenize(text.encode("utf-8"), add_bos=False, special=True))
+        return count
+    from core.token_utils import count_tokens
+    return count_tokens
+
+
+def _context_size(llm) -> int:
+    return llm.n_ctx() if hasattr(llm, "n_ctx") else settings.n_ctx
+
+
 def _complete(llm, messages, temperature, max_tokens, stream=False):
+    # S2-F11: trim history by real token count so the prompt always fits n_ctx.
+    fit = fit_messages(messages, _context_size(llm), max_tokens, _token_counter(llm))
+    if fit.dropped or fit.max_tokens != max_tokens:
+        logger.info("context budget: dropped %d history message(s), prompt %d tokens, answer reserve %d",
+                 fit.dropped, fit.prompt_tokens, fit.max_tokens)
+    messages, max_tokens = fit.messages, fit.max_tokens
     return llm.create_chat_completion(
         messages=messages,
         max_tokens=max_tokens,
@@ -364,6 +386,8 @@ async def chat_stream(
                 elif reasoning and not in_reasoning:
                     in_reasoning = True  # suppress reasoning from the UI stream
             loop.call_soon_threadsafe(queue.put_nowait, ("done", ""))
+        except ContextTooLong as e:
+            loop.call_soon_threadsafe(queue.put_nowait, ("toolong", str(e)))
         except Exception as e:
             loop.call_soon_threadsafe(queue.put_nowait, ("error", str(e)))
 
@@ -372,6 +396,8 @@ async def chat_stream(
         kind, payload = await queue.get()
         if kind == "t":
             yield payload
+        elif kind == "toolong":
+            raise ContextTooLong(payload)
         elif kind == "error":
             raise RuntimeError(payload)
         else:

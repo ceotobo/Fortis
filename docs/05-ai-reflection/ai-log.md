@@ -34,6 +34,8 @@ unverified, and how it was checked.
 
 | 2026-12-25 | S2-F13 fix | Found the root cause; rejected saving command replies to history (would worsen S2-F11); fixed reload logic; behaviour check in jsdom + regression test | Also wrote a "commands without an engagement" change that could never run (input box is disabled until an engagement exists) | Reading the surrounding code; removed it to keep the fix focused |
 
+| 2026-12-27 | S2-F11 fix | Moved the budget to the engine (real tokenizer) instead of tuning the 16-message window; graceful errors; 10 tests | My first version crashed 6 existing engine tests (their stand-in model had no `n_ctx`/`tokenize`) and wrongly rejected a deliberate `max_tokens=0` | Ran the full suite, not just my new tests; added a fallback and kept the caller's own limit |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -48,3 +50,4 @@ unverified, and how it was checked.
 - Check data written for a public repo for personal details, even when it is "made up".
 - Check how the output is actually displayed before claiming a UI risk: "repeats the link" and "the link is clickable" are different claims.
 - Test your own suspicions too: the bias I expected went the other way, and a refusal scored as a "correct" answer hid how weak the baseline really was.
+- Run the whole test suite after every change: my own new tests all passed while 6 existing ones broke.
