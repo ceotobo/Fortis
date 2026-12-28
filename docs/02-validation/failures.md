@@ -57,8 +57,22 @@ Facts were checked against the uploaded files and Fortis's own reference data
   S2-F11 numbers (16 × 600-token messages + 2,000-token context, about 12,000
   tokens against 8,192) and a wiring test that checks what the engine actually
   sends to the model. Three of these tests fail on the old code.
-- **Still to do:** repeat the long chat that crashed in FT-16 in the desktop
-  app (28 Dec).
+- **Proven in the app (28 Dec):** `eval/harness/long_chat_check.py` holds one
+  conversation asking for ~600-word answers, sending the full history each turn
+  as the UI does. Same machine, same model (Qwen3.5 4B Q4_K_M):
+
+  | | Old code (`engine/llama_engine.py`, `core/routers/chat.py` from 526933a) | Fixed code (414fc1a) |
+  |---|---|---|
+  | Turns completed | **8 of 9**: turn 9 failed, server log "Requested tokens (8213) exceed context window of 8192" | **14 of 14** |
+  | Largest history sent | ~8,974 tokens | ~15,685 tokens |
+  | Server log | RuntimeError | "context budget: dropped 2–8 history message(s), prompt 4,987–6,133 tokens, answer reserve 2048" |
+
+  Results: `eval/results/2026-12-28_161841_s2f11-before.json`,
+  `…_162436_s2f11-after.json`. Screenshots: `S2-F11-before-*.png`, `S2-F11-after-*.png`.
+- **Trade-off:** in a very long conversation the model no longer sees the
+  oldest turns. That is better than a crash, but an analyst returning to
+  something said 10 turns earlier should restate it. A summary of dropped
+  turns would be future work.
 
 ## What works well (for balance)
 - Reading uploaded files: 7.5/8 expected issues + 4 real extras (FT-07);
