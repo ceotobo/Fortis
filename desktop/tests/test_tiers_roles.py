@@ -424,3 +424,52 @@ def test_model_select_sets_n_ctx_from_tier(monkeypatch):
     assert captured_n_ctx.get("n_ctx") == 12288
     
     settings.n_ctx = original_n_ctx
+
+
+# ---- S2-F14 / S2-F15 (28 Dec: found in the Model window) ----------------------
+
+UNSLOTH_FILES = [
+    ("Llama-3.1-8B-Q3_K_M-GGUF.gguf", "8b-llama"),
+    ("Qwen2.5-Coder-7B-Instruct-Q3_K_M.gguf", "7b-coder"),
+    ("DeepSeek-R1-Distill-Qwen-7B-Q3_K_M.gguf", "7b-r1"),
+    ("Qwen3.5-4B-Q4_K_M.gguf", "4b"),
+    ("Qwen3.5-2B-Q4_K_M.gguf", "2b"),
+    ("Qwen3.5-0.8B-Q4_K_M.gguf", "0.8b"),
+    ("Llama-3.2-3B-Q4_K_M.gguf", "3b-llama"),
+    ("Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf", "3b-coder"),
+    ("Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf", "1.5b-coder"),
+]
+
+
+@pytest.mark.parametrize("filename,tier", UNSLOTH_FILES)
+def test_tier_status_marks_every_real_file_downloaded_and_active(temp_models_dir, filename, tier):
+    """S2-F15: Qwen 2B/4B files were never shown as downloaded or active,
+    because tier_status required ALL alternative patterns to match."""
+    from engine.model_manager import set_selection, tier_status
+    path = os.path.join(temp_models_dir, filename)
+    with open(path, "wb") as f:
+        f.write(b"fake gguf")
+    set_selection(path)
+    status = tier_status()
+    assert status[tier]["downloaded"] is True
+    assert status[tier]["active"] is True
+    others = [t for t, s in status.items() if s["downloaded"] and t != tier]
+    assert others == [], f"{filename} also matched {others}"
+
+
+def test_model_dialog_groups_cover_every_tier_role():
+    """S2-F14: the 'Chat & analysis' group filtered on role 'general', which no
+    tier has, so it was always empty and the 0.8B tier could not be chosen."""
+    import re
+    from engine.model_manager import TIERS
+    html = open(os.path.join(os.path.dirname(__file__), "..", "..", "server", "static", "index.html"),
+                encoding="utf-8").read()
+    block = re.search(r"const roleGroups = \[(.*?)\];", html, re.DOTALL).group(1)
+    group_roles = set(re.findall(r"'([a-z]+)'", re.sub(r"(key|label): '[^']*',", "", block)))
+    tier_roles = {r for t in TIERS.values() for r in t["roles"]}
+    assert "general" not in group_roles
+    assert tier_roles <= group_roles, f"roles with no group: {tier_roles - group_roles}"
+    chat = re.search(r"\{ key: 'chat'[^}]*roles: \[([^\]]*)\]", block).group(1)
+    assert "'chat'" in chat
+    every_tier_shown = all(any(r in group_roles for r in t["roles"]) for t in TIERS.values())
+    assert every_tier_shown

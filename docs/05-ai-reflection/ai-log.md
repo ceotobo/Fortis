@@ -36,6 +36,8 @@ unverified, and how it was checked.
 
 | 2026-12-27 | S2-F11 fix | Moved the budget to the engine (real tokenizer) instead of tuning the 16-message window; graceful errors; 10 tests | My first version crashed 6 existing engine tests (their stand-in model had no `n_ctx`/`tokenize`) and wrongly rejected a deliberate `max_tokens=0` | Ran the full suite, not just my new tests; added a fallback and kept the caller's own limit |
 
+| 2026-12-28 | S2-F14/F15 | Traced two Model-window problems the user spotted to a role-name mismatch and an all()/any() slip; ruled out the 8B suggestion as by design | My code comment contained a quoted role name, which made my own new UI test fail | Reworded the comment instead of weakening the test; confirmed the new tests fail on the old code |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -51,3 +53,4 @@ unverified, and how it was checked.
 - Check how the output is actually displayed before claiming a UI risk: "repeats the link" and "the link is clickable" are different claims.
 - Test your own suspicions too: the bias I expected went the other way, and a refusal scored as a "correct" answer hid how weak the baseline really was.
 - Run the whole test suite after every change: my own new tests all passed while 6 existing ones broke.
+- Using the app finds bugs that the tests miss: the existing tier tests only covered a file name where all() and any() happen to agree.

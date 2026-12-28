@@ -182,7 +182,9 @@ def tier_status() -> dict:
     sel = active and os.path.basename(active).lower()
     out = {}
     for tier_id, info in TIERS.items():
-        downloaded = any(all(m in name for m in info["match"]) for name in local)
+        # S2-F15: "match" lists alternative patterns (e.g. "-4b" OR "_4b"), so
+        # any one of them is enough; all() never matched Qwen 2B/4B files.
+        downloaded = any(any(m in name for m in info["match"]) for name in local)
         active_match = False
         if sel and downloaded:
             active_match = any(m in sel for m in info["match"])
