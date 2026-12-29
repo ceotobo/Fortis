@@ -38,6 +38,8 @@ unverified, and how it was checked.
 
 | 2026-12-28 | S2-F14/F15 | Traced two Model-window problems the user spotted to a role-name mismatch and an all()/any() slip; ruled out the 8B suggestion as by design | My code comment contained a quoted role name, which made my own new UI test fail | Reworded the comment instead of weakening the test; confirmed the new tests fail on the old code |
 
+| 2026-12-29 | S2-F06 + S2-F16 | Tested how each format handles escaped breaks, paths and markup before choosing a fix; found the PDF silently dropping evidence in `<...>` | The obvious fix (replace every `\\n`) would have corrupted Windows paths in evidence | Rule: unescape only when every backslash is a line-break escape; 18 tests on real DOCX/PPTX/PDF files |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -54,3 +56,4 @@ unverified, and how it was checked.
 - Test your own suspicions too: the bias I expected went the other way, and a refusal scored as a "correct" answer hid how weak the baseline really was.
 - Run the whole test suite after every change: my own new tests all passed while 6 existing ones broke.
 - Using the app finds bugs that the tests miss: the existing tier tests only covered a file name where all() and any() happen to agree.
+- Probe the edges before fixing: testing a Windows path and a config line in angle brackets exposed a worse, silent bug next to the visible one.

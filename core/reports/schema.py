@@ -1,5 +1,7 @@
 from typing import Dict, List, Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from .text import unescape_model_text
 
 SeverityLevel = Literal["Critical", "High", "Medium", "Low", "Informational"]
 FrameworkName = Literal["NIST_CSF", "OWASP_TOP10", "CIS_CONTROLS"]
@@ -15,6 +17,12 @@ class Finding(BaseModel):
     control_id: Optional[str] = None
     remediation: str
 
+    # S2-F06: undo double-escaped line breaks once, for every report format.
+    @field_validator("title", "description", "evidence", "remediation", mode="before")
+    @classmethod
+    def _unescape(cls, v):
+        return unescape_model_text(v)
+
 
 class SecurityReport(BaseModel):
     title: str
@@ -25,6 +33,16 @@ class SecurityReport(BaseModel):
     overall_risk_rating: SeverityLevel
     recommendations_summary: List[str]
     diagram: Optional[str] = Field(default=None, description="Optional mermaid flowchart source describing the client architecture or data flow")
+
+    @field_validator("title", "client_context", "scope", "executive_summary", mode="before")
+    @classmethod
+    def _unescape(cls, v):
+        return unescape_model_text(v)
+
+    @field_validator("recommendations_summary", mode="before")
+    @classmethod
+    def _unescape_list(cls, v):
+        return [unescape_model_text(x) for x in v] if isinstance(v, list) else v
 
 SEVERITY_ORDER = ["Critical", "High", "Medium", "Low", "Informational"]
 

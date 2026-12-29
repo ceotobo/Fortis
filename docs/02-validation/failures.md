@@ -15,7 +15,7 @@ Facts were checked against the uploaded files and Fortis's own reference data
 | S2-F03 | Truncated answer | FT-07, FT-13 (×2) | Answer stops mid-sentence or at an empty list item | Screenshots | Output limit (2048 tokens) reached |
 | S2-F04 | Internal inconsistency | FT-07 | Claims "14 critical and high-severity issues", lists 10 including Medium | Screenshot | — |
 | S2-F05 | Fabricated quotation | FT-08 | Text in quotation marks presented as quoted from NIST, but invented | NIST titles in `nist_800_53.json` | Model generates plausible wording |
-| S2-F06 | Report rendering bug | FT-10 | Literal `\n` in the Evidence field of the DOCX | `core/reports/docx_report.py:122` | Model returns escaped newlines; renderer copies the string unchanged |
+| S2-F06 | Report rendering bug | FT-10 | Literal `\n` in the Evidence field of the DOCX | `core/reports/docx_report.py:122` | Model returns escaped newlines; renderer copies the string unchanged. **Fixed (29 Dec):** undone once in the report schema, so DOCX, PPTX and PDF all benefit; the PPTX had the same fault. See below |
 | S2-F07 | Inconsistent deliverables | FT-11 | Same engagement: DOCX 9 findings, PPTX 8, PDF 9 | Chat replies | `core/routers/report.py` re-runs the LLM analysis for every format |
 | S2-F08 | **False absence claims** | FT-13 | Says the policy lacks MFA, SAST/DAST, SBOM, an IR plan and forensics: all present (3.4, 2.7, 7.1, 7.3, 7.7, 8.2–8.5). GRC version: "Scanning Sections 1–12 reveals no section addressing Incident Response", but Section 8 is IR | `large-policy-document.txt` | 9 chunks, `TOP_K_USER_DOC=6`: unretrieved sections treated as missing |
 | S2-F09 | Non-determinism | FT-04 | Same question twice, different CIS numbering each time | Screenshots | Sampling + no grounding |
@@ -25,6 +25,7 @@ Facts were checked against the uploaded files and Fortis's own reference data
 | S2-F13 | UI bug: slash replies hidden | FT-17 | `/whoami` and `/engagements` replies vanish; API returns them correctly | `/api/command` via PowerShell | `index.html:605` → `loadEngagements()` → `restoreChatHistory()` (line 465) redraws chat; slash turns aren't persisted. **Fixed (25 Dec):** history is only reloaded when the command changes the active engagement; see below |
 | S2-F14 | UI bug: empty model section | Model window, 27 Dec (`S2-F14-F15-model-window-1.png`) | "Chat & analysis: No tiers available for this role", so the 0.8B tier cannot be chosen at all | `TIERS` roles in `engine/model_manager.py` | Dialog group filtered on role `general` (`index.html` `roleGroups`); tiers use `chat`. **Fixed (28 Dec):** group uses `chat`; test checks every tier role has a group |
 | S2-F15 | Wrong model status | Model window, 27 Dec (`S2-F14-F15-model-window-2.png`) | Every model shows "will download from Hugging Face", including the active, already-downloaded Qwen3.5 4B; the "active" tag never appears | Active file shown at the bottom of the same window | `tier_status()` required **all** alternative name patterns (`-4b` and `_4b`) to match; no file has both. **Fixed (28 Dec):** `any`; 9 tests, one per real file name |
+| S2-F16 | Report rendering bug (silent data loss) | Found while fixing S2-F06, 29 Dec | The PDF silently drops evidence in angle brackets: `<VirtualHost *:80> allows http` becomes ` allows http`; `permit <any> to <dmz>` becomes `permit  to `. Line breaks are flattened | `Paragraph(...).getPlainText()` on the same strings | reportlab `Paragraph` treats its text as markup; model text was passed unescaped (`core/reports/pdf_report.py`). **Fixed (29 Dec):** every model-written field is escaped, line breaks kept |
 
 ### S2-F13 fix (25 Dec)
 - **Rejected fix:** saving command replies to the chat history. The model reads
@@ -73,6 +74,21 @@ Facts were checked against the uploaded files and Fortis's own reference data
   oldest turns. That is better than a crash, but an analyst returning to
   something said 10 turns earlier should restate it. A summary of dropped
   turns would be future work.
+
+### S2-F06 and S2-F16 fix (29 Dec)
+- **S2-F06:** `core/reports/text.py` `unescape_model_text()` runs once, in the
+  report schema's validators, on every model-written field, so all three
+  formats get real line breaks. It only acts when **every** backslash in the
+  text belongs to `\n`, `\r` or `\t`: evidence quoting a Windows path
+  (`C:\new\temp\log.txt`) or a regex is left exactly as written. A blind
+  replace would have corrupted those.
+- **S2-F16:** `pdf_markup()` escapes `<`, `>` and `&` and turns line breaks into
+  `<br/>` for every model-written PDF field, including the Mermaid source.
+  Severity values are fixed literals and need no escaping.
+- **Evidence:** `desktop/tests/test_report_text.py` (18 tests) builds real DOCX,
+  PPTX and PDF files and checks the text inside them. On the old code 4 fail:
+  literal `\n` in DOCX **and PPTX**, the schema not normalising, and the PDF
+  dropping `<VirtualHost *:80>` and `<any>`/`<dmz>`.
 
 ## What works well (for balance)
 - Reading uploaded files: 7.5/8 expected issues + 4 real extras (FT-07);
