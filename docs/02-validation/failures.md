@@ -109,6 +109,17 @@ Facts were checked against the uploaded files and Fortis's own reference data
   exact failing report and all three formats rendering it). The old schema
   rejects that report with the same error as in the screenshot.
 
+### Confirmed in the app (30 Dec)
+`/report pdf` on `apache-test.conf` (an Apache config with `<VirtualHost>` and
+`<Directory>` blocks), Qwen3.5 4B Q4_K_M, commit 8118b38:
+- **S2-F17:** the report was generated (2 findings, overall High), where an hour
+  earlier the same request failed with the framework validation error
+  (`S2-F17-fixed-report-generated.png`).
+- **S2-F16:** the PDF evidence shows `<VirtualHost *:80>` and `</VirtualHost>` in full.
+- **S2-F06:** the evidence keeps one config line per line.
+- The finding is mapped to **CIS_BENCHMARKS 6.1**, one of the nine frameworks
+  the old schema rejected (`S2-F06-F16-F17-fixed-pdf-evidence.png`).
+
 ## What works well (for balance)
 - Reading uploaded files: 7.5/8 expected issues + 4 real extras (FT-07);
   every file/section citation verified correct (FT-09).
