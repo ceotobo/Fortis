@@ -40,6 +40,8 @@ unverified, and how it was checked.
 
 | 2026-12-29 | S2-F06 + S2-F16 | Tested how each format handles escaped breaks, paths and markup before choosing a fix; found the PDF silently dropping evidence in `<...>` | The obvious fix (replace every `\\n`) would have corrupted Windows paths in evidence | Rule: unescape only when every backslash is a line-break escape; 18 tests on real DOCX/PPTX/PDF files |
 
+| 2026-12-30 | S2-F17 | Traced the report failure to the prompt and schema allowing 3 frameworks while the mapping context offers 12; widened, normalised, and made unknown mappings non-fatal | My alias list missed the official spelling "MITRE ATT&CK" (the `&` is stripped, leaving "MITREATTCK") | Caught by checking real spellings before writing the tests; alias added and tested |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -57,3 +59,4 @@ unverified, and how it was checked.
 - Run the whole test suite after every change: my own new tests all passed while 6 existing ones broke.
 - Using the app finds bugs that the tests miss: the existing tier tests only covered a file name where all() and any() happen to agree.
 - Probe the edges before fixing: testing a Windows path and a config line in angle brackets exposed a worse, silent bug next to the visible one.
+- One strict field should not sink a whole output: validate the parts that matter, and degrade the rest gracefully.

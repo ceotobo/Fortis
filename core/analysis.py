@@ -62,7 +62,7 @@ Respond with a single JSON object matching exactly this shape:
       "description": string,
       "evidence": string,
       "source_file": string or null,
-      "framework": "NIST_CSF" | "OWASP_TOP10" | "CIS_CONTROLS" | null,
+      "framework": "NIST_CSF" | "OWASP_TOP10" | "CIS_CONTROLS" | "MITRE_ATTACK" | "CIS_BENCHMARKS" | "ISO_27001" | "PCI_DSS" | "SOC_2" | "GDPR" | "HIPAA" | "NIST_800-53" | "CWE_TOP25" | null,
       "control_id": string or null,
       "remediation": string
     }
@@ -132,7 +132,7 @@ Respond with a single JSON object matching exactly this shape:
       "description": string,
       "evidence": string,
       "source_file": string or null,
-      "framework": "NIST_CSF" | "OWASP_TOP10" | "CIS_CONTROLS" | null,
+      "framework": "NIST_CSF" | "OWASP_TOP10" | "CIS_CONTROLS" | "MITRE_ATTACK" | "CIS_BENCHMARKS" | "ISO_27001" | "PCI_DSS" | "SOC_2" | "GDPR" | "HIPAA" | "NIST_800-53" | "CWE_TOP25" | null,
       "control_id": string or null,
       "remediation": string
     }

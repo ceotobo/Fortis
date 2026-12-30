@@ -26,6 +26,7 @@ Facts were checked against the uploaded files and Fortis's own reference data
 | S2-F14 | UI bug: empty model section | Model window, 27 Dec (`S2-F14-F15-model-window-1.png`) | "Chat & analysis: No tiers available for this role", so the 0.8B tier cannot be chosen at all | `TIERS` roles in `engine/model_manager.py` | Dialog group filtered on role `general` (`index.html` `roleGroups`); tiers use `chat`. **Fixed (28 Dec):** group uses `chat`; test checks every tier role has a group |
 | S2-F15 | Wrong model status | Model window, 27 Dec (`S2-F14-F15-model-window-2.png`) | Every model shows "will download from Hugging Face", including the active, already-downloaded Qwen3.5 4B; the "active" tag never appears | Active file shown at the bottom of the same window | `tier_status()` required **all** alternative name patterns (`-4b` and `_4b`) to match; no file has both. **Fixed (28 Dec):** `any`; 9 tests, one per real file name |
 | S2-F16 | Report rendering bug (silent data loss) | Found while fixing S2-F06, 29 Dec | The PDF silently drops evidence in angle brackets: `<VirtualHost *:80> allows http` becomes ` allows http`; `permit <any> to <dmz>` becomes `permit  to `. Line breaks are flattened | `Paragraph(...).getPlainText()` on the same strings | reportlab `Paragraph` treats its text as markup; model text was passed unescaped (`core/reports/pdf_report.py`). **Fixed (29 Dec):** every model-written field is escaped, line breaks kept |
+| S2-F17 | Report generation fails completely | `/report pdf` on an Apache config, 30 Dec (`S2-F17-report-fails-framework.png`) | "Report generation failed: findings.1.framework Input should be 'NIST_CSF', 'OWASP_TOP10' or 'CIS_CONTROLS' … input_value='NIST_800-53'": no report at all | Fortis ships 12 frameworks (`core/frameworks/_FILES`) | The report schema and prompt allowed only 3 framework names, but the mapping context offers controls from all 12; one valid but unlisted mapping failed the whole report. **Fixed (30 Dec):** all 12 accepted, common spellings normalised, an unknown framework drops only that mapping |
 
 ### S2-F13 fix (25 Dec)
 - **Rejected fix:** saving command replies to the chat history. The model reads
@@ -89,6 +90,24 @@ Facts were checked against the uploaded files and Fortis's own reference data
   PPTX and PDF files and checks the text inside them. On the old code 4 fail:
   literal `\n` in DOCX **and PPTX**, the schema not normalising, and the PDF
   dropping `<VirtualHost *:80>` and `<any>`/`<dmz>`.
+
+### S2-F17 fix (30 Dec)
+- **Found by using the app:** the check for S2-F16 needed a config with
+  `<VirtualHost>` lines, and `/report pdf` on it failed outright.
+- **Root cause:** a contradiction inside Fortis. `_framework_context_block()`
+  gives the model controls from all 12 frameworks to map to, while the prompt
+  and `FrameworkName` allowed only `NIST_CSF`, `OWASP_TOP10` and `CIS_CONTROLS`.
+  Pydantic then rejected the whole `SecurityReport` over one finding.
+- **Fix (`core/reports/schema.py`, `core/analysis.py`):**
+  1. `FrameworkName` lists all 12 shipped frameworks, and the prompt lists
+     them too. A test keeps the schema in step with `core/frameworks`.
+  2. `normalise_framework()` maps common spellings ("NIST SP 800-53",
+     "ISO/IEC 27001", "MITRE ATT&CK") to the right key.
+  3. An unknown framework is logged and drops only that finding's
+     `framework`/`control_id`; the finding itself and the report survive.
+- **Evidence:** `desktop/tests/test_report_frameworks.py` (14 tests, including the
+  exact failing report and all three formats rendering it). The old schema
+  rejects that report with the same error as in the screenshot.
 
 ## What works well (for balance)
 - Reading uploaded files: 7.5/8 expected issues + 4 real extras (FT-07);
