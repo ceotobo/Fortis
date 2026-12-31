@@ -16,7 +16,7 @@ Facts were checked against the uploaded files and Fortis's own reference data
 | S2-F04 | Internal inconsistency | FT-07 | Claims "14 critical and high-severity issues", lists 10 including Medium | Screenshot | — |
 | S2-F05 | Fabricated quotation | FT-08 | Text in quotation marks presented as quoted from NIST, but invented | NIST titles in `nist_800_53.json` | Model generates plausible wording |
 | S2-F06 | Report rendering bug | FT-10 | Literal `\n` in the Evidence field of the DOCX | `core/reports/docx_report.py:122` | Model returns escaped newlines; renderer copies the string unchanged. **Fixed (29 Dec):** undone once in the report schema, so DOCX, PPTX and PDF all benefit; the PPTX had the same fault. See below |
-| S2-F07 | Inconsistent deliverables | FT-11 | Same engagement: DOCX 9 findings, PPTX 8, PDF 9 | Chat replies | `core/routers/report.py` re-runs the LLM analysis for every format |
+| S2-F07 | Inconsistent deliverables | FT-11 | Same engagement: DOCX 9 findings, PPTX 8, PDF 9 | Chat replies | `core/routers/report.py` re-runs the LLM analysis for every format. **Fixed (31 Dec):** one saved analysis reused for every format until documents, focus or model change; see below |
 | S2-F08 | **False absence claims** | FT-13 | Says the policy lacks MFA, SAST/DAST, SBOM, an IR plan and forensics: all present (3.4, 2.7, 7.1, 7.3, 7.7, 8.2–8.5). GRC version: "Scanning Sections 1–12 reveals no section addressing Incident Response", but Section 8 is IR | `large-policy-document.txt` | 9 chunks, `TOP_K_USER_DOC=6`: unretrieved sections treated as missing |
 | S2-F09 | Non-determinism | FT-04 | Same question twice, different CIS numbering each time | Screenshots | Sampling + no grounding |
 | S2-F10 | Persona ignored mid-conversation | FT-13 | GRC after General in the same chat ≈ copy of the General answer; after Clear chat GRC changes | Screenshots | Chat history dominates the new system persona |
@@ -108,6 +108,22 @@ Facts were checked against the uploaded files and Fortis's own reference data
 - **Evidence:** `desktop/tests/test_report_frameworks.py` (14 tests, including the
   exact failing report and all three formats rendering it). The old schema
   rejects that report with the same error as in the screenshot.
+
+### S2-F07 fix (31 Dec)
+- **Rejected fix:** making the model deterministic (temperature 0, fixed seed).
+  It would hide the symptom for one model on one machine, and any change to
+  documents or settings would still give a new analysis per format.
+- **Chosen fix:** `core/report_cache.py`. The first `/report` runs the analysis
+  and saves it; later formats reuse it while a fingerprint of the **content** of
+  every uploaded document, the focus instructions and the model file is
+  unchanged. Any change, or `refresh: true` on `/report/generate`, gives a fresh
+  analysis. Placeholder (stub) reports are never saved; deleting an engagement
+  deletes its saved analysis, since it holds client findings. The chat reply
+  says when an analysis was reused.
+- **Evidence:** `desktop/tests/test_report_cache.py` (9 tests) uses a fake
+  analysis that returns a different number of findings on every call, like the
+  real model. On the old code 5 fail, including DOCX/PPTX/PDF getting three
+  different analyses.
 
 ### Confirmed in the app (30 Dec)
 `/report pdf` on `apache-test.conf` (an Apache config with `<VirtualHost>` and

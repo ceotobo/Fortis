@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from .. import report_intent
 from ..config import settings
 from .. import store
+from .. import report_cache
 from ..analysis import generate_security_report
 from ..reports.docx_report import render_docx
 from ..reports.pptx_report import render_pptx
@@ -32,6 +33,7 @@ class ReportRequest(BaseModel):
     format: str = "docx"  # docx | pptx | pdf
     focus_instructions: str = ""
     allow_stub: bool = False
+    refresh: bool = False  # force a new analysis instead of reusing the saved one
 
 
 def _is_stub_backend() -> bool:
@@ -53,6 +55,7 @@ async def generate_report_result(
     fmt: str,
     focus_text: str = "",
     allow_stub: bool = False,
+    refresh: bool = False,
 ) -> dict:
     """Single builder shared by /report/generate, the chat report intent, and
     the orchestrator: validates format/engagement, runs the analysis, renders
@@ -69,7 +72,18 @@ async def generate_report_result(
         }
     try:
         report_intent.enforce_stub_gate(allow_stub)
-        report = await generate_security_report(engagement_id, focus_text)
+        # S2-F07: analyse once and reuse the result for every format, unless the
+        # documents, focus or model changed (core/report_cache.py).
+        stub = report_intent.is_stub_backend()
+        key = report_cache.fingerprint(engagement_id, focus_text)
+        saved = None if (refresh or stub) else report_cache.load(engagement_id, key)
+        if saved:
+            report, analysed_at = saved
+            reused = True
+        else:
+            report = await generate_security_report(engagement_id, focus_text)
+            analysed_at = "" if stub else report_cache.save(engagement_id, key, report)
+            reused = False
         filename = report_intent.render_to_report_dir(report, fmt, engagement_id)
     except ValueError as e:
         message = str(e)
@@ -81,6 +95,8 @@ async def generate_report_result(
         "format": fmt,
         "findings_count": len(report.findings),
         "overall_risk_rating": report.overall_risk_rating,
+        "reused_analysis": reused,
+        "analysed_at": analysed_at,
         "engagement": {
             "client_name": engagement["client_name"],
             "engagement_name": engagement["name"],
@@ -98,6 +114,7 @@ async def generate_report(req: ReportRequest):
         req.format,
         req.focus_instructions,
         allow_stub=True,
+        refresh=req.refresh,
     )
     if "error" in result:
         raise HTTPException(result.get("status", 400), result["error"])

@@ -42,6 +42,8 @@ unverified, and how it was checked.
 
 | 2026-12-30 | S2-F17 | Traced the report failure to the prompt and schema allowing 3 frameworks while the mapping context offers 12; widened, normalised, and made unknown mappings non-fatal | My alias list missed the official spelling "MITRE ATT&CK" (the `&` is stripped, leaving "MITREATTCK") | Caught by checking real spellings before writing the tests; alias added and tested |
 
+| 2026-12-31 | S2-F07 | Chose "analyse once, render many" with a content fingerprint over forcing determinism; cache deleted with the engagement; 9 tests with a deliberately non-deterministic fake | While checking the tests against the old code, my clean-up deleted the two new files (git stash does not keep untracked files) | Restored from a backup made beforehand; reran the full suite before packaging |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.

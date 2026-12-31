@@ -113,4 +113,7 @@ def format_report_reply(result: Dict, is_stub: bool) -> str:
         f"- Findings: {result['findings_count']}\n"
         f"- Overall risk rating: **{result['overall_risk_rating']}**\n"
         f"- [Download the report]({result['download_url']})"
+        + (f"\n\n_Same analysis as your earlier report ({result.get('analysed_at', '')}), so the "
+           f"findings match across formats. It is redone automatically when the documents "
+           f"or model change._" if result.get("reused_analysis") else "")
     )
