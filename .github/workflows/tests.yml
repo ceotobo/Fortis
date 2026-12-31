@@ -1,0 +1,42 @@
+# Runs the full offline test suite on every push and pull request.
+# No model or GPU is needed: tests use the hash-stub embedding backend and
+# never load llama.cpp. CPU-only PyTorch keeps the install small.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: pytest (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    env:
+      EMBEDDING_BACKEND: hash-stub
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+
+      - name: Unit and integration tests
+        run: python -m pytest desktop/tests eval/tests -q -p no:warnings
+
+      - name: E3 /triage offline evaluation (report)
+        run: python eval/harness/run_smishing_eval.py

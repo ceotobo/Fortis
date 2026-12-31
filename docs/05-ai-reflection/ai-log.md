@@ -44,6 +44,8 @@ unverified, and how it was checked.
 
 | 2026-12-31 | S2-F07 | Chose "analyse once, render many" with a content fingerprint over forcing determinism; cache deleted with the engagement; 9 tests with a deliberately non-deterministic fake | While checking the tests against the old code, my clean-up deleted the two new files (git stash does not keep untracked files) | Restored from a backup made beforehand; reran the full suite before packaging |
 
+| 2026-12-31 | CI | Wrote the GitHub Actions workflow (Windows + Linux, CPU-only PyTorch) and quality gates on the frozen smishing split; checked the gate fails on a simulated regression | Could not reproduce the CI install here (sandbox blocks download.pytorch.org) | Said so instead of claiming it works; the first GitHub run is the real check |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.

@@ -1,5 +1,7 @@
 <img width="410" height="153" alt="ChatGPT Image Sep 21, 2026, 07_58_18 AM" src="https://github.com/user-attachments/assets/8c417fd3-1622-4879-a2e4-f0bfe9040d3e" />
 
+[![tests](https://github.com/ceotobo/Fortis/actions/workflows/tests.yml/badge.svg)](https://github.com/ceotobo/Fortis/actions/workflows/tests.yml)
+
 
 
 # AI Cybersecurity Advisor — Desktop (Fortis)

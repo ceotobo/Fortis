@@ -125,6 +125,10 @@ Facts were checked against the uploaded files and Fortis's own reference data
   real model. On the old code 5 fail, including DOCX/PPTX/PDF getting three
   different analyses.
 
+- **Confirmed in the app (31 Dec):** `/report docx` then `/report pptx` on the
+  Apache engagement: both 2 findings, High; the second reply says "Same analysis
+  as your earlier report (2026-12-31T12:06:43)" (`S2-F07-fixed-*.png`).
+
 ### Confirmed in the app (30 Dec)
 `/report pdf` on `apache-test.conf` (an Apache config with `<VirtualHost>` and
 `<Directory>` blocks), Qwen3.5 4B Q4_K_M, commit 8118b38:
