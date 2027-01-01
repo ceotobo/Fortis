@@ -46,6 +46,8 @@ unverified, and how it was checked.
 
 | 2026-12-31 | CI | Wrote the GitHub Actions workflow (Windows + Linux, CPU-only PyTorch) and quality gates on the frozen smishing split; checked the gate fails on a simulated regression | Could not reproduce the CI install here (sandbox blocks download.pytorch.org) | Said so instead of claiming it works; the first GitHub run is the real check |
 
+| 2027-01-01 | E2 build | Measured the real policy (3,500 tokens) before designing; whole-document mode with an honest fallback; 23 tests on the real file | (1) First version would have warned "excerpts only" on engagements with no uploads; (2) detection missed pol-gap-03 and the "does this policy require" questions; (3) chunk labels defeated overlap removal (16.7 KB instead of 14 KB) | (1) caught reading my own code; (2) widened, recorded as tuned on the dataset, tested on unseen phrasings; (3) caught by a test, fixed |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -64,3 +66,4 @@ unverified, and how it was checked.
 - Using the app finds bugs that the tests miss: the existing tier tests only covered a file name where all() and any() happen to agree.
 - Probe the edges before fixing: testing a Windows path and a config line in angle brackets exposed a worse, silent bug next to the visible one.
 - One strict field should not sink a whole output: validate the parts that matter, and degrade the rest gracefully.
+- Test against the real data, not assumptions: the chunk labels only showed up when the test used the real policy file.

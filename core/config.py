@@ -127,6 +127,9 @@ class Settings:
     # "A04:2025", "SC-8") directly in core/frameworks/*.json and put them at
     # the top of the context. "0" reproduces the Stage 2 baseline.
     exact_control_lookup: bool = os.getenv("FORTIS_EXACT_CONTROL_LOOKUP", "1") != "0"
+    # E2: send the whole document for coverage/gap questions (core/whole_doc.py).
+    whole_doc_review: bool = os.getenv("FORTIS_WHOLE_DOC_REVIEW", "1") != "0"
+    whole_doc_budget_tokens: int = _env_int("FORTIS_WHOLE_DOC_BUDGET_TOKENS", "4500")
 
 
 def _normalize_rag_level(value: str) -> str:

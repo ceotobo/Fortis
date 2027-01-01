@@ -2,7 +2,7 @@ from typing import List, Dict
 
 from .config import settings
 from . import vectorstore
-from . import control_lookup
+from . import control_lookup, whole_doc
 
 SYSTEM_PERSONA = """You are Fortis, a senior cybersecurity consultant AI. You help clients \
 with security work: reviewing documents, configurations, code, and logs; explaining \
@@ -49,6 +49,19 @@ ROLE_PRESETS: Dict[str, str] = {
 
 
 def build_context_block(engagement_id: str, query: str) -> str:
+    return build_context(engagement_id, query)[0]
+
+
+def build_context(engagement_id: str, query: str, whole_question: str = None):
+    """(context block, mode) where mode is "retrieval", "whole" (E2: every
+    section of the uploaded documents) or "partial" (a whole-document question,
+    but the documents were too long, so only excerpts are shown)."""
+    mode = "retrieval"
+    full_docs = None
+    if settings.whole_doc_review and whole_doc.needs_whole_document(whole_question or query):
+        full_docs, total = whole_doc.full_documents(engagement_id, settings.whole_doc_budget_tokens)
+        mode = "whole" if full_docs else ("partial" if total else "retrieval")  # no uploads: plain retrieval
+
     if settings.rag_level == "basic":
         user_hits = vectorstore.query_user_documents(engagement_id, query, settings.top_k_user_doc)
         framework_hits = vectorstore.query_frameworks(query, settings.top_k_framework)
@@ -64,8 +77,16 @@ def build_context_block(engagement_id: str, query: str) -> str:
         user_hits = rerank(query, user_hits, settings.top_k_user_doc)
         framework_hits = rerank(query, framework_hits, settings.top_k_framework)
 
+    if full_docs:
+        # E2: keep framework references short to leave room for the document.
+        framework_hits = framework_hits[:2]
+
     parts = []
-    if user_hits:
+    if full_docs:
+        parts.append("=== Complete uploaded documents (every section, in order) ===")
+        for name, text in full_docs:
+            parts.append(f"[{name} — complete]\n{text}")
+    elif user_hits:
         parts.append("=== Retrieved excerpts from uploaded documents ===")
         for h in user_hits:
             meta = h["metadata"]
@@ -97,7 +118,7 @@ def build_context_block(engagement_id: str, query: str) -> str:
             parts.append(control_lookup.format_entry(meta.get("framework"), meta.get("control_id"), title,
                                                      h["text"], meta.get("version") or ""))
 
-    return "\n\n".join(parts)
+    return "\n\n".join(parts), mode
 
 
 _LLM_HISTORY_WINDOW = 16  # messages sent to the model, regardless of archive size
@@ -113,7 +134,9 @@ def build_chat_messages(
     # Persisted history can be long; the model window stays bounded to the
     # most recent turns regardless of how much the UI sends.
     history = (history or [])[-_LLM_HISTORY_WINDOW:]
-    context = build_context_block(engagement_id, retrieval_query if retrieval_query is not None else user_message)
+    context, doc_mode = build_context(engagement_id,
+                                      retrieval_query if retrieval_query is not None else user_message,
+                                      whole_question=user_message)
 
     system_content = SYSTEM_PERSONA
     if role in ROLE_PRESETS:
@@ -130,6 +153,8 @@ def build_chat_messages(
                 "and your own cybersecurity knowledge."
                 + (" When a control appears in the framework references above, use its ID and title "
                    "exactly as written there." if settings.exact_control_lookup else "")
+                + (whole_doc.FULL_INSTRUCTION if doc_mode == "whole" else
+                   whole_doc.PARTIAL_INSTRUCTION if doc_mode == "partial" else "")
             ),
         }
     )
