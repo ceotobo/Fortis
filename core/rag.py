@@ -77,9 +77,10 @@ def build_context(engagement_id: str, query: str, whole_question: str = None):
         user_hits = rerank(query, user_hits, settings.top_k_user_doc)
         framework_hits = rerank(query, framework_hits, settings.top_k_framework)
 
-    if full_docs:
-        # E2: keep framework references short to leave room for the document.
-        framework_hits = framework_hits[:2]
+    # E2 v2 (2 Jan): framework references are NOT cut in whole-document mode.
+    # Cutting them to 2 made the model fill in outdated control IDs from memory
+    # (NIST CSF 1.1 "PR.AC-5", ISO 27001:2013 "A.13.1.1"): invalid citations in
+    # gap reviews rose from 19 to 44. The prompt still fits (about 4,700 tokens).
 
     parts = []
     if full_docs:

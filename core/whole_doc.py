@@ -86,7 +86,8 @@ def full_documents(engagement_id: str, budget_tokens: int) -> Tuple[Optional[Lis
 FULL_INSTRUCTION = (
     " The complete uploaded documents are included above, every section in order. "
     "Before saying that a topic is missing or not covered, check every section; when a "
-    "topic is covered, cite the section number where it appears."
+    "topic is covered, cite the section number where it appears. Be concise: list each "
+    "gap once, most important first, at most 8."
 )
 PARTIAL_INSTRUCTION = (
     " Only excerpts of the uploaded documents are shown above, not the whole document. "

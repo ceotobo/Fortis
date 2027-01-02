@@ -1,7 +1,7 @@
 # E2 — Whole-document review for coverage and gap questions
 
 **Table 9 requirement:** Engineering enhancement (retrieval)
-**Status:** Built (1 Jan); evaluation on 2 Jan
+**Status:** Built (1 Jan); evaluated and revised (v2) on 2 Jan
 **Fixes:** S2-F08 (false "missing" claims in broad policy reviews)
 
 ## Problem
@@ -43,7 +43,7 @@ other finding.
     only and must say "not found in the excerpts reviewed", never "missing".
 - `core/rag.py`: `build_context()` returns the context and its mode; detection
   uses the user's own words, not the condensed retrieval query.
-- Framework references are cut to 2 in whole-document mode to leave room.
+- v1 cut framework references to 2 in whole-document mode; v2 keeps all 4 (see Evaluation).
 - `FORTIS_WHOLE_DOC_REVIEW=0` switches E2 off, for a same-commit comparison.
 - The policy prompt is 4,254 tokens, well within 8,192 with 2,048 reserved
   for the answer (and S2-F11's token budget still applies).
@@ -62,9 +62,54 @@ against the fortis_eval v1.1 questions (pol-gap-03 "fail to address" and the
 "does this policy require…" questions were first missed). The tests above
 include eight phrasings that are not in the dataset to check it generalises.
 
-## Evaluation
-To do (2 Jan): policy suite, E2 off vs on at the same commit, repeated runs;
-broad-review false claims, true-gap recall, narrow accuracy, latency.
+## Evaluation (2 Jan)
+Policy suite (15 questions, including the 3 broad gap reviews) × 3 runs,
+commit 81cbc2d, Qwen3.5 4B Q4_K_M, the same server restarted with
+`FORTIS_WHOLE_DOC_REVIEW=0` then `=1`. Results:
+`eval/results/2027-01-02_113900_e2-off.json`, `…_115021_e2-on.json`.
+
+| Metric | E2 off | E2 on (v1) |
+|---|---|---|
+| Broad reviews with a false "missing" claim (automatic) | 7/9 (78%) | 4/9 (44%) |
+| **Broad reviews with a false "missing" claim (checked by hand)** | **6/9 (67%)** | **1/9 (11%)** |
+| **False "missing" claims in total (checked by hand)** | **12** | **1** |
+| True-gap recall (RTO/RPO, key management) | 0.278 | 0.333 |
+| Narrow policy questions correct / false-absence rate | 1.0 / 0 | 1.0 / 0 |
+| Citation validity | 0.742 | 0.638 |
+| Truncated answers | 1/45 | 5/45 |
+| Median total time | 3.59 s | 3.55 s |
+
+**Checked by hand.** Every flagged claim was read against the policy:
+- *E2 off:* 6 of 7 flagged answers were real and serious: "no MFA mandate"
+  (3.4 requires MFA), "no Incident Response Plan" (section 8), "no backup
+  testing" (4.7), "no data classification" (4.1), "silent on encryption in
+  transit" (4.4), "no SAST/DAST" (7.1). One (pol-gap-03 #0) acknowledged
+  section 8 and criticised something else: a scoring error.
+- *E2 on:* only 1 of 4 was real ("missing SBOM requirements"; 7.3 requires
+  one). The other three were fair critiques the metric mistook for absence
+  claims: "no training for third parties" (section 12 covers employees only),
+  "physical security of devices in transit" (not network encryption), and
+  "training exists (section 12) but no effectiveness review".
+- So the automatic metric **understated** E2's effect, and it penalises
+  legitimate partial critiques. That is a limitation of the gap metric.
+
+**Side effects found, and fixed (E2 v2).** Both were concentrated in the gap
+reviews; narrow questions were unchanged.
+- *Citations:* invalid citations in gap reviews rose from 19 to 44, almost
+  all outdated control IDs from the model's memory (NIST CSF 1.1 `PR.AC-5`,
+  `PR.PT-5`; ISO 27001:2013 `A.13.1.1`). The policy itself cites only ISO
+  27001:2022. Cause: v1 cut framework references from 4 to 2 to make room.
+  **v2 keeps all 4** (prompt 4,452 tokens, still within budget).
+- *Truncation:* gap answers grew from about 7,000 to 8,600 characters and hit
+  the 2,048-token answer limit. **v2 asks for a prioritised list** (each gap
+  once, most important first, at most 8), which also suits a GRC client.
+- v2 only changes whole-document mode, so the E2-off run remains the baseline.
+
+| Metric | E2 off | E2 on (v1) | E2 on (v2) |
+|---|---|---|---|
+| Broad reviews with a false claim (hand-checked) | 6/9 | 1/9 | to be added |
+| Citation validity | 0.742 | 0.638 | to be added |
+| Truncated answers | 1/45 | 5/45 | to be added |
 
 ## Trade-offs and limitations
 - Longer prompts for whole-document questions (about 4,300 vs 2,500 tokens),

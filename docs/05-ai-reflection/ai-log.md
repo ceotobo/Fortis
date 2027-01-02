@@ -48,6 +48,8 @@ unverified, and how it was checked.
 
 | 2027-01-01 | E2 build | Measured the real policy (3,500 tokens) before designing; whole-document mode with an honest fallback; 23 tests on the real file | (1) First version would have warned "excerpts only" on engagements with no uploads; (2) detection missed pol-gap-03 and the "does this policy require" questions; (3) chunk labels defeated overlap removal (16.7 KB instead of 14 KB) | (1) caught reading my own code; (2) widened, recorded as tuned on the dataset, tested on unseen phrasings; (3) caught by a test, fixed |
 
+| 2027-01-02 | E2 evaluation | Compared off/on, then read every flagged answer against the policy (both runs, so the check could not favour E2); traced worse citations to my own cut of framework references | My v1 design choice (2 framework refs instead of 4) caused outdated control IDs; the automatic gap metric miscounted 4 of 11 flagged answers | v2 keeps 4 refs and asks for a prioritised list; hand-checked figures reported next to automatic ones |
+
 ## Lessons so far
 - AI predictions are hypotheses: record them as such until tested on my hardware.
 - An AI fix that passes once can hide a bug that depends on leftover state; test from a clean state.
@@ -67,3 +69,4 @@ unverified, and how it was checked.
 - Probe the edges before fixing: testing a Windows path and a config line in angle brackets exposed a worse, silent bug next to the visible one.
 - One strict field should not sink a whole output: validate the parts that matter, and degrade the rest gracefully.
 - Test against the real data, not assumptions: the chunk labels only showed up when the test used the real policy file.
+- Check both sides by hand: correcting only the errors that flatter your enhancement would bias the result.
