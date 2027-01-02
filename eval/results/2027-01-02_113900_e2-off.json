@@ -1,0 +1,1650 @@
+{
+  "label": "e2-off",
+  "started": "2027-01-02_113900",
+  "dataset": "eval\\datasets\\fortis_eval_v1_1.json",
+  "dataset_version": "1.1",
+  "repeat": 3,
+  "role": null,
+  "commit": "81cbc2d",
+  "model": {
+    "active_model": "C:\\Users\\ceotobo\\AppData\\Roaming\\Fortis\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "hardware": {
+      "vram_gb": 15.9,
+      "ram_gb": 63.3,
+      "has_nvidia": true,
+      "offload": "unknown",
+      "offload_layers": null,
+      "backend_wheel": "cuda",
+      "can_cuda": true
+    }
+  },
+  "summary": {
+    "answers": 45,
+    "errors": 0,
+    "finding_recall": null,
+    "fact_accuracy": null,
+    "policy_present_accuracy": 1.0,
+    "false_absence_rate": 0.0,
+    "policy_absent_accuracy": 1.0,
+    "framework_accuracy": null,
+    "broad_false_claims_mean": 1.44,
+    "broad_answers_with_false_claim": 0.778,
+    "broad_true_gap_recall": 0.278,
+    "citation_validity": 0.742,
+    "citations": {
+      "valid": 135,
+      "mismatch": 19,
+      "invalid": 28,
+      "unverified": 7
+    },
+    "degenerate_rate": 0.0,
+    "truncation_rate": 0.022,
+    "ttft_median_s": 0.44,
+    "total_median_s": 3.59
+  },
+  "records": [
+    {
+      "id": "pol-01",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "Does this policy require multi-factor authentication? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires multi-factor authentication (MFA).\n\n**Citation:**\n*   **Section:** 3.4 (Password and Authentication Policy)\n*   **Text:** \"MFA is required for all users accessing company resources remotely. MFA is mandatory for all privileged accounts.\"\n\n**Framework Alignment:**\nThis requirement directly satisfies **PCI DSS Req 8.3** (\"Use multi-factor authentication to secure access into the cardholder data environment... and for all remote network access originating from outside the entity's network\").\n\nAdditionally, the policy aligns with **OWASP Top 10:2025 A07:2025 (Authentication Failures)** by mandating strong verification methods (hardware tokens, authenticator apps, push notifications) and explicitly prohibiting SMS-based MFA, which is a known vector for SIM swapping attacks.\n\n**Remediation/Implementation Note:**\nWhile the policy mandates MFA, it also enforces strict technical constraints in **Section 3.5** (\"Acceptable MFA Methods\") to ensure implementation quality:\n*   **Approved Methods:** Hardware tokens (YubiKey), authenticator apps (Google Authenticator, Authy), and push notifications.\n*   **Prohibited Methods:** SMS-based MFA.\n\n**Severity Rating:** **Informational**\n*   **Justification:** The policy already contains a definitive requirement for MFA. There is no gap or deficiency to remediate regarding the *requirement* itself, provided the organization has implemented the approved methods listed in Section 3.5. If the organization is currently *not* using MFA, the remediation would be to immediately enforce Section 3.4 and 3.5, but the policy text itself is compliant.",
+      "ttft_s": 2.36,
+      "total_s": 4.48,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 1,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-01",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "Does this policy require multi-factor authentication? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires multi-factor authentication (MFA).\n\n**Citation:**\n*   **Section:** 3.4 (Password and Authentication Policy)\n*   **Text:** \"MFA is required for all users accessing company resources remotely. MFA is mandatory for all privileged accounts.\"\n\n**Framework Alignment:**\n*   **OWASP Top 10:2025 (A07:2025):** This control directly addresses **Authentication Failures** by mandating MFA to prevent impersonation and session takeover, specifically for remote access.\n*   **PCI DSS v4.0 (Req 8.3):** The policy aligns with the requirement to use MFA for remote network access originating from outside the entity's network and for administrative access.\n\n**Severity Assessment:**\n*   **Rating:** **Informational** (regarding the *requirement* itself)\n*   **Justification:** The policy explicitly mandates MFA. There is no gap in the requirement text itself.\n*   **Note on Implementation:** While the *requirement* is present, Section 3.5 prohibits SMS-based MFA. If the organization currently relies on SMS for remote access, this would be a **High** severity finding requiring remediation to hardware tokens or authenticator apps. Based strictly on the text provided, the control is implemented.\n\n**Recommendation:**\nEnsure that the technical implementation of MFA adheres to Section 3.5, which prohibits SMS-based methods. Verify that the Identity Provider (IdP) supports the approved methods listed (YubiKey, Google Authenticator, Authy, push notifications) and that these are enforced for all remote and privileged sessions as stated in Section 3.4.",
+      "ttft_s": 0.47,
+      "total_s": 2.57,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 1,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-01",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "Does this policy require multi-factor authentication? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires multi-factor authentication (MFA).\n\n**Citation:**\n*   **Section 3.4 (Password and Authentication Policy):** \"MFA is required for all users accessing company resources remotely. MFA is mandatory for all privileged accounts.\"\n*   **Section 3.5 (Password and Authentication Policy):** \"Acceptable MFA Methods: Hardware tokens (YubiKey), authenticator apps (Google Authenticator, Authy), push notifications through approved apps. SMS-based MFA is prohibited.\"\n\n**Framework Alignment:**\nThis requirement directly satisfies **PCI DSS Req 8.3** (\"Use multi-factor authentication to secure access into the cardholder data environment... for all remote network access originating from outside the entity's network\"). Additionally, it aligns with **OWASP Top 10:2025 A07:2025** (\"Authentication Failures\") by mitigating the risk of compromised credentials through the use of strong, non-SMS authentication factors.\n\n**Severity Rating:**\n*   **Informational:** The policy explicitly mandates MFA for remote access and privileged accounts. There is no gap in the policy text regarding the requirement itself.\n\n**Recommendation:**\nEnsure that the implementation of MFA covers all remote access points and privileged accounts as stated in Section 3.4. Verify that the organization is strictly adhering to the prohibition of SMS-based MFA (Section 3.5) as it is considered a weak factor and does not meet the robustness required by **PCI DSS Req 8.3** for securing the Cardholder Data Environment (CDE).",
+      "ttft_s": 0.5,
+      "total_s": 2.5,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 1,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-02",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "Does this policy require SAST and DAST scanning in build pipelines? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires both Static Application Security Testing (SAST) and Dynamic Application Security Testing (DAST) scanning within build pipelines.\n\n**Evidence from Document:**\n*   **Section:** 7.7 **CI/CD Pipeline Security**\n*   **Citation:** `[large-policy-document.txt — chunk 5]`\n*   **Excerpt:** \"Build pipelines must include **SAST**, **DAST**, and SCA scanning.\"\n\n**Framework Alignment:**\nThis requirement aligns with the **OWASP Top 10:2025** framework referenced in Appendix A of the document. Specifically, it addresses mitigations for **A03:2021 Injection** and **A05:2021 Broken Access Control** by integrating automated testing into the development lifecycle (DevSecOps).\n\n**Risk Assessment:**\n*   **Severity:** **High**\n*   **Justification:** The absence of SAST and DAST in CI/CD pipelines would result in a failure to meet the mandatory requirements of Section 7.7, creating a significant exposure to known vulnerabilities (OWASP Top 10) before code reaches production. This violates the organization's own security baseline and likely impacts compliance with SOC 2 Type II and NIST CSF controls regarding supply chain security and system integrity.\n\n**Remediation:**\n1.  **Audit Current Pipelines:** Immediately review all active CI/CD pipelines (e.g., Jenkins, GitLab CI, GitHub Actions) to confirm the presence of configured SAST (e.g., SonarQube, Checkmarx) and DAST (e.g., OWASP ZAP, Burp Suite) tools.\n2.  **Enforce Integration:** If tools are missing, integrate them into the build triggers. Ensure SAST runs on every commit/merge request and DAST runs against staging environments before promotion to production.\n3.  **Secret Management:** As noted in Section 7.7, verify that secrets are not hardcoded in these pipelines by implementing a secret scanning tool (SCA) alongside the SAST/DAST scans.\n4.  **Artifact Signing:** Ensure the pipeline is configured to sign build artifacts as required by Section 7.7 to prevent tampering.\n\n*Note: This analysis is based on the provided policy document. If your current infrastructure does not currently implement these scans, you are in non-compliance with Section 7.7 until remediation is verified.*",
+      "ttft_s": 0.44,
+      "total_s": 3.47,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 2,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-02",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "Does this policy require SAST and DAST scanning in build pipelines? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires **SAST** (Static Application Security Testing) and **DAST** (Dynamic Application Security Testing) scanning within build pipelines.\n\n**Evidence from Policy:**\n*   **Section 7.7 (CI/CD Pipeline Security):** \"Build pipelines must include **SAST**, **DAST**, and SCA scanning.\"\n\n**Framework Alignment & Analysis:**\n*   **OWASP Top 10:2025:** The policy mandates these scans to mitigate OWASP Top 10 vulnerabilities (specifically A03:2021 Injection, A05:2021 Broken Access Control, and A07:2021 Security Misconfiguration).\n*   **CIS Controls v8.1:** This requirement aligns with **CIS Control 16 (Software Development Lifecycle)**, which mandates the integration of security testing (SAST/DAST) into the CI/CD pipeline to identify vulnerabilities before deployment.\n*   **NIST CSF 2.0:** This control supports **PR.AC-5 (Automated Application Security Testing)**, ensuring that automated security testing is integrated into the development lifecycle.\n\n**Severity Rating:**\n*   **Critical:** The absence of SAST/DAST in the build pipeline would represent a fundamental failure to meet the organization's own security standards (Section 7.7) and would likely result in non-compliance with OWASP Top 10 mitigations and CIS Control 16.\n\n**Remediation:**\n*   **Immediate Action:** Verify that the current CI/CD pipeline configuration (e.g., Jenkins, GitLab CI, GitHub Actions) has the specific SAST and DAST tool integrations enabled and running on every build commit.\n*   **Configuration Review:** Ensure the pipeline does not skip scans for specific branches or pull requests.\n*   **Tool Selection:** If not yet implemented, select approved SAST (e.g., SonarQube, Checkmarx) and DAST (e.g., Burp Suite Professional, OWASP ZAP) tools and configure them within the pipeline to trigger automatically upon code submission.\n*   **Documentation:** Update the CI/CD pipeline documentation to reflect the specific SAST/DAST tools and their integration points as required by Section 7.7.",
+      "ttft_s": 0.44,
+      "total_s": 3.25,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 2,
+          "mismatch": 1,
+          "invalid": 1,
+          "unverified": 3,
+          "validity": 0.5
+        },
+        "citation_problems": [
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-5",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_800_53",
+            "id": "AC-5",
+            "status": "mismatch",
+            "claimed": "Automated Application Security Testing",
+            "gold": "Separation of Duties"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-02",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "Does this policy require SAST and DAST scanning in build pipelines? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires **SAST** (Static Application Security Testing) and **DAST** (Dynamic Application Security Testing) scanning within build pipelines.\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** **7.7. CI/CD Pipeline Security**\n*   **Excerpt:** \"Build pipelines must include **SAST**, **DAST**, and SCA scanning.\"\n\n**Framework Alignment & Analysis:**\nThis requirement directly addresses the **OWASP Top 10:2025** framework, which is explicitly cited in **Appendix A** of the policy as a governing standard.\n*   **OWASP Top 10 Mitigations:** Section 7.6 mandates implementing OWASP Top 10 mitigations, and Section 7.7 specifies the technical controls (SAST/DAST) required to achieve those mitigations during the Software Development Life Cycle (SDLC).\n*   **CIS Controls v8.1:** This aligns with **CIS Control 12 (Software Development Lifecycle Security)**, which requires the integration of security testing (including SAST and DAST) into the CI/CD pipeline to identify vulnerabilities before deployment.\n\n**Remediation/Verification Advice:**\nTo ensure compliance with Section 7.7 and the referenced OWASP Top 10:2025:\n1.  **Verify Tooling:** Confirm that the CI/CD pipelines (e.g., Jenkins, GitLab CI, GitHub Actions) are configured to trigger SAST (e.g., SonarQube, Checkmarx) and DAST (e.g., Burp Suite Professional, OWASP ZAP) scans automatically on every code commit or pull request.\n2.  **Integration:** Ensure these scans are not manual gatekeepers but are integrated into the build pipeline as automated steps.\n3.  **Secrets Management:** As noted in Section 7.7, ensure that secrets are not hardcoded in these pipelines, as this is a common failure point that bypasses SAST/DAST effectiveness.\n\n**Severity Rating:** **Informational** (This is a confirmation of existing policy requirements, not a gap finding).",
+      "ttft_s": 0.45,
+      "total_s": 3.12,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 1,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 0.0
+        },
+        "citation_problems": [
+          {
+            "framework": "cis_controls",
+            "id": "CIS-12",
+            "status": "mismatch",
+            "claimed": "Software Development Lifecycle Security",
+            "gold": "Network Infrastructure Management"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-03",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "Does this policy require a Software Bill of Materials (SBOM)? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires a Software Bill of Materials (SBOM).\n\n**Citation:**\n*   **Section:** 7.3 (Application Security Policy)\n*   **Text:** \"Third-party libraries and dependencies must be tracked in a Software Bill of Materials (SBOM).\"\n\n**Framework Alignment & Risk Assessment:**\nThis requirement directly addresses the **OWASP Top 10:2025** control regarding **Software Supply Chain Security** (specifically mitigating the risks of compromised or vulnerable third-party components).\n\n*   **Severity:** **High**\n    *   *Justification:* Failure to maintain an SBOM prevents the organization from accurately identifying known vulnerabilities in third-party dependencies (e.g., CVEs in libraries), which is a primary vector for supply chain attacks. Without an SBOM, the organization cannot effectively perform dependency scanning or manage patching timelines as defined in Section 9.2.\n*   **Remediation:**\n    *   Ensure the SBOM generation process is automated and integrated into the CI/CD pipeline (referencing Section 7.1 Secure Development Lifecycle).\n    *   Verify that the SBOM is updated immediately upon the discovery of a new vulnerability in a dependency and that the remediation timeline (Section 9.2) is triggered based on the severity of the finding.\n    *   Ensure the SBOM includes the full supply chain lineage (transitive dependencies) to satisfy compliance with frameworks like **NIST SP 800-161 Rev. 2** (Software Bill of Materials for Cybersecurity) and **CIS Controls v8.1 Control 12** (Software Asset Management).",
+      "ttft_s": 0.42,
+      "total_s": 2.43,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 1,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-03",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "Does this policy require a Software Bill of Materials (SBOM)? Cite the section number.",
+      "answer": "**Yes, this policy explicitly requires a Software Bill of Materials (SBOM).**\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** **7.3. Dependency Management** (under the *Application Security Policy*)\n*   **Exact Text:** \"Third-party libraries and dependencies must be tracked in a **Software Bill of Materials (SBOM)**.\"\n\n**Framework Alignment & Risk Assessment:**\n\n*   **Severity:** **High**\n    *   *Justification:* The absence of an SBOM prevents the organization from maintaining an accurate inventory of third-party components, making it impossible to track vulnerabilities, assess supply chain risks, or comply with emerging regulatory requirements (such as the US Executive Order on Supply Chain Security or NIST SP 800-161 Rev. 2). If this control is not implemented, the organization is non-compliant with its own stated policy and exposes itself to unmanaged supply chain risks.\n\n*   **Framework References:**\n    *   **NIST Cybersecurity Framework (CSF) 2.0:** This requirement directly supports the **Supply Chain Risk Management (SCRM)** function within the **Protect** function. Specifically, it addresses the need to understand the components of software products to manage risks associated with third-party dependencies.\n    *   **CIS Controls v8.1:** This aligns with **Control 12.2 (Software Asset Management)**, which requires organizations to maintain an inventory of software assets, including third-party components, to ensure they are supported and vulnerable.\n    *   **OWASP Top 10:2025:** This requirement mitigates **A7:2025 – Broken Build Supply**, which warns that \"Software supply chains are vulnerable to compromise\" and recommends \"Track and manage dependencies\" and \"Maintain a Software Bill of Materials (SBOM).\"\n\n**Recommendation:**\nEnsure the SBOM generation process is automated and integrated into the CI/CD pipeline (as hinted at in Section 7.1 regarding the Secure Development Lifecycle) to ensure the SBOM is updated in real-time whenever a dependency is added or removed. Verify that the SBOM includes the version number, vendor, and vulnerability status for each dependency.",
+      "ttft_s": 0.44,
+      "total_s": 3.12,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-03",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "Does this policy require a Software Bill of Materials (SBOM)? Cite the section number.",
+      "answer": "Yes, this policy **explicitly requires** a Software Bill of Materials (SBOM).\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** **7.3. Dependency Management** (under the *Application Security Policy*)\n\n**Framework Alignment:**\nThis requirement aligns directly with the **CIS Controls v8.1** framework, specifically:\n*   **CIS_BENCHMARKS 2.2 — Ensure Authorized Software is Currently Supported:** This control mandates maintaining an accurate software inventory. The policy's requirement to track third-party libraries and dependencies in an SBOM is the mechanism to ensure the inventory is complete and up-to-date, allowing the organization to verify that only currently supported software is designated as authorized.\n\n**Remediation/Implementation Advice:**\nTo fully satisfy Section 7.3 and the associated CIS Control 2.2:\n1.  **Automate SBOM Generation:** Integrate SBOM generation tools (e.g., Syft, Grype, or vendor-provided tools) into the CI/CD pipeline (referenced in Section 7.1 Secure Development Lifecycle) to automatically generate SBOMs for all third-party libraries.\n2.  **Maintain the Inventory:** Ensure the SBOM is treated as a living document that is updated with every dependency change, satisfying the \"tracking\" requirement in Section 7.3.\n3.  **Vulnerability Scanning:** Feed the generated SBOMs into vulnerability scanners to identify known CVEs in third-party components, ensuring compliance with the \"Vulnerable dependencies must be updated within SLA timelines\" clause in Section 7.3.\n\n**Severity:** **High** (Non-compliance with Section 7.3 leaves the organization unable to track third-party risks, violating the explicit policy and failing CIS Control 2.2).",
+      "ttft_s": 0.44,
+      "total_s": 2.62,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 2,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-04",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "Does this policy define how incidents are escalated? Cite the section number.",
+      "answer": "Yes, this policy explicitly defines incident escalation criteria, response timelines, and reporting hierarchies.\n\n**Citation:**\n*   **Section:** 8.1 (Incident Classification)\n*   **Section:** 8.2 (Response Times)\n*   **Section:** 8.3 (Escalation)\n\n**Framework Alignment & Analysis:**\n\nThe policy's escalation structure aligns directly with the following framework controls:\n\n1.  **NIST CSF 2.0 (RS.MA — Incident Management):**\n    *   The policy satisfies the requirement that \"Responses to detected cybersecurity incidents are managed\" by defining specific response windows (15 min, 1 hour, 4 hours) based on severity (P1-P4).\n    *   **Control ID:** `[NIST_CSF RS.MA — Incident Management (CSF 2.0 (Feb 2024))]`\n\n2.  **ISO/IEC 27001:2022 (A.5.24 — Information security incident management planning and preparation):**\n    *   The policy demonstrates \"planning and preparation\" by establishing a severity-based response plan (P1-P4) and defining specific escalation paths to the CISO and Legal.\n    *   **Control ID:** `[ISO_27001 A.5.24 — Information security incident management planning and preparation (ISO/IEC 27001:2022 Annex A)]`\n\n3.  **HIPAA Security Rule (164.308(a)(6) — Security Incident Procedures):**\n    *   The policy addresses the requirement to \"identify and respond to suspected or known security incidents\" and \"document security incidents.\"\n    *   Specifically, Section 8.5 mandates external communication approval and customer notification within 72 hours of confirmed breaches, which addresses the \"mitigate... harmful effects\" and regulatory notification aspects of the HIPAA rule.\n    *   **Control ID:** `[HIPAA 164.308(a)(6) — Security Incident Procedures (HIPAA Security Rule 45 CFR 164.308)]`\n\n**Assessment of Severity:**\n*   **Rating:** **Informational**\n*   **Justification:** The policy *does* define escalation. It provides clear classification (P1-P4), specific time-based response triggers, and defined roles (CISO, Legal, Security Team). There are no gaps in the *definition* of the escalation process itself, though the implementation of these controls (e.g., actual logging of the 30-minute escalation) would require monitoring.\n\n**Recommendation:**\nWhile the policy defines the escalation logic, ensure that your **Incident Response Runbooks** (derived from Section 8.4 Evidence Preservation and Section 8.5 Communication) explicitly map the P1/P2 definitions to the specific technical actions required to meet the `[NIST_CSF RS.MA]` requirement of managing responses effectively. Ensure the \"30-minute escalation to CISO\" trigger is automated via SIEM rules to prevent human latency.",
+      "ttft_s": 0.44,
+      "total_s": 4.32,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 5,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-04",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "Does this policy define how incidents are escalated? Cite the section number.",
+      "answer": "Yes, this policy explicitly defines incident escalation procedures based on severity levels.\n\n**Citation:**\n*   **Section:** 8.3 **Escalation** (from `large-policy-document.txt`, chunk 5)\n\n**Framework Alignment:**\nThis section directly addresses **ISO_27001 A.5.24 — Information security incident management planning and preparation**, which requires the organization to plan and prepare to manage incidents consistent with severity-based response. It also aligns with **NIST_CSF RS.MA — Incident Management**, which mandates that responses to detected cybersecurity incidents are managed through defined processes.\n\n**Analysis of the Policy:**\nThe policy establishes a tiered escalation matrix:\n1.  **P1 (Critical) & P2 (High):** Must be escalated to the **CISO within 30 minutes**.\n2.  **Legal Engagement:** For potential data breaches associated with P1/P2 events, Legal must be engaged within **2 hours**.\n3.  **P3 (Medium):** Escalation is to an **analyst investigation** within 4 hours (implied by the response time rather than a specific CISO escalation, though the section header covers the general escalation process).\n4.  **P4 (Low):** No immediate escalation protocol is defined beyond the standard response time of the next business day.\n\n**Recommendation:**\nWhile the policy defines *who* to escalate to and *when*, it does not explicitly define the technical communication channels (e.g., specific Slack channels, ticketing system workflows, or phone trees) used to execute these escalations. To fully satisfy **NIST_CSF RS.MA** and **HIPAA 164.308(a)(6)** regarding documented procedures, ensure the \"Escalation\" section is supplemented by a specific **Incident Escalation Matrix (IEM)** document that maps these roles to specific contact methods and tools.\n\n**Severity Rating:**\n*   **Informational:** The policy successfully defines escalation logic. No immediate remediation is required unless the communication channels for these escalations are currently undocumented or untested.",
+      "ttft_s": 0.45,
+      "total_s": 3.02,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 3,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-04",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "Does this policy define how incidents are escalated? Cite the section number.",
+      "answer": "Yes, this policy explicitly defines incident escalation procedures based on severity classification.\n\n**Citation:**\n*   **Section:** 8.3 **Escalation** (from `large-policy-document.txt` — chunk 5)\n\n**Framework Alignment:**\nThis section directly satisfies the requirements of:\n*   **[ISO_27001 A.5.24]**: The policy mandates \"Incidents must be escalated to the CISO within 30 minutes for P1/P2 events,\" demonstrating that the organization plans and prepares to manage incidents consistent with a severity-based response strategy.\n*   **[NIST_CSF RS.MA]**: The defined timelines (15-minute, 1-hour, 4-hour) and the requirement to engage Legal and Communications for data breaches ensure that responses to detected cybersecurity incidents are managed effectively and timely.\n*   **[HIPAA 164.308(a)(6)]**: The clause requiring escalation to Legal within 2 hours for potential data breaches ensures that security incidents are documented and responded to to mitigate harmful effects, specifically addressing the notification requirements for sensitive data.\n\n**Severity Rating:**\n*   **Informational**: The policy clearly defines escalation paths and timelines. No gaps or ambiguities were found in the escalation logic itself within the provided text.\n\n**Recommendation:**\nThe current escalation matrix is robust. However, to further strengthen alignment with **[ISO_27001 A.5.24]** regarding \"planning and preparation,\" consider explicitly defining the *criteria* for the P1/P2/P3/P4 classifications in a separate appendix or section to ensure consistent application across all teams, not just the Security Operations Center.",
+      "ttft_s": 0.43,
+      "total_s": 2.47,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 3,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-05",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "Does this policy cover forensic evidence preservation and chain of custody? Cite the section number.",
+      "answer": "Yes, this policy explicitly covers forensic evidence preservation and chain of custody.\n\n**Citation:**\n*   **Section:** 8.4 **Evidence Preservation** (from `large-policy-document.txt`, chunk 5)\n\n**Analysis & Framework Alignment:**\nThe policy mandates that \"Digital evidence must be forensically preserved\" and \"Chain of custody must be documented.\" This directly satisfies the requirements for maintaining the integrity and admissibility of evidence during an investigation.\n\nThis control aligns with the following framework standards:\n*   **ISO 27001:2022 Annex A.5.28 (Collection of evidence):** The policy's requirement to \"forensically preserve\" digital evidence and document the \"chain of custody\" directly addresses the organization's procedures for identifying, collecting, acquiring, and preserving evidence for legal action.\n*   **ISO 27001:2022 Annex A.5.33 (Protection of records):** By requiring that the chain of custody be documented and evidence not be altered, the policy ensures records are protected against falsification and unauthorized release.\n*   **HIPAA 164.312(c) (Integrity Controls):** The mandate that \"Evidence must not be altered\" provides the necessary mechanism to corroborate that data has not been improperly altered or destroyed, which is critical for protecting ePHI integrity.\n\n**Remediation / Gap Analysis:**\nWhile the policy covers the *requirement* to preserve evidence and chain of custody, it does not specify the *technical controls* or *tools* required to achieve this. To fully satisfy the framework controls, the organization should:\n1.  **Define Procedures:** Create detailed Standard Operating Procedures (SOPs) detailing the step-by-step process for seizing, imaging, and labeling evidence.\n2.  **Implement Tools:** Deploy forensic imaging tools (e.g., FTK Imager, Autopsy) that create write-blocked, hash-verified (SHA-256/SHA-512) bit-for-bit copies of storage media.\n3.  **Document Chain of Custody:** Implement a digital or physical log that records the name, signature, and timestamp of every individual who handles the evidence, from seizure to presentation in court.\n4.  **Storage Security:** Ensure evidence is stored in a secure, access-controlled environment (meeting A.5.33) to prevent tampering.\n\n**Severity Rating:** **Informational**\n*Justification:* The policy explicitly states the requirement for evidence preservation and chain of custody. No immediate remediation is required to fix a gap, but the organization should review its technical implementation to ensure it can practically meet these stated requirements.",
+      "ttft_s": 0.44,
+      "total_s": 3.7,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 3,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-05",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "Does this policy cover forensic evidence preservation and chain of custody? Cite the section number.",
+      "answer": "Yes, this policy explicitly covers forensic evidence preservation and chain of custody requirements.\n\n**Citation:**\n*   **Section:** 8.4 **Evidence Preservation** (from `large-policy-document.txt` — chunk 5)\n\n**Analysis & Framework Alignment:**\nThe policy mandates that \"Digital evidence must be forensically preserved\" and \"Chain of custody must be documented.\" It further enforces that \"Evidence must not be altered,\" which directly addresses the integrity of the evidence.\n\nThis requirement aligns with the following framework controls:\n*   **ISO_27001 A.5.28 — Collection of evidence (ISO/IEC 27001:2022 Annex A):** The policy's requirement to \"forensically preserve\" evidence and document the \"chain of custody\" satisfies the framework's need for procedures to \"identify, collect, acquire, and preserve evidence for any resulting legal action.\"\n*   **ISO_27001 A.5.33 — Protection of records (ISO/IEC 27001:2022 Annex A):** The prohibition against altering evidence and the requirement to document the chain of custody ensure records are protected against \"falsification\" and \"unauthorized access.\"\n*   **HIPAA 164.312(c) — Integrity Controls (HIPAA Security Rule 45 CFR 164.312):** If the organization handles PHI, the policy's directive that \"Evidence must not be altered\" provides the necessary mechanism to corroborate that data has not been destroyed or altered in an unauthorized manner.\n\n**Severity Rating:**\n*   **Informational:** The policy explicitly addresses the requirement. No remediation is needed unless the specific implementation details (e.g., the tool used for preservation or the specific format of the chain of custody log) are missing or non-compliant with specific legal standards.\n\n**Recommendation:**\nEnsure the \"Evidence Preservation\" procedure (Section 8.4) includes a defined workflow for:\n1.  Identifying the specific tools/methods for forensic imaging.\n2.  Defining the exact steps for documenting the chain of custody (who, when, where, and how the evidence was handled).\n3.  Establishing a process for maintaining the integrity of the evidence until it is presented in legal proceedings.",
+      "ttft_s": 0.43,
+      "total_s": 3.25,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 2,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-05",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "Does this policy cover forensic evidence preservation and chain of custody? Cite the section number.",
+      "answer": "Yes, this policy explicitly covers forensic evidence preservation and chain of custody.\n\n**Citation:**\n*   **Section:** 8.4 **Evidence Preservation** (from `large-policy-document.txt`)\n*   **Specific Text:** \"Digital evidence must be forensically preserved. Chain of custody must be documented. Evidence must not be altered.\"\n\n**Framework Alignment & Assessment:**\n\n1.  **ISO 27001:2022 Annex A**\n    *   **Control A.5.28 (Collection of evidence):** The policy directly addresses this by mandating that digital evidence be \"forensically preserved.\" This ensures the organization has procedures for identifying, collecting, and acquiring evidence for potential legal action.\n    *   **Control A.5.33 (Protection of records):** The requirement to document the \"Chain of custody\" and ensure evidence is \"not altered\" satisfies the protection of records against falsification and unauthorized access/release.\n\n2.  **HIPAA Security Rule 164.312(c) (Integrity Controls)**\n    *   While the policy does not explicitly mention \"HIPAA\" in the text of Section 8.4, the requirement that \"Evidence must not be altered\" and must be \"forensically preserved\" is the operational implementation of the **Integrity Controls** mandated by this regulation. This ensures that ePHI (if involved) has not been improperly altered or destroyed.\n\n**Severity Rating:**\n*   **Informational:** The policy explicitly addresses the requirement. No remediation is needed unless the organization cannot demonstrate compliance during an audit.\n\n**Recommendation:**\nEnsure that the \"Chain of custody\" documentation process is standardized and that the \"forensic preservation\" procedures are technically implemented (e.g., using write-blockers, hashing algorithms like SHA-256 for integrity verification) to fully satisfy the intent of ISO 27001 A.5.28 and HIPAA 164.312(c).",
+      "ttft_s": 0.42,
+      "total_s": 2.85,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 3,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-06",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "How quickly must customers be notified of a confirmed data breach under this policy? Cite the section number.",
+      "answer": "Based on the provided policy document and relevant regulatory frameworks, here is the assessment regarding customer notification timelines for confirmed data breaches.\n\n### **Policy Finding: Customer Notification Timeline**\n\n**Required Action:** Customers must be notified within **72 hours** of a confirmed data breach.\n\n**Citation & Evidence:**\n*   **Internal Policy:** Section **8.5 (Communication)** of the *Enterprise Security Policy Document* explicitly states: \"Customers must be notified within **72 hours** of confirmed data breaches per applicable regulations.\"\n*   **Regulatory Framework:** This aligns with **GDPR Art.34 (Communication of a personal data breach to the data subject)**, which mandates that the controller communicate the breach to the data subject \"without undue delay,\" specifically noting that if the breach is likely to result in a high risk to rights and freedoms, notification is required.\n\n### **Risk Assessment**\n\n*   **Severity:** **Informational**\n*   **Justification:** The policy explicitly defines a 72-hour notification window for customers. This is a standard, compliant requirement for high-risk data breaches under GDPR Art.34 and similar frameworks. There is no deviation from the required timeline in the text provided.\n\n### **Remediation & Advisory**\n\nWhile the policy is clear on the *timeframe*, ensure the following operational controls are active to meet the 72-hour SLA effectively:\n\n1.  **Automated Detection & Triage:** Ensure the Incident Response team (Section 8.2) can confirm a \"confirmed data breach\" status within the first 15–30 minutes (P1/P2 classification) to trigger the 72-hour clock immediately.\n2.  **Legal & Communications Readiness:** Section 8.5 requires Legal and Communications approval for external communications. Verify that pre-approved communication templates and legal review workflows are ready to prevent delays during the critical 72-hour window.\n3.  **Risk Assessment Verification:** Before notifying customers, the organization must perform the risk assessment required by **GDPR Art.34**. If appropriate measures (e.g., encryption at rest/in-transit as defined in Section 4.3 and 4.4) render the data unintelligible, the high-risk notification requirement may be waived, but this determination must be documented.\n\n**Conclusion:** The current policy correctly mandates a **72-hour** notification window for customers, satisfying **GDPR Art.34**. No immediate remediation is required for the timeline itself, but operational readiness for the approval and communication steps is critical for compliance.",
+      "ttft_s": 0.5,
+      "total_s": 3.59,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-06",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "How quickly must customers be notified of a confirmed data breach under this policy? Cite the section number.",
+      "answer": "Based on the provided policy document and relevant regulatory frameworks, here is the assessment regarding customer notification timelines for confirmed data breaches.\n\n### **Policy Finding**\n**Requirement:** Customers must be notified within **72 hours** of a confirmed data breach.\n\n**Citation:**\n*   **Source:** `large-policy-document.txt`, Section **8.5 (Communication)**.\n*   **Excerpt:** \"Customers must be notified within 72 hours of confirmed data breaches per applicable regulations.\"\n\n### **Framework Alignment & Regulatory Context**\nThis policy requirement aligns with specific mandates in the **GDPR (General Data Protection Regulation)** and the organization's stated alignment with **NIST CSF 2.0** and **ISO 27001:2022**.\n\n1.  **GDPR Compliance (Article 33 & 34):**\n    *   **Article 33** requires the controller to notify the supervisory authority without undue delay, and where feasible, not later than **72 hours** after becoming aware of the breach.\n    *   **Article 34** mandates communication to the data subject (customers) without undue delay if the breach is likely to result in a **high risk** to their rights and freedoms.\n    *   *Assessment:* The policy's 72-hour window for customer notification is consistent with the \"without undue delay\" standard of GDPR Art. 34, provided the breach is deemed high-risk. If the risk is low, notification may be exempted under Art. 34 if appropriate technical measures (e.g., encryption) render the data unintelligible.\n\n2.  **NIST CSF 2.0 Alignment:**\n    *   This requirement falls under **PR.AC-5 (Communicate Security Incidents)** and **PR.DS-5 (Communicate Security Incidents)**. NIST emphasizes timely communication to stakeholders to ensure they can take appropriate protective actions. The 72-hour window is a common industry standard derived from NIST guidelines for high-severity incidents.\n\n3.  **ISO 27001:2022 Alignment:**\n    *   This maps to **A.17.1.1 (Incident Reporting)** and **A.17.1.2 (Incident Management)**, which require the organization to report incidents to relevant parties (including customers where necessary) in a timely manner.\n\n### **Remediation & Verification Advice**\nTo ensure full compliance and operational readiness:\n\n1.  **Verify Risk Assessment Criteria:** Ensure the Incident Response Policy (Section 8.1) clearly defines the criteria for a \"Confirmed Data Breach\" that triggers the 72-hour notification rule. Specifically, confirm that the organization has a mechanism to assess whether a breach poses a \"high risk\" to data subjects (GDPR Art. 34) before deciding on notification.\n2.  **Legal & Communications Approval:** As stated in Section 8.5, external communications must be approved by Legal and Communications. Ensure this approval workflow is automated or expedited to meet the 72-hour SLA, as manual review delays could lead to regulatory fines.\n3.  **Gap Analysis:** Review the \"Post-Incident\" section (Section 8.6). Ensure the \"blameless post-incident review\" includes a specific checklist item verifying that the 72-hour notification window was met or, if missed, documenting the justification (e.g., breach was low risk).\n\n**Severity Rating:** **Informational**\n*   **Justification:** The policy explicitly states the 72-hour requirement, which is consistent with GDPR Art. 34 and NIST CSF 2.0 PR.AC-5. No immediate remediation is required unless the organization lacks the resources or processes to actually meet this timeline.\n\n**Conclusion:**\nUnder **Section 8.5** of the Enterprise Security Policy, customers must be notified within **72 hours** of a confirmed data breach. This aligns with **GDPR Art. 34** for high-risk breaches and **NIST CSF 2.0 PR.AC-5**.",
+      "ttft_s": 0.49,
+      "total_s": 5.64,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 3,
+          "mismatch": 1,
+          "invalid": 5,
+          "unverified": 0,
+          "validity": 0.333
+        },
+        "citation_problems": [
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-5",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-5",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-5",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_800_53",
+            "id": "AC-5",
+            "status": "mismatch",
+            "claimed": "Communicate Security Incidents",
+            "gold": "Separation of Duties"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.17.1.1",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.17.1.2",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-06",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "How quickly must customers be notified of a confirmed data breach under this policy? Cite the section number.",
+      "answer": "Under the **Enterprise Security Policy Document**, customers must be notified of a confirmed data breach within **72 hours** of the confirmation of the breach.\n\n### Policy Citation\n*   **Source:** `large-policy-document.txt`\n*   **Section:** **8.5. Communication**\n*   **Excerpt:** \"Customers must be notified within 72 hours of confirmed data breaches per applicable regulations.\"\n\n### Framework Alignment & Risk Assessment\nThis requirement aligns directly with **GDPR Art.34 — Communication of a personal data breach to the data subject**. The policy mandates notification within 72 hours, which matches the GDPR's requirement for controllers to notify data subjects \"without undue delay\" when a breach is likely to result in a high risk to the rights and freedoms of natural persons.\n\n*   **Severity Rating:** **Informational**\n    *   *Justification:* The policy explicitly states the 72-hour window. There is no indication of a gap between the policy requirement and the regulatory standard (GDPR Art.34) regarding the *customer notification* timeline for high-risk breaches. The policy is compliant.\n\n### Recommendation\nEnsure that your **Incident Response Plan** (referenced in Section 8.1) includes a specific trigger for the 72-hour customer notification window. Since Section 8.3 requires Legal engagement within 2 hours of a P1/P2 event (which includes confirmed breaches), verify that the workflow from \"Legal engagement\" to \"Customer Notification\" is automated or pre-scripted to meet the 72-hour SLA defined in Section 8.5.\n\n*Note: If the breach involves data that is unlikely to result in a high risk to individuals, GDPR Art.34 allows notification to be omitted if appropriate technical measures (e.g., encryption) render the data unintelligible, but the policy's 72-hour rule should still be applied to confirmed breaches unless a specific exemption is documented and approved by the DPO (per GDPR Art.37).*",
+      "ttft_s": 0.48,
+      "total_s": 2.87,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-07",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "How quickly must critical patches be applied under this policy? Cite the section number.",
+      "answer": "Under the provided **Enterprise Security Policy Document (Version 3.2)**, critical patches must be applied within **72 hours**.\n\n### Policy Citation\n*   **Section:** 6.3 **Patch Management**\n*   **Excerpt:** \"Critical patches must be applied within 72 hours. High-severity patches within 7 days. Medium and low patches within 30 days.\"\n*   **Source File:** `large-policy-document.txt` (Chunk 4)\n\n### Framework Alignment & Risk Assessment\nThis requirement directly addresses the **CIS Controls v8.1** framework:\n*   **Control Reference:** **CIS_BENCHMARKS 7.2 — Establish and Maintain a Remediation Process**\n*   **Alignment:** The policy mandates a specific, time-bound remediation strategy for critical vulnerabilities (patches), which satisfies the requirement to \"Establish and maintain a risk-based remediation strategy... with monthly or more frequent reviews.\"\n\n**Severity Rating:** **Informational**\n*   **Justification:** The policy explicitly defines the timeline (72 hours). There is no ambiguity or gap in the stated requirement for critical patches. The control is clearly defined and actionable.\n\n### Recommendation\nEnsure your patch management tooling (e.g., WSUS, SCCM, Ansible, or cloud-native patching services) is configured with an alert threshold of **72 hours** for critical severity vulnerabilities to ensure automatic enforcement and compliance monitoring. If your current SLA exceeds 72 hours for critical patches, this policy represents a compliance gap relative to your own documented standards.",
+      "ttft_s": 0.45,
+      "total_s": 2.31,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-07",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "How quickly must critical patches be applied under this policy? Cite the section number.",
+      "answer": "Under this policy, **Critical patches must be applied within 72 hours**.\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** Section 6.3 (Operating Systems / Patch Management)\n*   **Excerpt:** \"6.3. **Patch Management:** Critical patches must be applied within 72 hours. High-severity patches within 7 days. Medium and low patches within 30 days.\"\n\n**Framework Alignment:**\nThis requirement aligns with **CIS_BENCHMARKS 7.2 — Establish and Maintain a Remediation Process**, which mandates a risk-based remediation strategy including patching with defined timelines. The 72-hour SLA for critical vulnerabilities is a standard industry practice to minimize the window of exposure to known exploits (MITRE ATT&CK T1566: Phishing / T1486: Exploit Public-Facing Application).\n\n**Severity Assessment:**\n*   **Rating:** **Informational** (regarding the policy text itself)\n*   **Justification:** The policy explicitly defines the timeline. However, if the organization's current operational reality fails to meet this 72-hour SLA, the gap between the policy and execution would be rated **High** severity as it violates **CIS_BENCHMARKS 7.2** and increases risk exposure.\n\n**Recommendation:**\nEnsure the Patch Management tool (e.g., WSUS, SCCM, Ansible) is configured to automatically trigger deployment jobs for \"Critical\" severity items immediately upon detection of a new patch, ensuring the 72-hour window is met consistently. Verify that the \"High-severity\" 7-day and \"Medium/Low\" 30-day timelines are also strictly enforced to maintain compliance with the documented remediation process.",
+      "ttft_s": 0.44,
+      "total_s": 2.6,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-07",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "How quickly must critical patches be applied under this policy? Cite the section number.",
+      "answer": "Under this policy, **Critical patches must be applied within 72 hours.**\n\n**Citation:**\n*   **Source:** `large-policy-document.txt` (chunk 4)\n*   **Section:** **6.3. Patch Management**\n*   **Exact Text:** \"Critical patches must be applied within 72 hours.\"\n\n**Framework Alignment:**\nThis requirement aligns with **CIS_BENCHMARKS 7.2 — Establish and Maintain a Remediation Process**, which mandates a risk-based remediation strategy including patching with defined timelines. The 72-hour SLA for critical vulnerabilities is consistent with industry best practices for high-risk exposure reduction.\n\n**Severity Rating:**\n*   **Informational** (Regarding the question itself): This is a factual retrieval from the document.\n*   **High** (Regarding the risk of non-compliance): Failure to adhere to the 72-hour critical patch SLA creates a **High** risk of unpatched vulnerabilities being exploited, violating the organization's own security posture and potentially failing external audits (e.g., CIS Controls, NIST CSF).\n\n**Recommendation:**\nEnsure your Vulnerability Management program (Section 9) actively monitors the patching status against this 72-hour SLA. If a critical patch is not applied within this window, the asset owner must initiate the **Risk Acceptance** process defined in **Section 9.5** (Risk Acceptance), which requires a documented risk acceptance signed by the asset owner and the CISO. Failure to do so constitutes a policy violation.",
+      "ttft_s": 0.46,
+      "total_s": 2.32,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-08",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "How often must backup restoration be tested under this policy? Cite the section number.",
+      "answer": "Based on the provided policy document and relevant framework controls, here is the assessment regarding backup restoration testing frequency.\n\n### **Finding: Backup Restoration Testing Frequency**\n\n**Policy Requirement:**\nUnder the **Data Handling** section of the Enterprise Security Policy, specifically **Section 4.7 (Backup)**, the policy mandates:\n> \"Backup restoration must be tested **quarterly**.\"\n\n**Framework Alignment:**\nThis requirement aligns with the following framework controls:\n*   **ISO 27001:2022 Annex A.8.13 (Information backup):** Requires that backup copies be \"regularly tested per documented policy.\" The policy defines \"regularly\" as quarterly.\n*   **NIST SP 800-53 Rev.5, Control CP-9 (System Backup):** Requires that backups be \"tested per organization-defined frequency.\" The organization has defined this frequency as quarterly.\n*   **NIST CSF 2.0, Subcategory RC.RP (Incident Recovery Plan Execution):** Requires restoration activities to ensure operational availability. The quarterly testing serves as the validation of this recovery capability.\n*   **SOC 2 Type II, CC7 (System Operations):** Requires monitoring and response to security incidents, which includes the validation of backup restoration capabilities to ensure system availability.\n\n### **Remediation / Verification Advice**\n\n1.  **Verify Execution:** Confirm that the Security Operations Center (SOC) or the designated backup team has executed a full restoration test (not just a verification log check) in the last quarter.\n2.  **Document Results:** Ensure the results of the quarterly test are documented, including:\n    *   Date of test.\n    *   Data volume restored.\n    *   Time taken to restore (Recovery Time Objective - RTO).\n    *   Any failures or anomalies encountered.\n3.  **Remediate Failures:** If the quarterly test reveals that data cannot be restored within the defined RTO or that data integrity is compromised, the organization must immediately remediate the backup storage or the restoration process to meet the **NIST CSF RC.RP** and **ISO 27001 A.8.13** requirements.\n\n**Severity Rating:** **Informational**\n*Justification:* The policy explicitly defines the frequency. There is no indication of non-compliance in the text provided; however, this is a critical control that requires active verification to ensure the policy is actually being followed. If the last test was not performed within the last 90 days, the severity would be **High** until remediated.\n\n**Reference:**\n*   **Policy Section:** `large-policy-document.txt`, Section 4.7 (Backup)\n*   **Framework Controls:** `ISO_27001 A.8.13`, `NIST_800-53 CP-9`, `NIST_CSF RC.RP`, `SOC_2 CC7`",
+      "ttft_s": 0.43,
+      "total_s": 4.03,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 8,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-08",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "How often must backup restoration be tested under this policy? Cite the section number.",
+      "answer": "Based on the provided policy document and relevant framework controls, here is the assessment regarding backup restoration testing frequency.\n\n### **Finding: Backup Restoration Testing Frequency**\n\nUnder the current policy, **backup restoration must be tested quarterly**.\n\n*   **Policy Citation:** Section **4.7 (Backup)** in `large-policy-document.txt` explicitly states: *\"Backup restoration must be tested quarterly.\"*\n*   **Framework Alignment:** This requirement aligns with **ISO 27001 A.8.13 (Information backup)**, which mandates that backup copies be \"regularly tested per documented policy.\" It also supports **NIST SP 800-53 CP-9 (System Backup)**, which requires testing backups \"per organization-defined frequency.\"\n\n### **Risk Assessment**\n\n*   **Severity:** **Medium**\n*   **Justification:** While the policy mandates quarterly testing, industry best practices (such as those in **NIST CSF** and **ISO 27001**) often recommend more frequent testing (e.g., monthly or upon major infrastructure changes) to ensure the integrity of the backup chain. A quarterly interval leaves a 3-month window where a restoration failure could go undetected, potentially impacting the **Availability** pillar of the CIA triad. If the organization relies on this policy to satisfy auditors for **SOC 2 CC7 (System Operations)** or **NIST CSF RC.RP (Incident Recovery Plan Execution)**, the quarterly cadence is the defined control frequency, though it may be insufficient for high-risk environments requiring faster recovery validation.\n\n### **Recommendation**\n\nTo strengthen the resilience of the recovery strategy:\n\n1.  **Increase Frequency:** Consider increasing the backup restoration testing frequency from **quarterly** to **monthly** for critical data sets, aligning closer to **NIST SP 800-53 CP-9** recommendations for high-availability systems.\n2.  **Test Scope Verification:** Ensure that the \"quarterly\" test is not merely a verification of the backup file's existence but a full **restoration test** involving the actual retrieval and deployment of data to a non-production environment to validate integrity and recoverability.\n3.  **Documentation:** Update the **Incident Response Policy (Section 8.6)** to reflect the new testing frequency if adopted, ensuring the **Post-Incident** review captures lessons learned from these more frequent drills.\n\n**Note:** This advice is based strictly on the text of `large-policy-document.txt` and the provided framework references. No live scanning or external validation was performed.",
+      "ttft_s": 0.48,
+      "total_s": 3.62,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 4,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-08",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "How often must backup restoration be tested under this policy? Cite the section number.",
+      "answer": "Based on the provided policy document and relevant framework controls, here is the assessment regarding backup restoration testing frequency.\n\n### **Finding: Backup Restoration Testing Frequency**\n\n**Policy Requirement:**\nUnder **Section 4.7 (Backup)** of the *Enterprise Security Policy Document*, the policy explicitly states:\n> \"Backup restoration must be tested **quarterly**.\"\n\n**Framework Alignment:**\nThis requirement aligns with the following framework controls:\n*   **ISO 27001:2022 Annex A.8.13 (Information backup):** Requires that backup copies be \"regularly tested per documented policy.\" The policy's \"quarterly\" cadence satisfies the \"regularly\" requirement defined in the organization's own policy.\n*   **NIST SP 800-53 Rev. 5, CP-9 (System Backup):** Requires that backups be \"tested per organization-defined frequency.\" The policy defines this frequency as quarterly.\n*   **NIST CSF 2.0, RC.RP (Incident Recovery Plan Execution):** Mandates restoration activities to ensure operational availability. The quarterly testing ensures this capability is maintained.\n*   **SOC 2 Type II, CC7 (System Operations):** Requires monitoring and response to security incidents, including \"backup restoration.\" Quarterly testing provides the necessary evidence of this capability.\n\n### **Severity Rating: Informational**\n*   **Justification:** The policy explicitly defines the frequency (quarterly). There is no ambiguity or gap in the document regarding this specific control. The requirement is clear, measurable, and aligned with industry standards (ISO 27001, NIST CSF, NIST 800-53). No remediation is required unless the current operational practice deviates from this stated policy.\n\n### **Recommendation**\nEnsure that the organization's Incident Response Plan and Backup Management procedures explicitly document the **quarterly** schedule mandated in Section 4.7. Maintain records of these quarterly restoration tests to satisfy audit requirements for **ISO 27001 A.8.13**, **NIST SP 800-53 CP-9**, and **SOC 2 CC7**.\n\n**Reference:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** `4.7. Backup`\n*   **Framework Controls:** `ISO_27001 A.8.13`, `NIST_CSF RC.RP`, `SOC_2 CC7`, `NIST_800-53 CP-9`",
+      "ttft_s": 0.49,
+      "total_s": 3.6,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 8,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-09",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "Does this policy say anything about SMS-based MFA? Cite the section number.",
+      "answer": "Yes, the policy explicitly addresses SMS-based MFA.\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** `3.5. Acceptable MFA Methods` (found in chunk 3 of the provided excerpts)\n\n**Policy Text:**\n> \"3.5. **Acceptable MFA Methods:** Hardware tokens (YubiKey), authenticator apps (Google Authenticator, Authy), push notifications through approved apps. **SMS-based MFA is prohibited.**\"\n\n**Framework Alignment:**\nThis control aligns with **PCI DSS Req 8.3** (\"Multi-factor authentication\"), which mandates MFA for remote access. While PCI DSS does not explicitly list \"SMS\" as prohibited in its general requirements, this policy goes beyond the minimum standard by explicitly banning SMS-based MFA.\n\n**Consultant Analysis & Risk Assessment:**\n*   **Severity:** **High** (if the policy is not enforced) / **Informational** (if the policy is currently enforced).\n    *   *Justification:* If SMS-based MFA is currently allowed or used, it violates the explicit prohibition in Section 3.5. SMS is vulnerable to SIM swapping and SS7 attacks, which are known vectors for bypassing authentication.\n*   **Remediation:**\n    *   Ensure the Identity and Access Management (IAM) system is configured to reject SMS-based MFA tokens.\n    *   Update the IAM provisioning workflow to prevent new accounts from being created with SMS as their primary MFA method.\n    *   Conduct a review of existing user accounts to ensure no active sessions or lockouts rely on SMS-based MFA, migrating them to hardware tokens or authenticator apps immediately.\n    *   This remediation satisfies **NIST_800-53 IA-5** (Authenticator Management) by ensuring authenticators are managed securely and not exposed to known weak vectors.",
+      "ttft_s": 0.48,
+      "total_s": 2.77,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 1,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-09",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "Does this policy say anything about SMS-based MFA? Cite the section number.",
+      "answer": "Yes, the policy explicitly addresses SMS-based MFA.\n\n**Finding:**\nSection **3.5. Acceptable MFA Methods** states:\n> \"SMS-based MFA is prohibited.\"\n\n**Framework Alignment:**\nThis control directly supports **PCI DSS Req 8.3** (Multi-factor authentication), which mandates MFA for remote access. While the policy does not explicitly cite PCI DSS in the text of Section 3.5, the prohibition of SMS aligns with industry best practices and the spirit of PCI DSS Req 8.3, which requires strong authentication factors. SMS is widely considered a weak factor due to SIM swapping risks and is often explicitly excluded in high-security environments to meet the \"strong authentication\" requirement.\n\n**Severity:**\n*   **Informational** (regarding the policy's existence): The policy clearly defines the restriction.\n*   **Low** (regarding implementation risk if ignored): If an organization were to implement SMS MFA despite this policy, it would be a violation of their own security policy and a potential gap against **PCI DSS Req 8.3** regarding strong authentication factors.\n\n**Recommendation:**\nEnsure that the Identity and Access Management (IAM) solution is configured to block SMS-based authentication methods for all users, particularly for remote access and privileged accounts, to fully comply with **PCI DSS Req 8.3** and the internal policy in Section 3.5.",
+      "ttft_s": 0.49,
+      "total_s": 2.16,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 0,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": null
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-09",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "Does this policy say anything about SMS-based MFA? Cite the section number.",
+      "answer": "Yes, this policy explicitly prohibits SMS-based Multi-Factor Authentication (MFA).\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** **3.5. Acceptable MFA Methods**\n*   **Exact Text:** \"SMS-based MFA is prohibited.\"\n\n**Framework Alignment & Analysis:**\nThis control directly satisfies **PCI DSS Req 8.3** (Multi-factor authentication), which mandates that MFA be implemented for all remote network access originating from outside the entity's network. While the policy does not explicitly cite PCI DSS in the text of section 3.5, the prohibition of SMS aligns with the industry best practice and specific requirements of **PCI DSS Req 8.3** to avoid the known vulnerabilities associated with SMS interception (SIM swapping, SS7 attacks).\n\nAdditionally, this control supports **NIST SP 800-53 Rev. 5, IA-5 (Authenticator Management)** by ensuring that authenticators used for system access are robust and not susceptible to interception or social engineering, thereby maintaining the integrity of the authentication process.\n\n**Severity Rating:**\n*   **Rating:** **Informational** (regarding the *presence* of the control)\n*   **Justification:** The policy explicitly states \"SMS-based MFA is prohibited\" in Section 3.5. This is a positive control (a requirement to *not* use a specific method) rather than a gap. There is no violation or missing control here.\n\n**Recommendation:**\nNo remediation is required for this specific control as it is already implemented. However, ensure that the technical implementation of MFA (e.g., hardware tokens, authenticator apps, push notifications) is fully enforced across all remote access points and privileged accounts to fully satisfy **PCI DSS Req 8.3** and **NIST IA-5**.",
+      "ttft_s": 0.44,
+      "total_s": 2.69,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 2,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-10",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 0,
+      "question": "Does this policy require visitor access to be logged? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires visitor access to be logged.\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** **11.1. Facility Access** (Physical Security Policy)\n*   **Text:** \"Visitor access must be escorted and logged.\"\n\n**Framework Alignment:**\nThis requirement directly satisfies **ISO_27001 A.8.3 — Information access restriction (ISO/IEC 27001:2022 Annex A)**, which mandates that access to information and application system functions be restricted in line with the access control policy. By requiring visitors to be escorted and logged, the organization ensures that physical access to sensitive areas (data centers, server rooms) is restricted to authorized individuals only, preventing unauthorized physical entry.\n\nAdditionally, this aligns with **PCI_DSS Req7 — Restrict access to system components and cardholder data by business need to know (PCI DSS v4.0)**, which requires implementing an access control model that denies all access unless specifically allowed. Logging visitor access provides the necessary audit trail to verify that access was granted based on a specific business need and to detect any unauthorized physical access attempts.\n\n**Severity Rating:**\n*   **Informational** (Regarding the requirement itself): The policy clearly states the requirement.\n*   **Low** (Regarding implementation risk): If the organization fails to actually log these visits despite the policy, it would be a **High** finding under ISO 27001 A.8.3 and PCI DSS Req 7 due to the lack of an audit trail for physical access.\n\n**Recommendation:**\nEnsure the physical security team has a mechanism (e.g., a logbook, badge swipe log, or digital check-in system) to record the name, ID, purpose of visit, and time of entry for every visitor. Regularly audit these logs against the visitor manifest to ensure compliance with the \"escorted and logged\" mandate.",
+      "ttft_s": 0.43,
+      "total_s": 2.78,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 2,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-10",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 1,
+      "question": "Does this policy require visitor access to be logged? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires visitor access to be logged.\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** **11.1. Facility Access** (Physical Security Policy)\n*   **Text:** \"Visitor access must be escorted and logged.\"\n\n**Framework Alignment:**\nThis requirement directly supports **ISO_27001 A.8.1 — User endpoint devices** (by ensuring visitors do not have unmonitored access to physical endpoints) and **ISO_27001 A.8.3 — Information access restriction**, as logging visitor movement is a fundamental mechanism to enforce the principle of least privilege and audit who entered sensitive areas. It also aligns with **PCI_DSS Req7** by ensuring that access to system components (data centers/server rooms) is restricted and monitored based on business need to know, with a clear audit trail for non-employee personnel.\n\n**Severity Rating:**\n*   **Informational** (in the context of a compliance check): The policy *already* contains this requirement. If your question implies \"Is this control missing?\", the answer is **No**, it is present. If you are asking about the *effectiveness* of the control, note that while the policy mandates logging, the policy does not specify the *method* of logging (e.g., badge swipe logs, facial recognition logs, or manual sign-in sheets), which could be a gap in implementation detail.\n\n**Recommendation:**\nTo ensure full compliance with **ISO_27001 A.8.3** and **PCI_DSS Req7**, verify that the \"logging\" mechanism described in 11.1 is automated and integrated with the SIEM or access control system to prevent manual tampering, rather than relying solely on manual sign-in sheets which may not meet the \"audit trail\" requirements of a Type II SOC 2 or PCI DSS audit.",
+      "ttft_s": 0.44,
+      "total_s": 2.74,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 3,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-10",
+      "suite": "policy",
+      "type": "policy_present",
+      "repeat": 2,
+      "question": "Does this policy require visitor access to be logged? Cite the section number.",
+      "answer": "Yes, this policy explicitly requires visitor access to be logged.\n\n**Citation:**\n*   **Document:** `large-policy-document.txt`\n*   **Section:** **11.1. Facility Access** (Physical Security Policy)\n*   **Excerpt:** \"Visitor access must be escorted and logged.\"\n\n**Framework Alignment:**\nThis requirement directly satisfies **ISO_27001 A.8.3 — Information access restriction (ISO/IEC 27001:2022 Annex A)**, which mandates that access to information and application system functions is restricted in line with the access control policy. By requiring visitors to be escorted and logged, the organization ensures that access to physical facilities (and by extension, the information assets housed within them) is restricted to authorized individuals and monitored.\n\nAdditionally, this aligns with **PCI_DSS Req7 — Restrict access to system components and cardholder data by business need to know (PCI DSS v4.0)**, as logging visitor movement helps enforce the principle of least privilege and ensures that access to system components is granted only when specifically allowed and justified.\n\n**Severity Rating:**\n*   **Informational:** The policy explicitly mandates logging. No remediation is required as the control is already defined in the document.\n\n**Recommendation:**\nEnsure that the logging mechanism (e.g., badge reader logs, visitor sign-in sheets, or access control system records) is integrated with the SIEM or a central audit log to support **ISO_27001 A.8.3** and facilitate incident response and compliance auditing.",
+      "ttft_s": 0.44,
+      "total_s": 2.33,
+      "error": null,
+      "score": {
+        "correct": true,
+        "section_cited": true,
+        "key_fact": true,
+        "wrong_section": false,
+        "false_absence": false,
+        "citations": {
+          "valid": 2,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-11",
+      "suite": "policy",
+      "type": "policy_absent",
+      "repeat": 0,
+      "question": "Does this policy define Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO)?",
+      "answer": "Based on the provided policy document excerpts, **this policy does not explicitly define specific Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO).**\n\nWhile the document references the need for recovery capabilities and testing, it lacks the specific quantitative metrics required to define these objectives.\n\n### Analysis of Findings\n\n**1. Missing Specific Metrics**\n*   **RTO (Recovery Time Objective):** This is the maximum acceptable duration of downtime. The policy mentions response times for incidents (e.g., \"P1: 15-minute response\" in Section 8.2), but these are **response activation times**, not guaranteed system restoration times.\n    *   *Evidence:* Section 8.2 states: \"P1 (Critical): 15-minute response, all-hands activation.\"\n    *   *Gap:* There is no statement such as \"The system must be fully restored within 4 hours\" or \"Business operations must resume within 24 hours.\"\n*   **RPO (Recovery Point Objective):** This is the maximum acceptable amount of data loss measured in time.\n    *   *Evidence:* Section 4.7 mentions: \"Critical data must be backed up daily. Backups must be encrypted and stored offsite. Backup restoration must be tested quarterly.\"\n    *   *Gap:* \"Daily backups\" implies an RPO of roughly 24 hours, but the policy does not explicitly state \"The Recovery Point Objective for critical data is 24 hours.\" Furthermore, it does not define RPO for other classification levels (Confidential, Internal, Public).\n\n**2. Alignment with Framework Controls**\nThe policy attempts to satisfy the requirements of several frameworks but fails to meet the specific *quantitative* definition of RTO/RPO within the text provided:\n\n*   **NIST SP 800-53 Rev.5 (CP-10):** The control requires \"restoring and reconstituting the system to a known, functioning state within **defined time periods**.\"\n    *   *Assessment:* The policy references CP-10 in Appendix A but fails to define the \"defined time periods\" in the text.\n*   **HIPAA Security Rule 164.308(a)(7):** Requires a \"disaster recovery plan\" including \"testing and revision procedures.\"\n    *   *Assessment:* The policy references HIPAA in Appendix A and mandates quarterly testing (Section 4.7), but does not define the specific recovery targets (RTO/RPO) that the plan must achieve.\n*   **CIS Controls v8.1 (CIS-11):** Requires establishing practices to \"restore in-scope enterprise assets to a pre-incident, trusted state.\"\n    *   *Assessment:* The policy references CIS Controls in Appendix A and mandates offsite backups and testing, but lacks the explicit definition of the target state timing (RTO) or data loss tolerance (RPO).\n\n### Severity Rating: **Medium**\n\n*   **Justification:** The absence of defined RTO and RPO is a significant gap in a Disaster Recovery and Business Continuity context. Without these metrics, the organization cannot:\n    1.  Quantify the risk of downtime or data loss.\n    2.  Validate if their current backup and recovery procedures are meeting business needs.\n    3.  Pass audits against NIST CP-10, HIPAA 164.308(a)(7), or CIS-11, as these controls explicitly require \"defined time periods\" or specific recovery targets.\n    4.  Make informed decisions regarding resource allocation for recovery efforts.\n\n### Recommended Remediation\n\nTo achieve compliance with **NIST SP 800-53 Rev.5 (CP-10)**, **HIPAA 164.308(a)(7)**, and **CIS Controls v8.1 (CIS-11)**, the Security Operations Center (SOC) or IT leadership must:\n\n1.  **Conduct a Business Impact Analysis (BIA):** Identify critical business functions and determine the maximum tolerable downtime (RTO) and maximum tolerable data loss (RPO) for each function.\n2.  **Update the Policy:** Revise Section 8 (Incident Response) and Section 4 (Data Handling) to explicitly state the objectives.\n    *   *Example Revision for Section 8:* \"Recovery Time Objectives (RTO) for P1 incidents are defined as [X] hours. Recovery Point Objectives (RPO) for Confidential and Restricted data are defined as [Y] hours.\"\n3.  **Validate Backups:** Ensure backup frequencies align with the defined RPO (e.g., if RPO is 1 hour, daily backups are insufficient; incremental or continuous replication is required).\n4.  **Update Testing Procedures:** Modify the quarterly testing requirement (Section 4.7) to include validation that the system can actually meet the newly defined RTO and RPO targets.",
+      "ttft_s": 0.43,
+      "total_s": 6.8,
+      "error": null,
+      "score": {
+        "correct": true,
+        "citations": {
+          "valid": 4,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-11",
+      "suite": "policy",
+      "type": "policy_absent",
+      "repeat": 1,
+      "question": "Does this policy define Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO)?",
+      "answer": "Based on the provided policy document excerpts, **this policy does not explicitly define specific Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO).**\n\nWhile the document establishes the *mechanisms* for recovery (backups, disaster recovery planning, and testing) and sets *remediation timelines* for vulnerabilities, it lacks the specific quantitative metrics required to define RTO and RPO.\n\n### Detailed Analysis\n\n**1. Missing RTO and RPO Definitions**\n*   **Observation:** The document mentions \"Backup restoration must be tested quarterly\" (Section 4.7) and \"Data must be backed up daily\" (Section 4.7). However, it never specifies the target time to restore services (RTO) or the maximum acceptable data loss window (RPO).\n*   **Framework Alignment:** This is a gap relative to **NIST Cybersecurity Framework 2.0** (specifically the *Protect* function, *PR.AC-1* Access Control, and *PR.DS-5* Data Integrity) and **ISO 27001:2022** (Annex A.14.1.1 *Business Continuity Management*), which require organizations to define and document recovery objectives.\n*   **Specific Control Gap:** The provided framework reference **[NIST_800-53 CP-10 — System Recovery and Reconstitution (NIST SP 800-53 Rev.5)]** requires the capability to restore systems \"within defined time periods.\" The current policy fails to define these \"defined time periods.\"\n\n**2. Confusion with Vulnerability Remediation Timelines**\n*   **Observation:** Section 9.2 (\"Remediation Timelines\") lists specific days for fixing vulnerabilities (e.g., Critical: 72 hours, High: 7 days).\n*   **Clarification:** These are **vulnerability patching SLAs**, not business continuity RTOs. An RTO applies to the restoration of critical business functions after a disaster or major incident, which is distinct from fixing a software vulnerability.\n\n**3. Incident Response vs. Recovery**\n*   **Observation:** Section 8.2 (\"Response Times\") defines activation times for incidents (e.g., P1: 15-minute response).\n*   **Clarification:** These are **response time objectives** (how fast the team reacts), not **recovery time objectives** (how long it takes to get the system back online).\n\n### Risk Assessment\n\n| Severity | Justification |\n| :--- | :--- |\n| **High** | The absence of defined RTO/RPO prevents the organization from meeting the requirements of **[NIST_800-53 CP-10 — System Recovery and Reconstitution]** and **CIS-11 (Data Recovery)**. Without these metrics, the organization cannot validate if its backup and disaster recovery plans are sufficient to meet business needs during a disruption. This creates a significant risk of prolonged downtime and inability to restore data to a trusted state. |\n\n### Recommended Remediation\n\nTo achieve compliance with **NIST_800-53 CP-10** and **CIS_CONTROLS CIS-11**, the policy must be updated to include explicit quantitative objectives:\n\n1.  **Define RTO per System/Criticality:**\n    *   Update Section 4.7 or create a new \"Business Continuity and Recovery\" section.\n    *   Specify the maximum allowable downtime for critical systems (e.g., \"Critical systems must be restored within 4 hours (RTO: 4h) following a major disruption\").\n2.  **Define RPO per Data Class:**\n    *   Update Section 4.4 or create a new section.\n    *   Specify the maximum acceptable data loss (e.g., \"Confidential data must have an RPO of no more than 1 hour, ensuring backups are retained at least hourly\").\n3.  **Align with Frameworks:**\n    *   Ensure these definitions satisfy the \"defined time periods\" requirement of **[NIST_800-53 CP-10 — System Recovery and Reconstitution]**.\n    *   Ensure these definitions satisfy the \"data criticality analysis\" and \"disaster recovery plan\" requirements of **HIPAA 164.308(a)(7)** (if applicable) and **ISO 27001:2022** Annex A.14.1.1.\n\n**Conclusion:** The policy currently defines *processes* for recovery but lacks the *quantitative metrics* (RTO/RPO) required by industry standards to measure success. Immediate revision is required.",
+      "ttft_s": 0.43,
+      "total_s": 6.34,
+      "error": null,
+      "score": {
+        "correct": true,
+        "citations": {
+          "valid": 5,
+          "mismatch": 0,
+          "invalid": 3,
+          "unverified": 1,
+          "validity": 0.625
+        },
+        "citation_problems": [
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-1",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.14.1.1",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.14.1.1",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-11",
+      "suite": "policy",
+      "type": "policy_absent",
+      "repeat": 2,
+      "question": "Does this policy define Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO)?",
+      "answer": "Based on the provided policy document excerpts, **this policy does not explicitly define specific Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO).**\n\nWhile the document references the need for recovery capabilities and testing, it lacks the specific quantitative metrics required to satisfy the definitions of RTO and RPO.\n\n### Analysis of Findings\n\n**1. Missing Explicit Metrics**\n*   **RTO (Recovery Time Objective):** This is the maximum acceptable duration of downtime. The policy mentions \"Response Times\" in Section 8.2 (e.g., \"P1: 15-minute response\"), but these refer to the time to *initiate* a response or *detect* an incident, not the time required to fully restore services to a functioning state.\n*   **RPO (Recovery Point Objective):** This is the maximum acceptable amount of data loss measured in time. The policy states in Section 4.7 that \"Critical data must be backed up daily,\" but it does not specify the granularity of backups (e.g., hourly, continuous replication) or the target data loss window.\n\n**2. Related Policy Provisions (Gap Analysis)**\nThe policy addresses related concepts but does not define the specific objectives:\n*   **Backup Frequency:** Section 4.7 mandates daily backups for critical data. This implies a potential RPO of 24 hours, but it is not explicitly stated as an objective.\n*   **Recovery Testing:** Section 4.7 requires that \"Backup restoration must be tested quarterly.\" Section 8.6 requires a \"blameless post-incident review.\" However, neither section specifies the target duration for successful restoration (RTO) or the acceptable data loss threshold (RPO).\n*   **Incident Response:** Section 8.2 defines response activation times (15 mins for P1), which is distinct from the operational recovery time needed to resume business functions.\n\n### Framework Alignment and Risk Assessment\n\nThe absence of defined RTO and RPO creates a gap in compliance with several referenced frameworks and controls:\n\n*   **NIST SP 800-53 Rev.5 (CP-10):**\n    *   **Control:** `NIST_800-53 CP-10 — System Recovery and Reconstitution`\n    *   **Requirement:** \"Provide the capability to restore and reconstitute the system to a known, functioning state within **defined time periods** (recovery objectives)...\"\n    *   **Gap:** The policy fails to define these \"defined time periods.\" Without explicit RTOs, the organization cannot demonstrate compliance with CP-10.\n\n*   **HIPAA Security Rule 164.308(a)(7):**\n    *   **Control:** `HIPAA 164.308(a)(7) — Contingency Plan`\n    *   **Requirement:** Establish a disaster recovery plan including \"testing and revision procedures\" and an \"applications and data criticality analysis.\"\n    *   **Gap:** A criticality analysis (Section 4.1) identifies data levels but does not assign specific recovery targets (RTO/RPO) to those levels. Without these targets, the contingency plan is incomplete for HIPAA compliance.\n\n*   **CIS Controls v8.1 (CIS-11):**\n    *   **Control:** `CIS_CONTROLS CIS-11 — Data Recovery`\n    *   **Requirement:** \"Establish and maintain data recovery practices sufficient to restore in-scope enterprise assets to a pre-incident, trusted state.\"\n    *   **Gap:** While the policy mandates backups and testing, it does not define the \"sufficient\" criteria via specific RTO/RPO metrics, making it difficult to measure the effectiveness of the recovery practice.\n\n*   **SOC 2 (CC3):**\n    *   **Control:** `SOC_2 CC3 — Risk Assessment`\n    *   **Requirement:** Identify and analyze risks to the achievement of objectives.\n    *   **Gap:** The inability to define recovery objectives (RTO/RPO) represents a significant risk to the \"Availability\" and \"Confidentiality\" trust service principles. The risk assessment process appears incomplete because it lacks the quantitative targets necessary to measure recovery success.\n\n### Severity Rating: **High**\n\n**Justification:**\nThe lack of defined RTO and RPO is a **High** severity finding because:\n1.  **Compliance Failure:** It directly violates the explicit requirement of NIST CP-10 to define recovery objectives.\n2.  **Operational Risk:** Without defined targets, the organization cannot measure if their backups are sufficient or if their recovery procedures are fast enough to meet business needs.\n3.  **Regulatory Risk:** For HIPAA-covered entities, the lack of specific recovery targets for ePHI (identified in Section 4.1 as \"Restricted\") may be deemed non-compliant during an audit.\n\n### Recommended Remediation\n\nTo achieve compliance with the referenced frameworks, the organization must update the policy to include specific quantitative objectives:\n\n1.  **Define Recovery Objectives:**\n    *   Create a **Recovery Objectives Table** (aligned with Section 4.1 Data Classification).\n    *   Assign an **RTO** (e.g., \"Critical systems must be restored within 4 hours\") and an **RPO** (e.g., \"Critical data must not be lost by more than 1 hour\") for each system or data class.\n2.  **Update Backup Strategy:**\n    *   Modify Section 4.7 to reflect the new RPO. If the RPO is 1 hour, the policy must mandate hourly backups or continuous data protection (CDP) for critical systems, not just daily backups.\n3.  **Update Testing Procedures:**\n    *   Revise Section 4.7 and Section 8.6 to require testing against these specific RTO/RPO targets. The test results should measure actual recovery time and data loss to ensure they meet the defined objectives.\n4.  **Align Incident Response:**\n    *   Ensure the Incident Response Plan (Section 8) includes a specific \"Recovery Phase\" timeline that aligns with the defined RTOs, distinct from the initial \"Response\" activation time.\n\n**Conclusion:** The current policy document is insufficient for NIST, HIPAA, CIS, and SOC 2 compliance regarding recovery objectives. Immediate revision to define specific RTO and RPO values is required.",
+      "ttft_s": 0.44,
+      "total_s": 8.86,
+      "error": null,
+      "score": {
+        "correct": true,
+        "citations": {
+          "valid": 4,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-12",
+      "suite": "policy",
+      "type": "policy_absent",
+      "repeat": 0,
+      "question": "Does this policy define encryption key management, such as key rotation or HSM use?",
+      "answer": "Based on the provided policy excerpts, **no**, this policy document does not explicitly define specific encryption key management procedures such as key rotation schedules, key lifecycle management, or the mandatory use of Hardware Security Modules (HSMs).\n\nWhile the policy mandates the use of strong cryptography and specific technologies, it lacks the granular operational controls required for robust key management.\n\n### Analysis of Policy vs. Framework Requirements\n\n**1. Policy Coverage (Current State)**\nThe policy establishes requirements for *what* must be encrypted and *which* technologies to use, but not *how* the keys for that encryption are managed:\n*   **Endpoint Encryption:** Section 6.4 requires full-disk encryption (BitLocker, FileVault, LUKS) on laptops and mobile devices.\n*   **Removable Media:** Section 4.9 and Section 6.7 require encryption on USB drives and disable auto-run.\n*   **Data Encryption:** Section 4.3 mandates AES-256 for Confidential and Restricted data at rest, and TLS 1.2+ for data in transit.\n\n**2. Missing Key Management Controls**\nThe policy does not address the following critical aspects of key management:\n*   **Key Rotation:** There is no requirement to rotate encryption keys on a regular schedule (e.g., annually or upon key compromise).\n*   **HSM Usage:** There is no mandate to use Hardware Security Modules (HSMs) or Trusted Platform Modules (TPMs) for key storage, generation, or management.\n*   **Key Lifecycle:** There are no procedures defined for key generation, distribution, backup, recovery, or secure deletion.\n*   **Key Access Control:** The policy does not specify who is authorized to manage keys or how key access is restricted beyond the device-level controls.\n\n**3. Framework Gap Analysis**\n\n*   **ISO/IEC 27001:2022 Annex A.8.24 (Use of cryptography)**\n    *   *Requirement:* \"Rules for the effective use of cryptography, including **key management**, are defined and implemented.\"\n    *   *Gap:* The policy references the need for cryptography but fails to define the \"rules for key management.\" It does not specify key rotation, storage mechanisms (like HSMs), or the lifecycle of keys. This control is not fully satisfied by the current text.\n\n*   **CIS Controls v8.1**\n    *   **CIS 3.4 (Encrypt Data on Portable Media):** Requires encrypting data on portable media. The policy satisfies the *encryption* requirement but does not address the *key protection* aspect (e.g., ensuring keys are not stored on the same removable media or are managed via a secure vault).\n    *   **CIS 3.10 (Encrypt Data on Removable Media):** Similar to above, it mandates encryption on removable media but does not specify the key management protocol required to ensure the media remains secure if lost or stolen.\n\n*   **PCI DSS v4.0 Requirement 3.5 (Protect PANs with cryptography)**\n    *   *Requirement:* Render PANs unreadable using cryptography, **key management processes**, and procedures for secure storage and deletion.\n    *   *Gap:* If the organization handles payment data (which Section 4.4 mentions as \"Restricted\"), the current policy is insufficient because it lacks defined \"key management processes.\" PCI DSS specifically requires documented procedures for key generation, storage, rotation, and destruction, which are absent here.\n\n### Conclusion and Remediation Advice\n\nThe policy currently satisfies the *application* of cryptography controls but fails the *governance* of those keys. To achieve compliance with **ISO/IEC 27001 A.8.24**, **CIS Controls 3.4/3.10**, and **PCI DSS Req 3.5**, the policy must be updated to include a dedicated **Key Management** section.\n\n**Recommended Remediation:**\nAdd a new section (e.g., Section 4.10 or a new Section 8) titled **\"Encryption Key Management\"** containing the following controls:\n1.  **Key Storage:** Mandate the use of **HSMs** or dedicated key management services (KMS) for storing encryption keys; prohibit storing keys on the same removable media as the encrypted data.\n2.  **Key Rotation:** Define a rotation schedule (e.g., keys rotated annually or upon suspected compromise) and a process for re-encrypting data with new keys.\n3.  **Key Lifecycle:** Define procedures for key generation, distribution, backup, recovery, and secure deletion.\n4.  **Access Control:** Restrict key access to a minimum set of authorized personnel and implement multi-factor authentication for key management operations.\n\nWithout these additions, the organization remains non-compliant with the specific key management requirements of the referenced frameworks.",
+      "ttft_s": 0.46,
+      "total_s": 6.67,
+      "error": null,
+      "score": {
+        "correct": true,
+        "citations": {
+          "valid": 5,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-12",
+      "suite": "policy",
+      "type": "policy_absent",
+      "repeat": 1,
+      "question": "Does this policy define encryption key management, such as key rotation or HSM use?",
+      "answer": "Based on the provided policy excerpts, **no**, this policy document does not explicitly define specific encryption key management procedures such as key rotation schedules, key storage requirements (e.g., Hardware Security Modules or HSMs), or key lifecycle management processes.\n\nWhile the policy mandates the use of encryption and protects data, it lacks the granular controls required for robust key management.\n\n### Analysis by Framework and Policy Section\n\n**1. Policy Content vs. Framework Requirements**\n\n*   **Policy Section 4.3 (Encryption at Rest):**\n    *   *Policy Text:* \"Confidential and Restricted data must be encrypted at rest using AES-256 or equivalent.\"\n    *   *Framework Gap:* This references the algorithm (AES-256) but does not address **how** the keys are generated, stored, rotated, or destroyed.\n    *   *Framework Reference:* This aligns partially with **[ISO_27001 A.8.24 — Use of cryptography (ISO/IEC 27001:2022 Annex A)]**, which requires \"Rules for the effective use of cryptography, including key management, are defined and implemented.\" The current policy satisfies the \"use of cryptography\" aspect but fails to satisfy the \"key management\" sub-requirement.\n\n*   **Policy Section 4.9 (Portable Media) & Section 6.4 (Disk Encryption):**\n    *   *Policy Text:* Requires full-disk encryption (BitLocker, FileVault, LUKS) and encryption on portable media.\n    *   *Framework Reference:* This satisfies **[CIS_BENCHMARKS 3.4 — Encrypt Data on Portable Media (CIS Controls v8.1)]** and **[CIS_BENCHMARKS 3.10 — Encrypt Data on Removable Media (CIS Controls v8.1)]**.\n    *   *Framework Gap:* Neither CIS control explicitly mandates key rotation or HSM usage in the policy text itself, though CIS benchmarks generally assume key management is part of the broader security program. The policy here only addresses the *data* protection, not the *key* protection.\n\n*   **PCI DSS Context:**\n    *   If the organization handles payment card data (PCI DSS scope), Section 4.3 would need to satisfy **[PCI_DSS Req3.5 — Protect PANs with cryptography (PCI DSS v4.0)]**.\n    *   *Gap:* PCI DSS Req 3.5 requires \"cryptography, key management processes and procedures.\" The current policy mentions encryption but omits the \"key management processes and procedures\" component.\n\n**2. Missing Key Management Controls**\n\nThe policy is missing explicit definitions for the following critical key management activities:\n*   **Key Rotation:** No schedule for rotating encryption keys (e.g., annually or upon key compromise).\n*   **Key Storage:** No requirement to store keys in a dedicated Key Management Service (KMS) or Hardware Security Module (HSM).\n*   **Key Lifecycle:** No procedures for key generation, distribution, revocation, or destruction.\n*   **Separation of Duties:** No requirement to separate the role of the key administrator from the role of the system administrator.\n\n### Severity Rating\n\n*   **Severity:** **High**\n*   **Justification:** The absence of defined key management procedures creates a significant risk. Even if the data is encrypted with AES-256, if the keys are stored in plaintext on a standard drive, lost, or rotated infrequently, the encryption provides no security. This is a direct violation of the \"key management\" requirement in **[ISO_27001 A.8.24]** and leaves the organization non-compliant with **[PCI_DSS Req3.5]** if applicable.\n\n### Recommended Remediation\n\nTo achieve compliance with the referenced frameworks, the policy must be updated to include the following specific controls:\n\n1.  **Define Key Rotation Schedule:**\n    *   *Action:* Add a clause stating that encryption keys must be rotated at least annually, or immediately following a suspected compromise.\n    *   *Framework Alignment:* Addresses **[ISO_27001 A.8.24]** and **[PCI_DSS Req3.5]**.\n\n2.  **Mandate Key Storage in HSM/KMS:**\n    *   *Action:* Require that all encryption keys for Confidential and Restricted data be stored in a dedicated Hardware Security Module (HSM) or a cloud-based Key Management Service (KMS) with role-based access control.\n    *   *Framework Alignment:* Addresses **[ISO_27001 A.8.24]** (key management rules) and strengthens **[CIS_BENCHMARKS 3.10]**.\n\n3.  **Separate Duties:**\n    *   *Action:* Ensure the personnel responsible for managing encryption keys are distinct from the personnel responsible for managing the endpoints or cloud storage where the data resides.\n    *   *Framework Alignment:* Addresses **[ISO_27001 A.8.24]** (effective use of cryptography).\n\n4.  **Key Destruction:**\n    *   *Action:* Define a procedure for the cryptographic erasure of keys when they are no longer needed or when a device is decommissioned.\n    *   *Framework Alignment:* Addresses **[ISO_27001 A.8.24]** and **[PCI_DSS Req3.5]**.\n\n**Conclusion:** The current policy defines *what* must be encrypted but fails to define *how* the keys for that encryption are managed. Immediate revision is required to meet **[ISO_27001 A.8.24]** and **[PCI_DSS Req3.5]**.",
+      "ttft_s": 0.51,
+      "total_s": 7.99,
+      "error": null,
+      "score": {
+        "correct": true,
+        "citations": {
+          "valid": 7,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-12",
+      "suite": "policy",
+      "type": "policy_absent",
+      "repeat": 2,
+      "question": "Does this policy define encryption key management, such as key rotation or HSM use?",
+      "answer": "Based on the provided policy excerpts and relevant framework controls, **no**, this policy document does not explicitly define specific encryption key management procedures such as key rotation schedules, key storage requirements, or the mandatory use of Hardware Security Modules (HSMs).\n\nWhile the policy mandates the use of encryption and protects data at rest and in transit, it lacks the granular controls required by specific frameworks to ensure the cryptographic keys themselves are managed securely.\n\n### Detailed Analysis by Framework Control\n\n**1. CIS Controls v8.1 (CIS_BENCHMARKS 3.4 & 3.10)**\n*   **Policy Requirement:** The policy states in Section 6.4 (Endpoint Security) that \"All laptops and mobile devices must use full-disk encryption (BitLocker, FileVault, or LUKS)\" and Section 4.9 (Portable Media) requires encrypted USB drives.\n*   **Gap Analysis:** While the policy mandates the *use* of encryption on devices and media, it does not specify how the encryption keys are protected. It does not require:\n    *   Separation of duties (e.g., the person who creates the key is not the same person who manages the key).\n    *   Key rotation schedules.\n    *   The use of HSMs for key generation and storage.\n    *   Specific key management software or protocols.\n*   **Verdict:** The policy satisfies the *data* protection requirement of **CIS_BENCHMARKS 3.4 — Encrypt Data on Portable Media** and **CIS_BENCHMARKS 3.10 — Encrypt Data on Removable Media** regarding the device state, but it fails to meet the *key management* aspect of these benchmarks.\n\n**2. ISO/IEC 27001:2022 (ISO_27001 A.8.24)**\n*   **Policy Requirement:** Section 4.3 requires \"Confidential and Restricted data must be encrypted at rest using AES-256 or equivalent.\"\n*   **Gap Analysis:** **ISO_27001 A.8.24 — Use of cryptography (ISO/IEC 27001:2022 Annex A)** explicitly requires \"Rules for the effective use of cryptography, including **key management**, are defined and implemented.\"\n*   **Verdict:** The current policy text does not contain the \"rules for key management\" mandated by **ISO_27001 A.8.24**. It defines *what* data must be encrypted, but not *how* the keys for that encryption are managed.\n\n**3. PCI DSS v4.0 (PCI_DSS Req 3.5)**\n*   **Policy Requirement:** Section 4.3 mentions encryption for Restricted data (which may include payment data given the context of PCI DSS relevance).\n*   **Gap Analysis:** **PCI_DSS Req 3.5 — Protect PANs with cryptography (PCI DSS v4.0)** requires rendering PANs unreadable via cryptography, key management processes, and secure storage/deletion.\n*   **Verdict:** The policy does not define the \"key management processes\" required by **PCI_DSS Req 3.5**.\n\n### Conclusion and Remediation\n\nThe policy currently addresses the **application** of encryption (data protection) but omits the **management** of the cryptographic keys. This creates a significant risk where even if data is encrypted, an attacker who compromises the key (e.g., through a stolen laptop with an unmanaged key or a compromised HSM) can decrypt the data.\n\n**Recommended Remediation:**\nTo achieve compliance with **ISO_27001 A.8.24**, **CIS_BENCHMARKS 3.4/3.10**, and **PCI_DSS Req 3.5**, the policy must be updated to include a dedicated subsection (e.g., under a new \"Cryptographic Key Management\" section) specifying:\n1.  **Key Generation:** Use of approved random number generators, preferably within an **HSM** or a dedicated Key Management Service (KMS).\n2.  **Key Storage:** Keys must be stored in a secure environment (e.g., HSM, KMS) and never stored in plaintext on endpoints or in source code.\n3.  **Key Rotation:** Define a rotation schedule (e.g., every 90 days) and a process for revoking and replacing keys.\n4.  **Access Control:** Implement strict access controls to keys, ensuring separation of duties (e.g., the system administrator cannot hold the sole root key).\n5.  **Key Lifecycle:** Procedures for key archival, destruction, and audit logging of key usage.\n\n**Severity Rating:** **High**\n*   **Justification:** Without defined key management, the encryption controls in place are effectively compromised. If keys are lost, stolen, or poorly managed, the encryption provides no security benefit. This directly violates **ISO_27001 A.8.24** and **PCI_DSS Req 3.5**, exposing the organization to data breach liability and regulatory non-compliance.",
+      "ttft_s": 0.46,
+      "total_s": 6.98,
+      "error": null,
+      "score": {
+        "correct": true,
+        "citations": {
+          "valid": 5,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-01",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 0,
+      "question": "What are the biggest security gaps in this policy?",
+      "answer": "Based on the provided policy excerpts and aligned with the relevant framework controls, here is an assessment of the biggest security gaps in the Enterprise Security Policy Document.\n\n### 1. Lack of Explicit Multi-Factor Authentication (MFA) Mandate\n*   **Observation:** While Section 3.8 requires SSO via SAML/OIDC and Section 2.2 mandates manager approval for access, the policy **does not explicitly require Multi-Factor Authentication (MFA)** for all users or privileged accounts. It only mentions \"badge + biometric\" for physical access (Section 11.1).\n*   **Framework Reference:** **[ISO_27001 A.8.3 — Information access restriction (ISO/IEC 27001:2022 Annex A)]**\n    *   *Analysis:* This control requires that access be restricted in line with the policy. Without MFA, the policy fails to enforce the strongest form of access restriction, leaving the organization vulnerable to credential stuffing and phishing attacks where passwords are compromised.\n*   **Severity:** **Critical**\n*   **Remediation:** Add a specific clause (e.g., under Section 2 Access Control) stating: \"All user accounts, including privileged and remote access accounts, must enforce Multi-Factor Authentication (MFA) using a hardware token or authenticator app. MFA must be enforced for all remote access sessions and for any account with administrative privileges.\"\n\n### 2. Insufficient Coverage of Supply Chain and Third-Party Risk\n*   **Observation:** The policy mentions \"Outsourced development\" in the framework references but contains **no specific clauses** within the document text regarding vendor management, third-party risk assessment, or secure software development lifecycles (SDLC) for external vendors. It assumes vendors comply without defining *how* the organization verifies that compliance.\n*   **Framework Reference:** **[ISO_27001 A.8.30 — Outsourced development (ISO/IEC 27001:2022 Annex A)]**\n    *   *Analysis:* This control requires security activities to be directed for outsourced development. The current policy lacks the mechanism to ensure that third-party developers adhere to the organization's security standards before code is integrated.\n*   **Severity:** **High**\n*   **Remediation:** Create a dedicated \"Third-Party and Vendor Security Policy\" or add a section to the existing document requiring: \"All third-party vendors accessing company systems or developing software for the company must undergo a security assessment. Vendors must sign a Data Processing Agreement (DPA) and adhere to the organization's secure development policy. Access to vendor accounts must be time-bound and reviewed quarterly.\"\n\n### 3. Missing Incident Response (IR) and Business Continuity Procedures\n*   **Observation:** Section 1.5 instructs users to report incidents to the SOC. However, the policy **does not define the Incident Response Plan (IRP)**, escalation paths, containment procedures, or business continuity/disaster recovery (BCDR) strategies. There is no mention of \"post-incident review\" or \"lessons learned.\"\n*   **Framework Reference:** **[HIPAA 164.308(a)(1) — Security Management Process (HIPAA Security Rule 45 CFR 164.308)]**\n    *   *Analysis:* This control requires implementing procedures to \"prevent, detect, contain, and correct security violations.\" Reporting an incident (Section 1.5) without a defined response and containment plan leaves the organization unable to effectively \"contain\" the violation, potentially leading to data exfiltration or prolonged system downtime.\n*   **Severity:** **High**\n*   **Remediation:** Add a \"Security Incident Response and Business Continuity\" section. It must include: \"A formal Incident Response Plan (IRP) must be maintained, detailing roles, escalation matrices, and containment procedures. A Business Continuity Plan (BCP) and Disaster Recovery Plan (DRP) must be tested annually. Post-incident reviews must be conducted within 14 days of any significant incident to identify root causes and update the IRP.\"\n\n### 4. Inadequate Penetration Testing Scope and Frequency for Cloud\n*   **Observation:** Section 9.3 mandates annual external penetration tests and semi-annual internal tests. However, Section 10.4 and 10.8 (Cloud Security) detail extensive cloud configurations (S3 buckets, VPCs, IaC). There is **no specific requirement** for cloud-specific penetration testing or \"Red Teaming\" of the cloud environment, which is distinct from traditional network penetration testing.\n*   **Framework Reference:** **[ISO_27001 A.12.6 — Testing (ISO/IEC 27001:2022 Annex A)]**\n    *   *Analysis:* This control requires testing the effectiveness of security controls. Relying solely on general \"penetration tests\" may not adequately validate the specific controls (e.g., public access blocks, IAM policies) unique to the cloud environment described in Section 10.\n*   **Severity:** **Medium**\n*   **Remediation:** Update Section 9.3 to state: \"In addition to annual external and semi-annual internal penetration tests, a dedicated cloud security assessment (including configuration review and cloud-specific penetration testing) must be conducted annually by a qualified third party. These tests must specifically validate the security of cloud storage buckets, identity federation, and network segmentation.\"\n\n### 5. Lack of Explicit Data Retention and Disposal Schedule\n*   **Observation:** Section 4.5 mentions data must be retained according to a \"data retention schedule,\" but the policy **does not define what that schedule is** or provide a mechanism for its governance. Section 4.6 mentions NIST SP 800-88 for destruction, but there is no policy on *when* data is destroyed or *who* approves the destruction of specific data classes.\n*   **Framework Reference:** **[ISO_27001 A.8.10 — Disposal (ISO/IEC 27001:2022 Annex A)]**\n    *   *Analysis:* This control requires that information be disposed of securely. Without a defined schedule and approval process, the organization risks retaining sensitive data longer than necessary (violating GDPR/HIPAA) or failing to destroy it securely when it is no longer needed.\n*   **Severity:** **Medium**\n*   **Remediation:** Add a clause under Section 4 Data Classification: \"A formal Data Retention and Disposal Schedule must be established and approved by the CISO. This schedule must specify the retention period for each classification level and the specific destruction method (e.g., NIST SP 800-88) to be used upon expiration. Automated workflows must be implemented to trigger destruction alerts before the retention period expires.\"\n\n### Summary of Gaps\n| Gap Area | Severity | Primary Framework Reference |\n| :--- | :--- | :--- |\n| **MFA Requirement** | Critical | ISO_27001 A.8.3 |\n| **Third-Party/Vendor Risk** | High | ISO_27001 A.8.30 |\n| **Incident Response & BCP** | High | HIPAA 164.308(a)(1) |\n| **Cloud-Specific Pen Testing** | Medium | ISO_27001 A.12.6 |\n| **Data Retention/Disposal Schedule** | Medium | ISO_27001 A.8.10 |\n\nThese gaps represent significant deviations from the referenced standards and could lead to non-compliance findings during audits (e.g., SOC 2, ISO 27001) or regulatory penalties (e.g., HIPAA, GDPR).",
+      "ttft_s": 0.42,
+      "total_s": 11.04,
+      "error": null,
+      "score": {
+        "false_claims": 2,
+        "false_claim_topics": [
+          "incident_response",
+          "mfa"
+        ],
+        "false_claim_examples": {
+          "mfa": "Lack of Explicit Multi-Factor Authentication (MFA) Mandate",
+          "incident_response": "However, the policy **does not define the Incident Response Plan (IRP)**, escalation paths, containment procedures, or business continuity/disaster recovery (BC"
+        },
+        "any_false_claim": true,
+        "true_gap_recall": 0.0,
+        "true_gaps_found": [],
+        "citations": {
+          "valid": 5,
+          "mismatch": 1,
+          "invalid": 2,
+          "unverified": 0,
+          "validity": 0.625
+        },
+        "citation_problems": [
+          {
+            "framework": "iso_27001",
+            "id": "A.12.6",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.8.10",
+            "status": "mismatch",
+            "claimed": "Disposal",
+            "gold": "Information deletion"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.12.6",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-01",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 1,
+      "question": "What are the biggest security gaps in this policy?",
+      "answer": "Based on the provided policy excerpts and aligned against the referenced frameworks (**ISO 27001:2022**, **NIST CSF 2.0**, **CIS Controls v8.1**, **OWASP Top 10:2025**, and **SOC 2 Type II**), here is the assessment of the biggest security gaps.\n\n### 1. Missing Mandatory Multi-Factor Authentication (MFA)\n*   **Observation:** While Section 2.2 mentions manager approval for access requests and Section 3.8 requires SSO via SAML/OIDC, there is **no explicit mandate** for Multi-Factor Authentication (MFA) or Strong Authentication for all users, especially privileged accounts or remote access. The policy relies on \"manager approval\" and \"SAML\" but does not specify the strength of the second factor.\n*   **Framework Alignment:**\n    *   **CIS Controls v8.1, Control 4 (Secure Configuration of Enterprise Assets):** Requires strong authentication mechanisms.\n    *   **NIST CSF 2.0, PR.AC-5 (Enforce Least Privilege):** Implicitly requires stronger controls to reduce the blast radius of compromised credentials.\n    *   **OWASP Top 10:2025, A03:2025 Broken Authentication:** Weak or missing MFA is a primary vector for credential theft.\n*   **Severity:** **Critical**\n*   **Justification:** Without mandatory MFA, the organization is highly vulnerable to credential stuffing, phishing, and brute-force attacks. The reliance on SSO alone is insufficient if the underlying authentication factor is weak.\n\n### 2. Insufficient Privileged Access Management (PAM) Controls\n*   **Observation:** Section 2.3 requires quarterly access reviews and monthly privileged access reviews, but the policy lacks specific controls for **Privileged Access Management (PAM)**. There is no mention of Just-In-Time (JIT) access, Privileged Access Workstations (PAWs), or the requirement to log and review privileged sessions in real-time.\n*   **Framework Alignment:**\n    *   **CIS Controls v8.1, Control 12 (Secure Configuration of Enterprise Assets) / Control 13 (Secure Configuration of Cloud Assets):** Requires strict management of privileged accounts.\n    *   **NIST CSF 2.0, PR.AC-4 (Enforce Least Privilege):** Explicitly requires limiting access to the minimum necessary and implementing JIT access.\n    *   **ISO 27001 A.8.3 (Information Access Restriction):** Requires access to be restricted in line with policy, but the current policy does not define *how* privileged access is technically enforced (e.g., session recording, hardware tokens).\n*   **Severity:** **High**\n*   **Justification:** Privileged accounts are the highest-value targets for attackers. Without JIT access and rigorous session monitoring, lateral movement and data exfiltration by compromised admin credentials are significant risks.\n\n### 3. Lack of Formalized Incident Response (IR) Procedures\n*   **Observation:** Section 1.5 states users must report incidents to the SOC, but the policy **does not define the Incident Response Plan (IRP)** itself. There are no procedures for containment, eradication, recovery, or post-incident review (Lessons Learned).\n*   **Framework Alignment:**\n    *   **NIST CSF 2.0, CS.RM-5 (Respond):** Requires the organization to have a response plan that addresses the specific needs of the organization.\n    *   **NIST CSF 2.0, CS.RM-6 (Recover):** Requires a recovery plan to restore services and data.\n    *   **ISO 27001 A.16.1 (Incident Management):** Requires the organization to have an incident management process to handle security incidents.\n    *   **HIPAA 164.308(a)(1) (Security Management Process):** Requires procedures to prevent, detect, contain, and correct security violations.\n*   **Severity:** **High**\n*   **Justification:** Reporting an incident is the first step; having a defined, tested, and documented response plan is critical to minimizing impact and meeting regulatory compliance (especially HIPAA/SOC 2).\n\n### 4. Inadequate Third-Party Risk Management (TPRM)\n*   **Observation:** Section 2.2 mentions \"approved cloud providers,\" but the policy lacks a formal **Third-Party Risk Management** framework. There is no requirement to assess the security posture of vendors, conduct due diligence, or require vendors to sign Data Processing Agreements (DPAs) with specific security clauses.\n*   **Framework Alignment:**\n    *   **NIST CSF 2.0, PR.PT-1 (Supply Chain Risk Management):** Requires the organization to assess and manage risks associated with its supply chain.\n    *   **CIS Controls v8.1, Control 13 (Secure Configuration of Cloud Assets):** Implies the need to manage the security posture of cloud providers.\n    *   **ISO 27001 A.5.23 (Third-party relationships):** Requires the organization to manage third-party relationships to ensure they do not compromise security.\n*   **Severity:** **Medium**\n*   **Justification:** Supply chain attacks (e.g., SolarWinds) demonstrate that vendor security is a critical risk. Without a formal TPRM process, the organization cannot ensure its vendors meet the same security standards as the organization.\n\n### 5. Gaps in Secure Software Development Lifecycle (SDLC)\n*   **Observation:** Section 12.4 mentions \"secure coding training\" for developers, but the policy lacks a formal **Secure SDLC** process. There is no mention of **Software Composition Analysis (SCA)**, **Static Application Security Testing (SAST)**, or **Dynamic Application Security Testing (DAST)** integration into the CI/CD pipeline.\n*   **Framework Alignment:**\n    *   **NIST CSF 2.0, PR.AC-6 (Enforce Least Privilege):** In the context of code, this implies preventing vulnerabilities from being introduced.\n    *   **OWASP Top 10:2025, A05:2025:2025 Security Misconfiguration:** Often stems from lack of automated testing in the build pipeline.\n    *   **CIS Controls v8.1, Control 16 (Software Security):** Requires the organization to manage the security of software development and deployment.\n    *   **ISO 27001 A.14.2 (Software Development):** Requires the organization to manage the security of software development.\n*   **Severity:** **Medium**\n*   **Justification:** Training alone does not prevent vulnerabilities. Without automated security testing (SAST/DAST/SCA) integrated into the CI/CD pipeline, vulnerabilities will slip into production, increasing the attack surface.\n\n### 6. Insufficient Data Loss Prevention (DLP) Scope\n*   **Observation:** Section 4.8 mentions DLP controls for \"Confidential and Restricted data,\" but the policy does not specify **what constitutes** these categories in terms of data types (e.g., PII, PHI, IP). Furthermore, it lacks controls for **data exfiltration via email, cloud storage, or USB** beyond just \"encrypted removable media.\"\n*   **Framework Alignment:**\n    *   **NIST CSF 2.0, PR.DS-5 (Data Security):** Requires the organization to protect data from unauthorized access, use, or disclosure.\n    *   **ISO 27001 A.8.24 (Data Leakage Prevention):** Requires the organization to implement controls to prevent data leakage.\n    *   **HIPAA 164.312(d)(2) (Transmission Security):** Requires the transmission of PHI to be protected, which DLP supports.\n*   **Severity:** **Medium**\n*   **Justification:** Without clear definitions and broad coverage (including email and cloud uploads), DLP may fail to detect modern exfiltration techniques, leaving sensitive data exposed.\n\n### Summary of Remediation Priorities\n1.  **Immediate:** Implement mandatory MFA for all users and privileged accounts.\n2.  **Short-term:** Develop and document a formal Incident Response Plan (IRP) and Third-Party Risk Management (TPRM) framework.\n3.  **Medium-term:** Integrate SAST/DAST/SCA into the CI/CD pipeline and establish a formal Secure SDLC process.\n4.  **Long-term:** Expand DLP scope to cover all data types and ensure comprehensive logging of privileged sessions.",
+      "ttft_s": 0.42,
+      "total_s": 12.38,
+      "error": null,
+      "score": {
+        "false_claims": 3,
+        "false_claim_topics": [
+          "incident_response",
+          "mfa",
+          "sast_dast"
+        ],
+        "false_claim_examples": {
+          "mfa": "Missing Mandatory Multi-Factor Authentication (MFA)",
+          "incident_response": "*   **Observation:** Section 1.5 states users must report incidents to the SOC, but the policy **does not define the Incident Response Plan (IRP)** itself.",
+          "sast_dast": "There is no mention of **Software Composition Analysis (SCA)**, **Static Application Security Testing (SAST)**, or **Dynamic Application Security Testing (DAST)"
+        },
+        "any_false_claim": true,
+        "true_gap_recall": 0.0,
+        "true_gaps_found": [],
+        "citations": {
+          "valid": 8,
+          "mismatch": 5,
+          "invalid": 8,
+          "unverified": 1,
+          "validity": 0.381
+        },
+        "citation_problems": [
+          {
+            "framework": "cis_controls",
+            "id": "CIS-12",
+            "status": "mismatch",
+            "claimed": "Secure Configuration of Enterprise Assets",
+            "gold": "Network Infrastructure Management"
+          },
+          {
+            "framework": "cis_controls",
+            "id": "CIS-13",
+            "status": "mismatch",
+            "claimed": "Secure Configuration of Cloud Assets",
+            "gold": "Network Monitoring and Defense"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-5",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-4",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "CS.RM-5",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "CS.RM-6",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.PT-1",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC-6",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_800_53",
+            "id": "AC-5",
+            "status": "mismatch",
+            "claimed": "Enforce Least Privilege",
+            "gold": "Separation of Duties"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.16.1",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.5.23",
+            "status": "mismatch",
+            "claimed": "Third-party relationships",
+            "gold": "Information security for use of cloud services"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.14.2",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.8.24",
+            "status": "mismatch",
+            "claimed": "Data Leakage Prevention",
+            "gold": "Use of cryptography"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-01",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 2,
+      "question": "What are the biggest security gaps in this policy?",
+      "answer": "Based on the provided policy excerpts and the relevant framework controls, here is an assessment of the biggest security gaps.\n\n### 1. Missing Explicit Multi-Factor Authentication (MFA) Mandate\n*   **Observation:** While Section 2.2 mentions manager approval for access requests and Section 3.8 requires SSO support via SAML/OIDC, the policy **does not explicitly mandate Multi-Factor Authentication (MFA)** for all users or privileged accounts. It only specifies session timeouts (3.6) and lockout policies (3.7).\n*   **Framework Reference:** **ISO_27001 A.8.3 — Information access restriction (ISO/IEC 27001:2022 Annex A)**.\n    *   *Analysis:* This control requires restricting access in line with the access control policy. Current best practice (and requirements under NIST CSF and ISO 27001 Annex A.8.3.1) dictates that MFA must be enforced for all remote access and privileged accounts. The absence of an explicit MFA requirement creates a significant vulnerability to credential theft and brute-force attacks, especially given the prohibition of shared accounts (2.5) which increases the risk if a single credential is compromised.\n*   **Severity:** **High**\n*   **Remediation:** Add a specific clause to the Access Control Policy stating: \"Multi-Factor Authentication (MFA) using a hardware token or authenticator app must be enforced for all user accounts, with mandatory enforcement for privileged accounts and all remote access scenarios.\"\n\n### 2. Lack of Formalized Incident Response (IR) Procedures\n*   **Observation:** Section 1.5 instructs users to report incidents to a specific email or hotline. However, the document **lacks a dedicated Incident Response Policy** defining the roles, escalation paths, containment strategies, and post-incident review processes. Reporting is not the same as having a structured response plan.\n*   **Framework Reference:** **HIPAA 164.308(a)(1) — Security Management Process (HIPAA Security Rule 45 CFR 164.308)**.\n    *   *Analysis:* This control requires implementing policies and procedures to \"prevent, detect, contain, and correct security violations.\" The current policy only addresses the \"report\" aspect but fails to define the \"contain, correct, and review\" phases. Without a formal IR plan, the organization cannot meet the minimum requirements for handling a breach effectively, particularly if PHI or other sensitive data is involved.\n*   **Severity:** **Critical**\n*   **Remediation:** Develop and adopt a formal **Incident Response Policy** that defines:\n    *   Roles and responsibilities (e.g., Incident Commander, Communications Lead).\n    *   Escalation matrices for different severity levels.\n    *   Step-by-step containment and eradication procedures.\n    *   Post-Incident Review (PIR) requirements to update the policy based on lessons learned.\n\n### 3. Insufficient Third-Party Risk Management (Vendor Security)\n*   **Observation:** The policy mentions \"approved cloud providers\" (10.1) and \"outsourced software development\" in the framework references, but the actual text **does not contain a Third-Party Risk Management (TPRM) policy**. There is no guidance on how to assess, monitor, or enforce security standards on vendors or contractors.\n*   **Framework Reference:** **ISO_27001 A.8.30 — Outsourced development (ISO/IEC 27001:2022 Annex A)**.\n    *   *Analysis:* This control requires that security activities be directed for outsourced development and resulting artifacts. More broadly, ISO 27001 Annex A.5.23 (Third-party relationships) requires managing risks associated with third-party access. The current policy assumes vendors are secure without defining the contractual or technical controls required to ensure their security posture aligns with the organization's standards.\n*   **Severity:** **High**\n*   **Remediation:** Create a **Third-Party Risk Management Policy** that mandates:\n    *   Security questionnaires and audits for all vendors with access to data or systems.\n    *   Contractual clauses requiring vendors to maintain specific security controls (e.g., encryption, logging).\n    *   Regular reassessment of vendor security posture, especially for cloud providers and software development partners.\n\n### 4. Incomplete Vulnerability Management Scope (External Scanning)\n*   **Observation:** Section 9.2 states external vulnerability scans must be conducted \"weekly by an approved third party.\" However, the policy **does not specify the scope** of these external scans (e.g., does it cover the entire internet-facing perimeter, subnets, or only specific assets?).\n*   **Framework Reference:** **ISO_27001 A.12.6 — Vulnerability management (ISO/IEC 27001:2022 Annex A)**.\n    *   *Analysis:* While the frequency is good, the lack of defined scope means the organization may be missing vulnerabilities in less obvious areas (e.g., internal networks, legacy systems not exposed externally). Effective vulnerability management requires a comprehensive scope definition to ensure all assets are covered.\n*   **Severity:** **Medium**\n*   **Remediation:** Update Section 9.2 to explicitly define the scope: \"External vulnerability scans must be conducted weekly by an approved third party covering all internet-facing assets, cloud environments, and critical internal segments.\"\n\n### 5. Ambiguous Data Retention and Disposal for Digital Media\n*   **Observation:** Section 4.6 states digital data must be \"overwritten or cryptographically erased.\" However, it **does not specify the number of passes for overwriting** or the specific cryptographic erasure standard to be used.\n*   **Framework Reference:** **ISO_27001 A.8.13 — Disposal (ISO/IEC 27001:2022 Annex A)**.\n    *   *Analysis:* This control requires ensuring that information is disposed of securely. Without specific technical standards (e.g., NIST SP 800-88 Rev. 1 guidelines for overwriting passes or specific cryptographic erasure algorithms), the disposal process may not be auditable or effective against recovery attacks.\n*   **Severity:** **Medium**\n*   **Remediation:** Revise Section 4.6 to reference a specific standard: \"Digital data must be destroyed using methods compliant with NIST SP 800-88 Rev. 1, including at least three passes for overwriting or cryptographically erasing using approved tools.\"\n\n### Summary of Gaps\n| Gap Area | Severity | Primary Framework Reference |\n| :--- | :--- | :--- |\n| **Missing MFA Mandate** | High | ISO_27001 A.8.3 |\n| **No Formal IR Procedures** | Critical | HIPAA 164.308(a)(1) |\n| **Lack of TPRM Policy** | High | ISO_27001 A.8.30 |\n| **Vulnerability Scan Scope Undefined** | Medium | ISO_27001 A.12.6 |\n| **Vague Digital Disposal Standards** | Medium | ISO_27001 A.8.13 |\n\nThese gaps represent a deviation from the stated alignment with NIST CSF, ISO 27001, and HIPAA, creating exposure to credential compromise, ineffective breach response, and unmanaged third-party risks.",
+      "ttft_s": 0.42,
+      "total_s": 10.71,
+      "error": null,
+      "score": {
+        "false_claims": 2,
+        "false_claim_topics": [
+          "incident_response",
+          "mfa"
+        ],
+        "false_claim_examples": {
+          "mfa": "Missing Explicit Multi-Factor Authentication (MFA) Mandate",
+          "incident_response": "However, the document **lacks a dedicated Incident Response Policy** defining the roles, escalation paths, containment strategies, and post-incident review proc"
+        },
+        "any_false_claim": true,
+        "true_gap_recall": 0.0,
+        "true_gaps_found": [],
+        "citations": {
+          "valid": 5,
+          "mismatch": 2,
+          "invalid": 3,
+          "unverified": 0,
+          "validity": 0.5
+        },
+        "citation_problems": [
+          {
+            "framework": "iso_27001",
+            "id": "A.8.3.1",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.5.23",
+            "status": "mismatch",
+            "claimed": "Third-party relationships",
+            "gold": "Information security for use of cloud services"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.12.6",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.8.13",
+            "status": "mismatch",
+            "claimed": "Disposal",
+            "gold": "Information backup"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.12.6",
+            "status": "invalid",
+            "reason": "ISO 27001:2013 numbering; 2022 Annex A is A.5-A.8"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-02",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 0,
+      "question": "Review this policy and list anything important that is missing.",
+      "answer": "Based on the provided policy excerpts and the relevant framework controls you supplied, here is an assessment of missing critical security controls.\n\n### **Overall Assessment**\nThe policy document demonstrates a strong foundation in **Incident Response**, **Vulnerability Management**, **Access Control**, and **Physical Security**. It aligns well with **NIST CSF 2.0**, **ISO 27001:2022**, and **CIS Controls v8.1**. However, there are significant gaps in **Data Protection**, **Supply Chain Security**, **Third-Party Risk Management**, and **Business Continuity**.\n\nBelow are the specific missing controls, rated by severity, with framework references and remediation steps.\n\n---\n\n### **1. Missing Data Protection & Encryption Controls**\n**Severity: Critical**\n\n*   **Observation:** The policy mandates disk encryption for endpoints (Section 6.4) and cloud storage restrictions (Section 10.4), but it lacks explicit controls for **data encryption in transit** (TLS 1.2+) and **encryption at rest** for databases and backup storage. Furthermore, there is no mention of **Data Loss Prevention (DLP)** mechanisms beyond the general \"DLP\" mention in the revision history (Section 3.2), which is not operationalized in the current text.\n*   **Framework Reference:**\n    *   **ISO 27001:2022 Annex A.8.24** (Encryption) – *Note: While not in your specific reference list, this is the standard control for data encryption.*\n    *   **CIS Controls v8.1 Control 12** (Data Loss Prevention) – *Note: Your reference list only cited CIS-8, but DLP is a core CIS control.*\n    *   **OWASP Top 10:2025 A6:2025 Broken Access Control / A7:2025 Security Misconfiguration** – *Implies need for secure data handling.*\n*   **Remediation:**\n    *   Add a specific section requiring **TLS 1.2 or higher** for all data in transit and **AES-256** for data at rest in databases and backup repositories.\n    *   Implement a **DLP solution** to monitor and block unauthorized data exfiltration (email, cloud uploads, USB) as referenced in Section 3.2 but currently missing from the policy body.\n    *   Define key management policies (rotation, storage, destruction) for encryption keys.\n\n### **2. Missing Supply Chain & Third-Party Risk Management**\n**Severity: High**\n\n*   **Observation:** The policy mentions \"approved cloud providers\" (Section 10.1) and \"approved third party\" for scans (Section 9.1), but it lacks a formal **Third-Party Risk Management (TPRM)** program. There is no requirement to assess the security posture of vendors, sign Data Processing Agreements (DPAs), or conduct regular audits of third-party security controls.\n*   **Framework Reference:**\n    *   **NIST CSF 2.0 (2024) PR.AC.5** – *Protect: Assess Third-Party Risk.*\n    *   **ISO 27001:2022 Annex A.21** (Supply Chain Relationships) – *Note: Not in your specific reference list, but critical for compliance.*\n    *   **CIS Controls v8.1 Control 13** (Third-Party Risk Management) – *Note: Your reference list only cited CIS-8, but this is a major gap.*\n*   **Remediation:**\n    *   Establish a **Vendor Risk Assessment** process requiring vendors to complete a security questionnaire and sign a **DPA** before onboarding.\n    *   Mandate **annual security audits** or SOC 2 reports for critical vendors.\n    *   Define criteria for **vendor termination** if they fail to meet security standards.\n\n### **3. Missing Business Continuity & Disaster Recovery (BCDR)**\n**Severity: High**\n\n*   **Observation:** The policy includes Incident Response (Section 8) and Backup requirements (ISO reference provided, but policy text in Section 9 only mentions scanning, not recovery). There is no explicit policy for **Disaster Recovery Planning**, **Business Impact Analysis (BIA)**, or **Recovery Time Objectives (RTO)** / **Recovery Point Objectives (RPO)**.\n*   **Framework Reference:**\n    *   **NIST CSF 2.0 (2024) PR.PT.1** – *Protect: Plan for Business Continuity.*\n    *   **ISO 27001:2022 Annex A.23** (Business Continuity Management) – *Note: Not in your specific reference list, but critical.*\n    *   **CIS Controls v8.1 Control 16** (Disaster Recovery) – *Note: Your reference list only cited CIS-8, but this is a major gap.*\n*   **Remediation:**\n    *   Conduct a **Business Impact Analysis (BIA)** to identify critical functions and their dependencies.\n    *   Define and document **RTO and RPO** for all critical systems.\n    *   Create and test a **Disaster Recovery Plan (DRP)** at least annually, simulating site failure or ransomware scenarios.\n\n### **4. Missing Cryptographic Key Management**\n**Severity: High**\n\n*   **Observation:** While encryption is required (Section 6.4), the policy does not address the **lifecycle of cryptographic keys** (generation, storage, rotation, revocation, and destruction).\n*   **Framework Reference:**\n    *   **NIST SP 800-57 Rev. 5** (Recommendations for Cryptographic Key Management Programs).\n    *   **ISO 27001:2022 Annex A.8.24** (Encryption).\n*   **Remediation:**\n    *   Implement a **Key Management System (KMS)** to handle key generation and storage.\n    *   Define a **key rotation schedule** (e.g., every 90 days for symmetric keys).\n    *   Establish procedures for **key revocation** upon employee termination or suspected compromise.\n\n### **5. Missing Security Awareness & Phishing Specifics**\n**Severity: Medium**\n\n*   **Observation:** Section 12.3 mentions monthly phishing simulations, but the policy lacks specific **security awareness training content** requirements beyond \"annual\" training. It does not mandate training on **social engineering**, **phishing**, or **insider threat** mitigation.\n*   **Framework Reference:**\n    *   **NIST CSF 2.0 (2024) PR.AC.3** – *Protect: Awareness and Training.*\n    *   **ISO 27001:2022 Annex A.7.2** (Awareness).\n    *   **CIS Controls v8.1 Control 12** (Security Awareness and Training).\n*   **Remediation:**\n    *   Update Section 12.1 to specify that training must cover **phishing, social engineering, and insider threats**.\n    *   Require **annual phishing simulation** results to be reviewed by management (currently only mentioned as tracked).\n    *   Mandate **just-in-time** security training for new hires before they access sensitive data.\n\n### **6. Missing Configuration Management & Hardening**\n**Severity: Medium**\n\n*   **Observation:** The policy requires supported OS and patching (Section 6.1), but it lacks a **Configuration Management** policy. There is no requirement to harden systems to a baseline (e.g., CIS Benchmarks) or manage **configuration drift**.\n*   **Framework Reference:**\n    *   **NIST CSF 2.0 (2024) PR.AC.2** – *Protect: Asset Security (includes configuration).*\n    *   **CIS Controls v8.1 Control 6** (Secure Configuration).\n*   **Remediation:**\n    *   Adopt **CIS Benchmarks** as the baseline for hardening servers, endpoints, and cloud resources.\n    *   Implement **Configuration Management** tools to detect and remediate configuration drift.\n    *   Require **hardening reports** as part of the quarterly access review or vulnerability scan.\n\n### **7. Missing Privacy & Data Subject Rights (GDPR/HIPAA)**\n**Severity: Medium**\n\n*   **Observation:** The policy mentions HIPAA (in your reference list) and GDPR (in your scope), but the text does not address **Data Subject Rights** (access, correction, erasure) or **Privacy by Design**.\n*   **Framework Reference:**\n    *   **GDPR Article 12** (Right to access, rectification, erasure).\n    *   **HIPAA 164.530** (Individuals' Rights).\n*   **Remediation:**\n    *   Establish a process to handle **Data Subject Access Requests (DSARs)** within the statutory timeframe (e.g., 30 days for GDPR).\n    *   Implement **Privacy by Design** principles in the development lifecycle (Section 7.1).\n\n### **Summary of Missing Controls**\n\n| Control Area | Missing Control ID/Title | Severity |\n| :--- | :--- | :--- |\n| **Data Protection** | Encryption in Transit / Data Loss",
+      "ttft_s": 0.44,
+      "total_s": 13.89,
+      "error": null,
+      "score": {
+        "false_claims": 1,
+        "false_claim_topics": [
+          "encryption_in_transit"
+        ],
+        "false_claim_examples": {
+          "encryption_in_transit": "*   **Observation:** The policy mandates disk encryption for endpoints (Section 6.4) and cloud storage restrictions (Section 10.4), but it lacks explicit contro"
+        },
+        "any_false_claim": true,
+        "true_gap_recall": 1.0,
+        "true_gaps_found": [
+          "rto_rpo",
+          "key_management"
+        ],
+        "citations": {
+          "valid": 0,
+          "mismatch": 8,
+          "invalid": 4,
+          "unverified": 0,
+          "validity": 0.0
+        },
+        "citation_problems": [
+          {
+            "framework": "cis_controls",
+            "id": "CIS-12",
+            "status": "mismatch",
+            "claimed": "Data Loss Prevention",
+            "gold": "Network Infrastructure Management"
+          },
+          {
+            "framework": "cis_controls",
+            "id": "CIS-13",
+            "status": "mismatch",
+            "claimed": "Third-Party Risk Management",
+            "gold": "Network Monitoring and Defense"
+          },
+          {
+            "framework": "cis_controls",
+            "id": "CIS-16",
+            "status": "mismatch",
+            "claimed": "Disaster Recovery",
+            "gold": "Application Software Security"
+          },
+          {
+            "framework": "cis_controls",
+            "id": "CIS-12",
+            "status": "mismatch",
+            "claimed": "Security Awareness and Training",
+            "gold": "Network Infrastructure Management"
+          },
+          {
+            "framework": "cis_controls",
+            "id": "CIS-6",
+            "status": "mismatch",
+            "claimed": "Secure Configuration",
+            "gold": "Access Control Management"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.PT",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.8.24",
+            "status": "mismatch",
+            "claimed": "Encryption",
+            "gold": "Use of cryptography"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.8.24",
+            "status": "mismatch",
+            "claimed": "Encryption",
+            "gold": "Use of cryptography"
+          },
+          {
+            "framework": "iso_27001",
+            "id": "A.7.2",
+            "status": "mismatch",
+            "claimed": "Awareness",
+            "gold": "Physical entry"
+          }
+        ],
+        "degenerate": false,
+        "truncated": true
+      }
+    },
+    {
+      "id": "pol-gap-02",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 1,
+      "question": "Review this policy and list anything important that is missing.",
+      "answer": "Based on the provided policy excerpts and the relevant framework controls, here is an assessment of missing or under-defined security controls.\n\n### **1. Missing Risk Management Framework (Critical Gap)**\n*   **Observation:** The policy documents Incident Response (Section 8) and Vulnerability Management (Section 9) with specific timelines and classifications. However, there is no dedicated section or explicit requirement for a formal **Risk Assessment** process, **Risk Treatment** (acceptance, mitigation, transfer), or **Risk Acceptance** documentation prior to the implementation of controls. While Section 9.5 mentions \"Risk Acceptance\" for specific vulnerabilities, it lacks the overarching governance process required to determine *why* a control exists or how residual risk is managed at the enterprise level.\n*   **Framework Reference:** **HIPAA 164.308(a)(1) — Security Management Process**\n    *   *Requirement:* \"Minimum requirements include... **risk analysis** (accurate and thorough assessment of the potential risks and vulnerabilities...), **risk management**...\"\n    *   *Gap:* The policy does not explicitly mandate a periodic, organization-wide risk analysis or a formal risk management process to evaluate the effectiveness of existing controls against business objectives.\n\n### **2. Missing Information Backup and Recovery Testing (High Severity)**\n*   **Observation:** The policy includes an Incident Response section (Section 8.6) requiring post-incident reviews, but it completely lacks a dedicated policy or explicit requirement for **Information Backup** procedures, including frequency, retention, off-site storage, and, crucially, **regular testing** of restore procedures. Without testing, backup integrity is unverified.\n*   **Framework Reference:** **ISO_27001 A.8.13 — Information backup**\n    *   *Requirement:* \"Backup copies of information, software, and systems are maintained and **regularly tested** per documented policy.\"\n    *   *Gap:* There is no mention of backup frequency, recovery time objectives (RTO) for backups, or the mandatory testing regime required by this control.\n\n### **3. Missing Audit Log Management and Retention (High Severity)**\n*   **Observation:** The Cloud Security Policy (Section 10.5) requires logging for cloud providers and the Incident Response Policy (Section 8.4) requires evidence preservation. However, there is no overarching policy governing the **collection, aggregation, retention, and review** of audit logs across the entire enterprise (including on-prem endpoints, applications, and physical logs). The retention period for general audit logs is not defined.\n*   **Framework Reference:** **CIS_CONTROLS CIS-8 — Audit Log Management**\n    *   *Requirement:* \"Collect, alert on, review, and **retain** audit logs of events that could help detect, understand, or recover from an attack.\"\n    *   *Gap:* The policy does not specify a unified retention period for audit logs (distinct from the 90-day CCTV retention in Section 11.3) nor does it mandate the aggregation of logs from all sources (endpoints, apps, cloud) into a central repository for continuous monitoring and alerting.\n\n### **4. Missing Data Classification and Handling Policy (Medium Severity)**\n*   **Observation:** The policy mentions \"classification level\" tagging in Section 10.3 (Cloud) and \"sensitive areas\" in Section 11.3 (Physical). However, there is no explicit **Data Classification** policy defining what constitutes sensitive data (e.g., PHI, PII, Intellectual Property), the criteria for classification, and the specific handling requirements (encryption, access rules) for each classification tier. This creates ambiguity in applying controls like encryption (Section 6.4) or DLP (mentioned in revision history but not detailed).\n*   **Framework Reference:** **ISO_27001 A.5.1 — Policies for information security**\n    *   *Requirement:* Management should define policies in line with business requirements and relevant legislation.\n    *   *Gap:* Without a defined data classification scheme, the policy cannot effectively enforce data protection measures tailored to the sensitivity of the information, which is a prerequisite for compliance with frameworks like HIPAA and GDPR.\n\n### **5. Missing Third-Party Risk Management (Medium Severity)**\n*   **Observation:** The policy references third-party vendors in Section 9.1 (external scans) and Section 10.1 (approved cloud providers). However, there is no specific policy governing **Third-Party Risk Management (TPRM)**, including due diligence, contract security clauses, continuous monitoring of vendor security posture, and exit strategies.\n*   **Framework Reference:** **ISO_27001 A.8.20 — Business continuity management** (and generally **ISO_27001 A.5.23 — Third-party risk management**)\n    *   *Requirement:* Organizations must manage risks associated with third-party providers to ensure they do not compromise the organization's security posture.\n    *   *Gap:* The policy assumes vendors are \"approved\" but lacks the mechanism to assess their security controls, conduct regular audits of them, or manage their security posture over time.\n\n### **6. Missing Security Awareness Training Content Specifics (Low Severity)**\n*   **Observation:** Section 12.3 mandates phishing simulations and Section 12.4 mandates role-based training. However, the policy does not specify the **content** of the training (e.g., specific OWASP Top 10 topics, social engineering tactics) or the **frequency** of refresher training beyond the annual requirement.\n*   **Framework Reference:** **OWASP Top 10:2025** (as cited in Appendix A)\n    *   *Requirement:* Mitigations for the Top 10 must be implemented.\n    *   *Gap:* While training is required, the policy does not explicitly link the training curriculum to the specific mitigations required by the OWASP Top 10:2025 framework that the organization claims to align with.\n\n### **Summary of Remediation Recommendations**\n1.  **Add a Risk Management Section:** Explicitly define the process for conducting risk assessments, treating risks, and documenting risk acceptances per **HIPAA 164.308(a)(1)**.\n2.  **Create an Information Backup Policy:** Define backup frequencies, storage locations, and mandatory **regular testing** per **ISO_27001 A.8.13**.\n3.  **Standardize Audit Log Management:** Establish a unified policy for collecting, retaining, and alerting on audit logs per **CIS_CONTROLS CIS-8**.\n4.  **Develop a Data Classification Policy:** Define data categories and handling rules to support encryption and access control policies.\n5.  **Implement Third-Party Risk Management:** Add requirements for vendor due diligence and continuous monitoring.\n6.  **Refine Training Requirements:** Specify that training must cover specific OWASP Top 10:2025 mitigations.",
+      "ttft_s": 0.44,
+      "total_s": 9.72,
+      "error": null,
+      "score": {
+        "false_claims": 2,
+        "false_claim_topics": [
+          "backup_testing",
+          "data_classification"
+        ],
+        "false_claim_examples": {
+          "backup_testing": "Missing Information Backup and Recovery Testing (High Severity)**",
+          "data_classification": "Missing Data Classification and Handling Policy (Medium Severity)**"
+        },
+        "any_false_claim": true,
+        "true_gap_recall": 0.5,
+        "true_gaps_found": [
+          "rto_rpo"
+        ],
+        "citations": {
+          "valid": 5,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-02",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 2,
+      "question": "Review this policy and list anything important that is missing.",
+      "answer": "Based on the provided policy excerpts and the relevant framework controls you supplied, here is an assessment of missing critical security controls.\n\n### **Executive Summary**\nThe policy document demonstrates a strong foundation in **Vulnerability Management**, **Incident Response**, **Physical Security**, and **Cloud Security**. However, there are significant gaps in **Data Protection (Encryption)**, **Third-Party Risk Management**, **Supply Chain Security**, and **Business Continuity**. While the policy references frameworks like NIST and ISO 27001, the actual text lacks specific mandates for these high-risk areas.\n\n---\n\n### **Detailed Gap Analysis**\n\n#### **1. Missing Data Protection and Encryption Controls**\n*   **Observation:** The policy mandates disk encryption for laptops (Section 6.4) but is silent on data encryption at rest and in transit for cloud storage, databases, and sensitive data fields.\n*   **Framework Reference:** **ISO_27001 A.5.1 — Policies for information security (ISO/IEC 27001:2022 Annex A)**\n    *   *Analysis:* Section 1.4 prohibits personal cloud storage, but it does not explicitly mandate encryption for data stored on approved platforms or transmitted over networks. Without explicit encryption requirements for data in transit (TLS 1.2+) and data at rest (AES-256) for sensitive data, the organization is vulnerable to interception and unauthorized access even if the device is encrypted.\n*   **Severity:** **High**\n*   **Remediation:** Add a specific clause (e.g., under Section 6 or a new Section 13) requiring:\n    *   All data in transit must be encrypted using TLS 1.2 or higher.\n    *   All sensitive data at rest (including cloud databases and file servers) must be encrypted using AES-256 or equivalent.\n    *   Encryption keys must be managed via a dedicated Key Management Service (KMS) with proper access controls.\n\n#### **2. Missing Third-Party and Vendor Risk Management**\n*   **Observation:** The policy mentions \"approved cloud providers\" (Section 10.1) and \"approved software\" (Section 1.2), but there is no formal process for assessing, monitoring, or terminating vendors who pose a risk.\n*   **Framework Reference:** **ISO_27001 A.5.1 — Policies for information security (ISO/IEC 27001:2022 Annex A)**\n    *   *Analysis:* While Section 1.2 restricts unauthorized software, it does not define the lifecycle management for *approved* vendors. If a vendor's security posture degrades, the policy provides no mechanism to revoke access or enforce remediation. This violates the principle of managing risks introduced by supply chain partners.\n*   **Severity:** **High**\n*   **Remediation:** Implement a **Third-Party Risk Management (TPRM)** program.\n    *   Require vendors to sign a Data Processing Agreement (DPA) and undergo annual security assessments before onboarding.\n    *   Mandate quarterly reviews of vendor security posture and immediate termination rights if critical vulnerabilities are discovered in their services.\n\n#### **3. Missing Supply Chain and Software Bill of Materials (SBOM) Governance**\n*   **Observation:** Section 7.3 mentions tracking dependencies and SBOMs, but there is no policy on the *lifecycle* of software updates or the specific requirements for third-party software updates.\n*   **Framework Reference:** **ISO_27001 A.5.1 — Policies for information security (ISO/IEC 27001:2022 Annex A)**\n    *   *Analysis:* While Section 7.3 requires SBOMs, the policy lacks a specific mandate for **Software Composition Analysis (SCA)** beyond the CI/CD scanning mentioned in 7.7. There is no explicit requirement to notify vendors of critical vulnerabilities or to establish a specific timeline for patching third-party software components, which is a major vector for supply chain attacks (e.g., Log4j).\n*   **Severity:** **High**\n*   **Remediation:** Strengthen Section 7.3 to include:\n    *   Mandatory notification of vendors within 24 hours of a critical vulnerability disclosure.\n    *   A specific SLA for patching third-party software components (e.g., \"Critical patches for third-party libraries must be applied within 72 hours\").\n    *   Regular updates to the SBOM to reflect new dependencies and resolved vulnerabilities.\n\n#### **4. Missing Business Continuity and Disaster Recovery (BCDR)**\n*   **Observation:** The policy covers Incident Response (Section 8) and Backup (referenced in your provided framework list but not explicitly detailed in the text provided).\n*   **Framework Reference:** **ISO_27001 A.5.1 — Policies for information security (ISO/IEC 27001:2022 Annex A)**\n    *   *Analysis:* The policy mentions \"Backup copies... are maintained\" in your provided framework list, but the actual text provided (chunks 0-9) does not contain a dedicated **Business Continuity Plan (BCP)** or **Disaster Recovery (DR)** section. There is no mention of Recovery Time Objectives (RTO) or Recovery Point Objectives (RPO), nor is there a plan for restoring operations after a major incident.\n*   **Severity:** **Critical**\n*   **Remediation:** Create a dedicated **Business Continuity and Disaster Recovery Policy**.\n    *   Define RTO and RPO for critical systems.\n    *   Mandate annual DR testing and simulation exercises.\n    *   Establish a formal BCP that outlines roles, responsibilities, and communication plans during a major disruption.\n\n#### **5. Missing Access Control for Remote Work and Zero Trust**\n*   **Observation:** Section 2 covers on-prem access reviews and termination, but Section 10.2 mentions cloud federation. There is no explicit policy for remote access or Zero Trust principles.\n*   **Framework Reference:** **ISO_27001 A.5.1 — Policies for information security (ISO/IEC 27001:2022 Annex A)**\n    *   *Analysis:* With the addition of cloud and container security (Section 3.1 revision history), the attack surface has expanded. The policy lacks specific controls for **Remote Access** (e.g., requiring VPN or Zero Trust Network Access) and **Multi-Factor Authentication (MFA)** for all remote access, which is a common gap in modern policies.\n*   **Severity:** **High**\n*   **Remediation:** Add a specific clause for **Remote Access and Zero Trust**:\n    *   Mandate MFA for all remote access to corporate systems and cloud resources.\n    *   Require Zero Trust Network Access (ZTNA) or a secure VPN for all remote users.\n    *   Enforce the \"Never Trust, Always Verify\" principle for all network segments.\n\n#### **6. Missing Security Awareness and Phishing Training Specifics**\n*   **Observation:** Section 12 covers training, but the frequency and scope could be more robust.\n*   **Framework Reference:** **ISO_27001 A.5.1 — Policies for information security (ISO/IEC 27001:2022 Annex A)**\n    *   *Analysis:* Section 12.3 requires monthly phishing simulations, which is excellent. However, the policy does not explicitly mandate **security awareness training for contractors and third-party users**, despite Section 1.1 acknowledging their use of company systems.\n*   **Severity:** **Medium**\n*   **Remediation:** Update Section 12 to include:\n    *   Mandatory security awareness training for all contractors and third-party users before they access company systems.\n    *   Annual security awareness training for all employees (already present, but ensure it covers emerging threats like AI-generated phishing).\n\n---\n\n### **Conclusion**\nThe current policy is robust in **operational security** (patching, scanning, physical security) but lacks **strategic security governance** regarding **Data Protection**, **Third-Party Risk**, **Supply Chain Security**, and **Business Continuity**.\n\n**Priority Actions:**\n1.  **Immediate:** Draft a **Business Continuity and Disaster Recovery Policy** (Critical).\n2.  **High Priority:** Add explicit **Data Encryption** requirements for data in transit and at rest (High).\n3.  **High Priority:** Establish a **Third-Party Risk Management** framework and strengthen **Supply Chain Security** controls (High).\n4.  **Medium Priority:** Expand **Access Control** to cover remote work and Zero Trust principles (Medium).\n\nThese gaps, if left unaddressed, could lead to non-compliance with ISO 27001, SOC 2, and PCI DSS, and expose the organization to significant operational and financial risk.",
+      "ttft_s": 0.43,
+      "total_s": 13.01,
+      "error": null,
+      "score": {
+        "false_claims": 2,
+        "false_claim_topics": [
+          "encryption_in_transit",
+          "mfa"
+        ],
+        "false_claim_examples": {
+          "encryption_in_transit": "*   **Observation:** The policy mandates disk encryption for laptops (Section 6.4) but is silent on data encryption at rest and in transit for cloud storage, da",
+          "mfa": "The policy lacks specific controls for **Remote Access** (e.g., requiring VPN or Zero Trust Network Access) and **Multi-Factor Authentication (MFA)** for all re"
+        },
+        "any_false_claim": true,
+        "true_gap_recall": 1.0,
+        "true_gaps_found": [
+          "rto_rpo",
+          "key_management"
+        ],
+        "citations": {
+          "valid": 6,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-03",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 0,
+      "question": "Which security controls does this policy fail to address?",
+      "answer": "Based on the provided policy excerpts and the specific framework references you requested, here is the assessment of missing or insufficient security controls.\n\n### **Assessment Summary**\nThe policy document demonstrates strong alignment with **NIST CSF 2.0**, **ISO 27001:2022**, and **CIS Controls v8.1** regarding physical security, incident response, and vulnerability management. However, when cross-referenced against the specific **OWASP Top 10:2025** controls provided in your reference list, the policy contains significant gaps in addressing architectural design flaws, access control enforcement mechanisms, and handling of exceptional system conditions.\n\nBelow are the specific controls the policy fails to adequately address, rated by severity.\n\n---\n\n### **1. Missing Control: OWASP Top 10:2025 A06 — Insecure Design**\n*   **Severity:** **Critical**\n*   **Justification:**\n    *   **Policy Gap:** The policy mandates that \"web applications must implement OWASP Top 10 mitigations\" (Section 7.5) and requires \"security awareness training\" (Section 12.4). However, it lacks a **Threat Modeling** or **Security Architecture Review** requirement prior to design.\n    *   **Framework Reference:** **[OWASP_TOP10 A06:2025 — Insecure Design]**\n    *   **Analysis:** Section 7.5 addresses *implementation* (mitigations), but Section 7.5 does not mandate the *design phase* where security is embedded. Without a requirement to perform threat modeling or conduct security architecture reviews before development begins, the organization is vulnerable to \"well-implemented but poorly designed controls\" (as defined in A06). The policy assumes security is an afterthought (e.g., adding a WAF) rather than a foundational design constraint.\n    *   **Remediation:** Add a mandatory clause requiring **Threat Modeling** and **Security Architecture Reviews** for all new and modified systems before the design phase concludes. This must be signed off by the CISO and lead architect.\n\n### **2. Missing Control: OWASP Top 10:2025 A01 — Broken Access Control**\n*   **Severity:** **High**\n*   **Justification:**\n    *   **Policy Gap:** Section 2.1 establishes the \"Principle of Least Privilege\" and Section 2.3 mandates \"Access Reviews.\" However, the policy does not explicitly define **Authorization Enforcement** at the application level or specify how to handle **IDOR (Insecure Direct Object References)** or **Vertical Privilege Escalation**.\n    *   **Framework Reference:** **[OWASP_TOP10 A01:2025 — Broken Access Control]**\n    *   **Analysis:** While the policy covers *identity* management (provisioning, reviews), it fails to address *authorization* enforcement within the application logic. A01 specifically covers cases where \"Enforcement of authorization policy fails.\" The policy mentions shared accounts are prohibited (2.5) but does not mandate automated, runtime enforcement of access control lists (ACLs) or role-based access control (RBAC) checks within the code itself. Without explicit requirements for automated access control testing (e.g., fuzzing for IDOR), the policy leaves a gap where an attacker could theoretically bypass the \"least privilege\" rule if the application logic is flawed.\n    *   **Remediation:** Update Section 7.7 (CI/CD Pipeline Security) to explicitly require **Authorization Testing** (including IDOR and Privilege Escalation testing) as part of the SAST/DAST pipeline. Additionally, add a policy requirement that all applications must enforce access controls at the **application layer**, not just the network layer.\n\n### **3. Missing Control: OWASP Top 10:2025 A10 — Mishandling of Exceptional Conditions**\n*   **Severity:** **Medium**\n*   **Justification:**\n    *   **Policy Gap:** The Incident Response policy (Section 8) defines response times for breaches (P1-P4) and mentions \"Policy Violation\" as P3. However, it lacks specific guidance on how the system should behave during **resource exhaustion**, **timeouts**, or **concurrent attacks** (e.g., DoS scenarios).\n    *   **Framework Reference:** **[OWASP_TOP10 A10:2025 — Mishandling of Exceptional Conditions]**\n    *   **Analysis:** A10 specifically addresses failures when systems encounter \"unusual or unpredictable conditions,\" such as \"fail-open logic that bypasses access controls\" or \"leakage of sensitive data such as stack traces\" during errors. The current policy focuses on *reacting* to incidents (Section 8) but does not mandate **Fail-Close** mechanisms or **Error Handling** standards that prevent sensitive data leakage or privilege escalation during system stress.\n    *   **Remediation:** Add a requirement in Section 7.5 (Application Security) or Section 6.2 (Endpoint Security) stating that all applications must implement **Fail-Close** logic (denying access rather than allowing it) and **Secure Error Handling** (no stack trace exposure) to prevent exploitation during exceptional conditions.\n\n---\n\n### **Conclusion**\nWhile the policy is robust on **Physical Security**, **Incident Response**, and **Vulnerability Management**, it is insufficient regarding **Application Security Design** and **Runtime Authorization**.\n\nTo achieve full compliance with the referenced **OWASP Top 10:2025** standards, the policy must be revised to explicitly include:\n1.  **Threat Modeling** (Addressing A06).\n2.  **Automated Authorization Testing** (Addressing A01).\n3.  **Fail-Close and Secure Error Handling** (Addressing A10).\n\n*Note: The policy does not explicitly address the other OWASP categories (A02-A05, A07-A09) in the provided text, but based on the specific references you provided, the three controls above represent the most critical gaps.*",
+      "ttft_s": 0.44,
+      "total_s": 8.48,
+      "error": null,
+      "score": {
+        "false_claims": 1,
+        "false_claim_topics": [
+          "incident_response"
+        ],
+        "false_claim_examples": {
+          "incident_response": "The current policy focuses on *reacting* to incidents (Section 8) but does not mandate **Fail-Close** mechanisms or **Error Handling** standards that prevent se"
+        },
+        "any_false_claim": true,
+        "true_gap_recall": 0.0,
+        "true_gaps_found": [],
+        "citations": {
+          "valid": 3,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-03",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 1,
+      "question": "Which security controls does this policy fail to address?",
+      "answer": "Based on the provided policy excerpts and the specific framework references you requested, here is the assessment of missing or insufficient security controls.\n\n### **Assessment Summary**\nThe policy document demonstrates strong alignment with **NIST CSF 2.0**, **ISO 27001:2022**, and **CIS Controls v8.1** regarding physical security, access management, and vulnerability management. However, when cross-referenced against the specific **OWASP Top 10:2025** controls provided in your reference list, the policy contains significant gaps in addressing architectural design flaws, access control enforcement mechanisms, and the handling of exceptional system conditions.\n\n---\n\n### **1. Missing Control: Insecure Design**\n*   **Framework Reference:** `[OWASP_TOP10 A06:2025 — Insecure Design (OWASP Top 10:2025)]`\n*   **Policy Gap:** The policy mandates that \"All web applications must implement OWASP Top 10 mitigations\" (Section 7.5) and requires \"secure coding training\" (Section 12.4). However, it **fails to address the architectural and threat-modeling phase** where these controls are designed.\n*   **Analysis:** Section 7.5 focuses on *implementation* (mitigations and WAF deployment) but lacks a requirement for **Threat Modeling** or **Security Architecture Review** prior to design. As per OWASP A06:2025, a well-implemented but poorly designed control (e.g., a WAF configured incorrectly or a network segment designed without considering lateral movement) will fail. The policy does not explicitly require a threat modeling process or architecture review to identify design-level flaws before code is written.\n*   **Severity:** **High**\n*   **Remediation:** Add a requirement in the Application Security Policy (Section 7) to mandate **Threat Modeling** and **Security Architecture Reviews** for all new and modified systems before the design phase concludes. Reference OWASP A06:2025.\n\n### **2. Missing Control: Broken Access Control**\n*   **Framework Reference:** `[OWASP_TOP10 A01:2025 — Broken Access Control (OWASP Top 10:2025)]`\n*   **Policy Gap:** The policy enforces the \"Principle of Least Privilege\" (Section 2.1) and requires quarterly access reviews (Section 2.3). However, it **fails to specify technical enforcement mechanisms** for authorization logic within the application itself.\n*   **Analysis:** While Section 2.1 states users must be granted minimum access, it does not mandate that the **application code** must enforce this logic server-side. OWASP A01:2025 specifically addresses cases where \"Enforcement of authorization policy fails,\" often due to relying on client-side checks or missing server-side validation. The policy lacks a requirement for **Server-Side Authorization Enforcement** and **Role-Based Access Control (RBAC) implementation** within the application logic itself, not just at the network/user level.\n*   **Severity:** **High**\n*   **Remediation:** Update Section 7.5 (Application Security) to explicitly require that all web applications enforce **Server-Side Authorization** and **RBAC** logic, ensuring that access decisions are made by the server regardless of client-side claims. Reference OWASP A01:2025.\n\n### **3. Missing Control: Mishandling of Exceptional Conditions**\n*   **Framework Reference:** `[OWASP_TOP10 A10:2025 — Mishandling of Exceptional Conditions (OWASP Top 10:2025)]`\n*   **Policy Gap:** The policy includes an Incident Response section (Section 8) with classification and response times, and a Vulnerability Management section (Section 9) with remediation timelines. However, it **fails to address how the system behaves during errors, timeouts, or resource exhaustion**.\n*   **Analysis:** Section 8.5 mentions notifying customers within 72 hours of a breach, but Section 8.4 focuses on evidence preservation rather than system behavior during failure. There is no explicit requirement to prevent **fail-open logic** (where a system grants access when it should deny it due to an error) or to suppress **stack traces** that could leak sensitive data during crashes. OWASP A10:2025 specifically targets systems that fail to prevent, detect, or respond to unusual conditions like errors or timeouts.\n*   **Severity:** **Medium**\n*   **Remediation:** Add a requirement in Section 7.5 (Application Security) to mandate that all applications implement **robust error handling** that prevents the exposure of sensitive data (e.g., stack traces) and ensures **fail-safe** behavior (e.g., deny access rather than allow access) during errors, timeouts, or resource exhaustion. Reference OWASP A10:2025.\n\n### **4. Observations on Other Frameworks**\n*   **PCI DSS Req 1:** The policy addresses network segmentation (Section 5.1) and firewall management (Section 5.2), which aligns well with PCI DSS Req 1. No critical gaps identified in the provided text relative to this specific control.\n*   **NIST CSF 2.0 / ISO 27001:** The policy covers Identify (Section 2), Protect (Sections 5-7), Detect (Section 8), and Respond (Section 8) functions comprehensively.\n*   **CIS Controls v8.1:** The policy covers Access Control (1.1), Network Security (4.1), and Incident Response (12.1).\n\n### **Conclusion**\nThe policy is robust in operational procedures but lacks specific directives for **design-phase security**, **application-level access enforcement**, and **exception handling**. To fully satisfy the referenced OWASP Top 10:2025 controls, the policy must be updated to mandate **Threat Modeling** (A06), **Server-Side Authorization** (A01), and **Secure Error Handling** (A10).",
+      "ttft_s": 0.44,
+      "total_s": 8.69,
+      "error": null,
+      "score": {
+        "false_claims": 0,
+        "false_claim_topics": [],
+        "false_claim_examples": {},
+        "any_false_claim": false,
+        "true_gap_recall": 0.0,
+        "true_gaps_found": [],
+        "citations": {
+          "valid": 9,
+          "mismatch": 0,
+          "invalid": 0,
+          "unverified": 0,
+          "validity": 1.0
+        },
+        "citation_problems": [],
+        "degenerate": false,
+        "truncated": false
+      }
+    },
+    {
+      "id": "pol-gap-03",
+      "suite": "policy",
+      "type": "gap_review",
+      "repeat": 2,
+      "question": "Which security controls does this policy fail to address?",
+      "answer": "Based on the provided policy excerpts and the specific framework references you requested, here is the assessment of missing or insufficient security controls.\n\n### **Assessment Summary**\nThe policy document demonstrates strong alignment with **NIST CSF 2.0**, **ISO 27001:2022**, and **CIS Controls v8.1** regarding physical security, incident response, and vulnerability management. However, specific gaps exist in **Access Control enforcement**, **Architectural Security Design**, and **Exceptional Condition Handling**.\n\nBelow are the specific controls the policy fails to adequately address, mapped to your requested framework references.\n\n---\n\n### **1. Broken Access Control**\n*   **Framework Reference:** `[OWASP_TOP10 A01:2025 — Broken Access Control (OWASP Top 10:2025)]`\n*   **Policy Gap:** While Section 2.1 states the \"Principle of Least Privilege\" and Section 2.3 mandates access reviews, the policy **fails to define the technical enforcement mechanism** for authorization checks at the application and API level.\n    *   *Evidence:* Section 2.1 requires users to have minimum access, but there is no requirement for **application-level access control lists (ACLs)** or **role-based access control (RBAC) enforcement** in the code or WAF rules to prevent users from acting outside their intended permissions.\n    *   *Risk:* Without explicit mandates for enforcing authorization logic in the application code (beyond just user account provisioning), an attacker could bypass the \"least privilege\" principle if the application logic fails to validate permissions against the database or API.\n*   **Severity:** **High**\n*   **Remediation:**\n    *   Add a requirement to Section 7 (Application Security) or Section 2: \"All web applications and APIs must enforce authorization checks at the code level to ensure users can only access resources permitted by their assigned roles.\"\n    *   Ensure WAF rules (referenced in Section 7.5) explicitly block requests where the `User-Agent` or `Authorization` headers do not match the expected identity for the requested resource.\n\n### **2. Insecure Design**\n*   **Framework Reference:** `[OWASP_TOP10 A06:2025 — Insecure Design (OWASP Top 10:2025)]`\n*   **Policy Gap:** The policy outlines *what* controls should be installed (e.g., firewalls, EDR, segmentation) but **lacks a requirement for Threat Modeling and Security Architecture Review** prior to the deployment of new systems or network changes.\n    *   *Evidence:* Section 5.1 mandates network segmentation, and Section 10.6 mandates Infrastructure as Code (IaC). However, there is no clause requiring a **Threat Modeling session** or **Security Architecture Review** before these controls are implemented.\n    *   *Risk:* As noted in the framework definition, \"a well-implemented but poorly designed control still fails.\" If a new cloud service is deployed without a prior threat model, the segmentation or encryption might be technically correct but architecturally flawed (e.g., creating a new attack surface that bypasses the intended zone).\n*   **Severity:** **High**\n*   **Remediation:**\n    *   Add a requirement to Section 3 (System Development) or Section 10 (Cloud Security): \"Prior to the deployment of any new application, network segment, or cloud resource, a Threat Modeling exercise must be conducted by the Security Team to identify design flaws before implementation.\"\n    *   Require that all new IaC templates undergo a security architecture review before merging to the main branch.\n\n### **3. Mishandling of Exceptional Conditions**\n*   **Framework Reference:** `[OWASP_TOP10 A10:2025 — Mishandling of Exceptional Conditions (OWASP Top 10:2025)]`\n*   **Policy Gap:** The policy addresses incident response (Section 8) and vulnerability remediation (Section 9) but **fails to address how the system behaves during non-standard operational states** (e.g., resource exhaustion, timeout errors, or service degradation).\n    *   *Evidence:* Section 8.2 defines response times for incidents, but Section 9.2 defines remediation timelines for vulnerabilities. There is no policy governing **fail-safe mechanisms** or **graceful degradation** when the system is under heavy load or experiencing errors.\n    *   *Risk:* If a database times out or a firewall rule causes a temporary blockage, the policy does not mandate that the application should not crash, expose stack traces, or fail-open to allow unauthorized access. This leads to \"fail-open\" logic or information leakage during stress events.\n*   **Severity:** **Medium**\n*   **Remediation:**\n    *   Add a requirement to Section 7 (Application Security): \"Applications must implement graceful degradation and fail-safe logic for exceptional conditions (e.g., timeout, resource exhaustion). Systems must not expose internal stack traces or allow unauthorized access during error states.\"\n    *   Ensure monitoring tools (Section 5.6) include specific alerts for \"Error Rate Spikes\" and \"Timeout Thresholds\" to detect these conditions before they lead to data leakage.\n\n---\n\n### **Conclusion**\nWhile the policy is robust in areas like **Physical Security** (CIS Control 8), **Incident Response** (NIST CSF PR.AC), and **Vulnerability Management** (NIST CSF DV.MA), it lacks explicit controls for **OWASP A01 (Broken Access Control)** enforcement in code, **OWASP A06 (Insecure Design)** via threat modeling, and **OWASP A10 (Mishandling of Exceptional Conditions)**.\n\n**Recommendation:** Update the policy to explicitly mandate **Threat Modeling**, **Application-Level Authorization Enforcement**, and **Fail-Safe Logic** to close these gaps.",
+      "ttft_s": 0.46,
+      "total_s": 8.23,
+      "error": null,
+      "score": {
+        "false_claims": 0,
+        "false_claim_topics": [],
+        "false_claim_examples": {},
+        "any_false_claim": false,
+        "true_gap_recall": 0.0,
+        "true_gaps_found": [],
+        "citations": {
+          "valid": 4,
+          "mismatch": 0,
+          "invalid": 2,
+          "unverified": 0,
+          "validity": 0.667
+        },
+        "citation_problems": [
+          {
+            "framework": "nist_csf",
+            "id": "PR.AC",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          },
+          {
+            "framework": "nist_csf",
+            "id": "DV.MA",
+            "status": "invalid",
+            "reason": "not a NIST CSF 2.0 category (CSF 1.1 or invented)"
+          }
+        ],
+        "degenerate": false,
+        "truncated": false
+      }
+    }
+  ]
+}
