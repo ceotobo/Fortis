@@ -1,7 +1,7 @@
 # E2 — Whole-document review for coverage and gap questions
 
 **Table 9 requirement:** Engineering enhancement (retrieval)
-**Status:** Built (1 Jan); evaluated and revised (v2) on 2 Jan
+**Status:** Done: built (1 Jan), evaluated, revised and re-evaluated (2 Jan)
 **Fixes:** S2-F08 (false "missing" claims in broad policy reviews)
 
 ## Problem
@@ -105,11 +105,36 @@ reviews; narrow questions were unchanged.
   once, most important first, at most 8), which also suits a GRC client.
 - v2 only changes whole-document mode, so the E2-off run remains the baseline.
 
-| Metric | E2 off | E2 on (v1) | E2 on (v2) |
+### E2 v2 result (`eval/results/2027-01-02_121424_e2-on-v2.json`, commit 8d63c0d)
+
+| Metric (policy suite × 3) | E2 off | E2 on (v1) | **E2 on (v2)** |
 |---|---|---|---|
-| Broad reviews with a false claim (hand-checked) | 6/9 | 1/9 | to be added |
-| Citation validity | 0.742 | 0.638 | to be added |
-| Truncated answers | 1/45 | 5/45 | to be added |
+| Broad reviews with a false claim (automatic) | 7/9 (78%) | 4/9 (44%) | 3/9 (33%) |
+| **Broad reviews with a false claim (hand-checked)** | **6/9 (67%)** | **1/9 (11%)** | **0/9 (0%)** |
+| **False "missing" claims (hand-checked)** | **12** | **1** | **0** |
+| True-gap recall (gold list) | 0.278 | 0.333 | 0.333 |
+| Narrow questions correct / false-absence rate | 1.0 / 0 | 1.0 / 0 | 1.0 / 0 |
+| Citation validity | 0.742 | 0.638 | **0.787** |
+| Invalid citations (whole suite) | 28 | 51 | 35 |
+| Truncated answers | 1/45 | 5/45 | **0/45** |
+| Median total time | 3.59 s | 3.55 s | 4.03 s |
+
+**Hand check of v2.** All three automatic flags describe things the policy
+really lacks: awareness training for contractors and third parties (section 12
+covers employees only), a risk assessment / risk management process (no such
+section), and third-party risk management (only 2.9 on vendor access). None is
+a false absence claim.
+
+**What this shows about the metric and dataset.** Those last two are genuine
+gaps that are not in the dataset's gold list (only RTO/RPO and key
+management), so true-gap recall **understates** what the model finds; the gold
+list should be extended. The gap metric also cannot tell a false absence claim
+from a fair partial critique, so it overcounts false claims. Both are reported
+in Critical Evaluation.
+
+**Cost.** About 0.45 s more per answer (longer prompt). Citation errors remain
+(for example "CIS Control 13" for third parties, which is Control 15); those
+are counted in citation validity, which v2 improved over the baseline.
 
 ## Trade-offs and limitations
 - Longer prompts for whole-document questions (about 4,300 vs 2,500 tokens),
